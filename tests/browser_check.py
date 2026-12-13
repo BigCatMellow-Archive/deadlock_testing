@@ -950,6 +950,8 @@ with sync_playwright() as p:
         page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
         assert not tip.is_visible()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extended-magazine"
+        if not page.locator(".lab-bonus-details").evaluate("e=>e.open"):
+            page.locator(".lab-bonus-details summary").first.click()
         assert page.locator(".qb-bonuses dt", has_text="Fire rate").is_visible()
         assert page.locator(".qb-bonuses dd", has_text="+9%").is_visible()
         assert page.locator(".qb-bonuses img.qb-stat-icon").first.get_attribute("src").startswith("data:image/svg+xml")

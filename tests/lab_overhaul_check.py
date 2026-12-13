@@ -34,6 +34,7 @@ with sync_playwright() as p:
             page.locator("#labItemActive .lab-filter-chip").click()
             expect(need).to_have_attribute("aria-pressed","false")
             if width<760:
+                expect(page.locator(".lab-mobile-search")).to_have_text("Search")
                 page.locator(".lab-mobile-search").click()
                 expect(page.locator("#globalDialog")).to_be_visible()
                 page.keyboard.press("Escape")
@@ -45,6 +46,7 @@ with sync_playwright() as p:
             page.locator(".lab-bonus-details summary").first.click()
             expect(page.locator(".qb-bonuses")).to_be_visible()
             page.evaluate("go('team')")
+            page.locator("#team .lab-team-views").wait_for()
             assert page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')")
             page.get_by_role("button",name="Cinematic",exact=True).click()
             assert not page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')")
