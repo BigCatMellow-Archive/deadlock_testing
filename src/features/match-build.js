@@ -20,6 +20,61 @@
     return unique(planned).filter(name => lookup(name) && !owned.has(name));
   }
 
+  // Explanations and connections are drawn from the retained guide and item catalog.
+  // Never turn a tag heuristic into a verified matchup claim or change the queue automatically.
+  function purchaseContext(item, hero, stages, plan, bought, lookup, relation, custom = false) {
+    const tags = String(item.tags || '').toLowerCase();
+    const traits = hero.tags || [];
+    const has = value => tags.includes(value);
+    const rel = relation || {from:[],into:[],works:[],similar:[]};
+    const marked = new Set(bought);
+    const parts = rel.from.filter(name => marked.has(name));
+    let why = '';
+    if (parts.length) why = 'Upgrades '+parts.join(' + ')+' already marked bought.';
+    else if (hero.id === 'wraith' && !has('reduction') && has('fire rate'))
+      why = 'Faster shooting supports Wraith’s weapon-damage-based Card Trick generation.';
+    else if (hero.id === 'wraith' && has('ammo'))
+      why = 'More rounds between reloads help sustain the gunfire that generates cards.';
+    else if (traits.includes('Gunplay') && !has('reduction') && ['fire rate','weapon damage','ammo','reload','on hit'].some(has))
+      why = 'Supports your gun-focused playstyle and sustained weapon pressure.';
+    else if (traits.includes('Precision') && ['headshot','range'].some(has))
+      why = 'Supports your precision-focused weapon playstyle.';
+    else if ((traits.includes('Support') || traits.includes('Healing')) && !has('anti heal') && ['healing','support','barrier'].some(has))
+      why = 'Supports your healing or team protection role.';
+    else if (traits.includes('Control') && ['crowd control','slow','range','cooldown'].some(has))
+      why = 'Fits your control-focused playstyle.';
+    else if (traits.includes('Mobility') && ['mobility','stamina'].some(has))
+      why = 'Supports movement and repositioning.';
+    else if (traits.includes('Tank / brawler') && ['health','resistance','melee','lifesteal'].some(has))
+      why = 'Supports close-range fighting and survival.';
+    else if (traits.includes('Area damage') && ['area damage','spirit power'].some(has))
+      why = 'Fits your area-damage playstyle.';
+    const stage = stages.find(s => s.items.includes(item.name));
+    if (!why) why = custom ? 'Next in your chosen purchase queue.' :
+      stage ? 'Part of your '+stage.label.toLowerCase()+' item shortlist.' : 'Next in your selected build.';
+    const valid = name => {
+      const other = lookup(name);
+      return other && other.name !== item.name && !other.limited && (other.tier < 5 || item.tier === 5);
+    };
+    const state = name => marked.has(name) ? 'Bought' : plan.includes(name) ? 'Queued' : 'Optional';
+    const candidates = ['from','into','works','similar'].map(kind => {
+      const names = unique(rel[kind] || []).filter(valid)
+        .filter(name => kind === 'from' || kind === 'works' || !marked.has(name));
+      // Purchased components and pairings are relevant now; otherwise prefer the current plan.
+      names.sort((a,b) => Number(marked.has(b))-Number(marked.has(a)) ||
+        Number(plan.includes(b))-Number(plan.includes(a)) ||
+        (plan.includes(a)&&plan.includes(b) ? plan.indexOf(a)-plan.indexOf(b) : 0));
+      return names.map(name => ({name,kind,state:state(name)}));
+    });
+    // Represent distinct relationships before filling spare space. Similar is an alternative,
+    // never an asserted upgrade or synergy.
+    const related = [];
+    for(const group of candidates.slice(0,3)) if(group.length) related.push(group.shift());
+    for(const group of candidates.slice(0,3)) while(group.length && related.length<3) related.push(group.shift());
+    if(related.length<3 && !related.some(x=>x.kind==='into') && candidates[3].length) related.push(candidates[3][0]);
+    return {why,related:related.slice(0,3)};
+  }
+
   function itemBonuses(selection, snapshot, lookup = () => undefined) {
     const labels = new Map(Object.entries(snapshot.definitions).map(([key, definition]) => [definition[0].toLowerCase(),key]));
     const rows = new Map();
@@ -46,7 +101,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = {convertMarks, activeQueue, itemBonuses};
+    module.exports = {convertMarks, activeQueue, itemBonuses, purchaseContext};
     return;
   }
 
@@ -133,6 +188,66 @@
     render(focus);
   }
 
+  const contextFor = (item,hero,stages) => purchaseContext(
+    item,hero,stages,getPlan(hero,stages),bought[hero.id]||[],name=>I.get(name),
+    window.CompanionItemConnections?.relations(item.name),owns(plans,hero.id));
+
+  // Use the Items tab's real tile renderer, not a second invented item-card design.
+  function liveTile(item, cls = '') {
+    const tile = window.CompanionUX.shopTile(item);
+    tile.classList.add('lab-live-tile');
+    if (cls) tile.classList.add(cls);
+    delete tile.dataset.itemTip;
+    tile.dataset.item = item.name;
+    tile.dataset.tipHover = 'off';
+    tile.removeAttribute('aria-pressed');
+    tile.setAttribute('aria-label',item.name+'. Show details');
+    return tile;
+  }
+
+  function connectionTable(item,hero,stages,context) {
+    if(!context.related.length)return null;
+    const region=node('section','lab-connected-table bp-shopview');
+    region.setAttribute('aria-label','Connections for '+item.name);
+    region.append(node('h4','lab-connection-root','Connected to '+item.name));
+    const graph=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    graph.setAttribute('class','lab-connection-lines');
+    graph.setAttribute('viewBox','0 0 300 32');
+    graph.setAttribute('preserveAspectRatio','none');
+    graph.setAttribute('aria-hidden','true');
+    const grid=node('div','lab-connection-grid');
+    grid.style.setProperty('--connection-count',String(context.related.length));
+    const labels={from:'Builds from',into:'Upgrades into',works:'May pair with',similar:'Alternative'};
+    for(const [i,entry] of context.related.entries()){
+      const other=I.get(entry.name);
+      const x=(i+.5)*300/context.related.length;
+      const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d','M150 0 V10 H'+x+' V32');
+      line.setAttribute('data-kind',entry.kind);
+      graph.append(line);
+      const cell=node('div','lab-connection-cell');
+      cell.dataset.kind=entry.kind;
+      cell.dataset.state=entry.state;
+      cell.append(node('span','lab-connection-label',labels[entry.kind]),liveTile(other));
+      const caption=node('span','lab-connection-caption',entry.state);
+      cell.append(caption);
+      if(entry.state!=='Bought'){
+        const queue=button('Make next',()=>{
+          const plan=getPlan(hero,stages);
+          plans[hero.id]=[entry.name,...plan.filter(name=>name!==entry.name)];
+          write(QUEUE,plans);
+          render('next');
+        },'lab-connection-queue','Make '+entry.name+' next purchase');
+        cell.append(queue);
+      }
+      grid.append(cell);
+    }
+    region.append(graph,grid);
+    if(context.related.some(x=>x.kind==='works'||x.kind==='similar'))
+      region.append(node('p','lab-connection-note','Pairings and alternatives are guide suggestions.'));
+    return region;
+  }
+
   function itemRow(item, hero, stages, mode, note = '') {
     const owned = (bought[hero.id] || []).includes(item.name);
     const row = node('div', 'qb-item mb-item' + (owned ? ' is-owned' : ''));
@@ -140,17 +255,36 @@
     row.dataset.buyMode = mode;
     row.dataset.color = item.color;
     row.dataset.tipOwner = '';
-    const open = button('', () => {}, 'qb-item-main mb-open', item.name + '. Show details');
+    const detailed = (mode==='counter'||mode==='next'&&!edit) && !!window.CompanionUX?.shopTile;
+    const open = detailed ? liveTile(item,'qb-item-main') :
+      button('', () => {}, 'qb-item-main', item.name + '. Show details');
+    open.classList.add('mb-open');
     open.dataset.item = item.name;
     open.dataset.tipHover = 'off';
-    const art = node('span', 'qb-item-art');
-    art.setAttribute('aria-hidden','true');
-    art.innerHTML = itemArt(item);
+    const art = detailed ? open.querySelector('.ux-shop-mat') : node('span','qb-item-art');
+    if(!detailed){art.setAttribute('aria-hidden','true');art.innerHTML=itemArt(item)}
     const text = node('span','qb-item-label');
     const price = item.tier === 5 ? 'Brawl legendary' : (prices[item.tier]?.toLocaleString() || '') + ' souls';
-    text.append(node('strong','',item.name),node('small','qb-price',category[item.color] + ' · ' + price));
-    if (note) { text.append(node('small','mb-effect',note)); open.dataset.counterReason=note; }
-    open.append(art,text);
+    if(detailed){
+      row.classList.add('lab-buy-detail','bp-shopview');
+      text.append(node('small','qb-price',category[item.color]+' · '+price));
+      text.append(node('p','lab-live-effect',item.effect||'Exact effect not verified.'));
+      if(item.stats?.length){
+        const stats=node('span','lab-live-stats');
+        item.stats.slice(0,2).forEach(([value,label])=>stats.append(node('span','',value+' '+label)));
+        stats.title='Retained item stat snapshot';
+        text.append(stats);
+      }
+      const why=node('div','lab-live-why');
+      why.append(node('strong','','Why buy it'),node('span',note?'mb-effect':'lab-live-reason',note||contextFor(item,hero,stages).why));
+      text.append(why);
+      if(item.limited)text.append(node('small','muted','Exact effect or trigger not verified.'));
+    }else{
+      text.append(node('strong','',item.name),node('small','qb-price',category[item.color]+' · '+price));
+      if(note)text.append(node('small','mb-effect',note));
+      open.append(art,text);
+    }
+    if(note)open.dataset.counterReason=note;
 
     const toggle = focusControl(command(owned ? 'Undo' : (mode==='next'||mode==='counter'?'Mark bought':'Bought'), () => {
       mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
@@ -158,7 +292,9 @@
     toggle.dataset.matchName = item.name;
     toggle.dataset.tipOwn = '';
     toggle.setAttribute('aria-pressed', String(owned));
-    row.append(open,toggle);
+    row.append(open);
+    if(detailed)row.append(text);
+    row.append(toggle);
     return row;
   }
 
@@ -370,6 +506,11 @@
       }else{
         const lead=node('div','lab-next-purchase');
         lead.append(node('div','lab-kicker','Buy next'),createRow(visible[0],0));
+        const item=I.get(visible[0]);
+        if(window.CompanionUX?.shopTile){
+          const connected=connectionTable(item,hero,stages,contextFor(item,hero,stages));
+          if(connected)lead.append(connected);
+        }
         queue.append(lead);
         if(visible.length>1)tail.append(node('h3','lab-upcoming','Coming up'));
         visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
