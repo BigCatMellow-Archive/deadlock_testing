@@ -604,29 +604,10 @@
   searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))(searchReturn||more).focus({preventScroll:true});searchReturn=null});
   byId('exportData').closest('.panel').classList.add('ux-backup-panel');
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
-  // A task-oriented launch strip supplements, rather than replaces, the game artwork.
-  const launch=el('nav','lab-launch');launch.setAttribute('aria-label','Companion shortcuts');
-  for(const [route,label,desc,glyph] of [
-    ['heroes','Find a hero','Browse the roster','nav-graph'],
-    ['items','Find an item','Shop by need','learn-bullet'],
-    ['team','Plan your team','Picks and counters','learn-stun'],
-    ['learn','Learn the game','Lessons and practice','nav-learn']
-  ]){
-    const a=el('a','lab-launch-link');a.href='#'+route;
-    const icon=window.CompanionNativeUI?.icon(glyph,'lab-launch-icon');if(icon)a.append(icon);
-    const copy=el('span');copy.append(el('strong','',label),el('small','',desc));a.append(copy);launch.append(a);
-  }
-  // Illustrated dispatch: the real masthead and a usable resume/action column.
+  // Keep the illustrated masthead followed directly by the personal hero collection.
   const homePage=byId('home'),mast=homePage.querySelector('.hero-banner');
-  const spread=el('div','lab-dispatch'),dispatch=el('section','lab-dispatch-tools');
-  dispatch.setAttribute('aria-label','Start or resume');
-  dispatch.append(el('span','lab-kicker','Your companion'));
-  const resume=el('div','lab-resume');
-  const resumeButton=button('Browse heroes',()=>go('heroes'),'primary lab-resume-action');
-  const resumeCopy=el('p','lab-resume-copy','Choose a hero to get started.');
-  resume.append(resumeCopy,resumeButton);
-  dispatch.append(resume,launch);
-  mast.before(spread);spread.append(mast,dispatch);
+  const spread=el('div','lab-dispatch');
+  mast.before(spread);spread.append(mast);
   const favorites=byId('homeHeroes'),favoriteHeading=favorites.previousElementSibling;
   const shelf=el('section','lab-home-shelf');
   const shelfHead=el('div','lab-section-head');shelfHead.append(favoriteHeading);
@@ -678,10 +659,6 @@
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
-    const h=H.get(recent);
-    resumeCopy.textContent=h?'Continue playing '+h.name:'Find a hero that suits you';
-    resumeButton.textContent=h?'Open '+h.name+' build':'Browse heroes';
-    resumeButton.onclick=()=>go(h?'hero/'+h.id+'/builds':'heroes');
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');

@@ -2600,14 +2600,14 @@ html.art-disabled #learn .hb-case-item-art{display:none}
   --lab-quiet:color-mix(in srgb,var(--surface2) 72%,var(--surface));
 }
 .lab-kicker{display:block;font:750 .75rem/1.2 var(--game-head);letter-spacing:.09em;text-transform:uppercase;color:var(--game-title,var(--fg))}
-.lab-launch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:var(--lab-gap-md) 0 var(--lab-gap-lg);border-block:1px solid var(--lab-rule)}
-.lab-launch-link{display:flex;align-items:center;gap:10px;min-width:0;padding:16px 12px;color:var(--fg);text-decoration:none;border-inline-end:1px solid var(--lab-rule)}
-.lab-launch-link:last-child{border-inline-end:0}
-.lab-launch-link:hover{background:var(--lab-quiet)}
-.lab-launch-link strong,.lab-launch-link small{display:block}
-.lab-launch-link strong{font:750 1rem/1.2 var(--game-head)}
-.lab-launch-link small{margin-top:3px;color:var(--muted);font-size:.75rem;line-height:1.3}
-.lab-launch-icon{width:25px;height:25px;color:var(--game-title,var(--fg))}
+
+
+
+
+
+
+
+
 .lab-active-filters[hidden]{display:none!important}
 .lab-active-filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;align-items:center}
 .lab-active-filters button{border-radius:2px!important;min-height:40px;padding:5px 10px;line-height:1.2;font-size:.8rem}
@@ -2690,10 +2690,10 @@ html.art-disabled #learn .hb-case-item-art{display:none}
   .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding-inline:2px}
   .ux-mobile-nav a,.ux-mobile-nav button{font-size:.66rem;min-height:48px;gap:2px}
   .ux-mobile-nav .lab-mobile-search svg{width:21px;height:21px}
-  .lab-launch{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lab-launch-link{padding:12px 8px;gap:8px;border-bottom:1px solid var(--lab-rule)}
-  .lab-launch-link:nth-child(2){border-inline-end:0}
-  .lab-launch-link:nth-last-child(-n+2){border-bottom:0}
+  
+  
+  
+  
   .lab-needs{gap:6px;margin:8px 0 12px;padding:8px 0}
   .lab-needs>.lab-kicker{flex-basis:100%}
   .lab-needs .lab-need{font-size:.73rem;padding:6px 8px}
@@ -2716,13 +2716,13 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 .lab-mobile-edition{display:none}
 #home .lab-dispatch{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);border:1px solid var(--dispatch-rule);background:var(--surface);align-items:stretch;margin-bottom:28px;min-width:0}
 #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:clamp(300px,33vw,480px);height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
-#home .lab-dispatch-tools{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(16px,2.4vw,32px);border-inline-start:1px solid var(--dispatch-rule)}
-#home .lab-dispatch-tools h2{font:750 clamp(1.6rem,2.4vw,2.5rem)/1.05 var(--game-head);text-transform:uppercase;color:var(--game-title);margin:8px 0 20px}
-#home .lab-resume{border-inline-start:3px solid var(--game-title);padding:12px 14px;background:var(--lab-quiet);margin-bottom:14px}
-#home .lab-resume-copy{margin:0 0 10px;font-size:.9rem;line-height:1.4}
-#home .lab-resume-action{width:100%;min-height:44px}
-#home .lab-launch{display:grid;grid-template-columns:1fr;margin:0;border:0}
-#home .lab-launch-link{display:grid;grid-template-columns:auto 1fr;gap:12px;border:0;border-top:1px solid var(--dispatch-rule);padding:10px 0;min-height:52px}
+
+
+
+
+
+
+
 #home .lab-home-shelf{min-width:0;margin:0 0 24px}
 .lab-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--dispatch-rule);padding-bottom:9px;margin-bottom:12px}
 .lab-section-head h2{margin:0}
@@ -2821,8 +2821,8 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 #learn .hb-body .hb-worked-example{margin-block:24px}
 #learn .zip-toc button[aria-current="page"]{border-inline-start:3px solid var(--game-title);font-weight:750}
 @media(max-width:1250px){#profile .lab-planner-workbench{grid-template-columns:1fr}#profile .lab-planner-workbench>.bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.75fr)}#profile .lab-planner-workbench>.bp-catalog{border-inline-start:0;padding:14px 0 0;border-top:1px solid var(--line)}}
-@media(max-width:1050px){#home .lab-dispatch{grid-template-columns:1fr}#home .lab-dispatch-tools{border-inline-start:0;border-top:1px solid var(--dispatch-rule)}#home .lab-launch{grid-template-columns:1fr 1fr;gap:0 16px}#profile .qb-root .qb-layout{grid-template-columns:1fr;grid-template-areas:"next" "counter" "tail"}#profile .lab-queue-tail{border-top:1px solid var(--dispatch-rule);padding-top:10px}#team.lab-team-compact .tb-strip{grid-template-columns:36px minmax(0,1fr)}#team.lab-team-compact .tb-compact-face{width:36px}}
-@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#home .lab-dispatch-tools{padding:14px}#home .lab-dispatch-tools h2{font-size:1.55rem;margin-bottom:12px}#home .lab-launch{gap:0 10px}#home .lab-launch-link{gap:6px}#home .lab-launch-link strong{font-size:.9rem}#home .lab-launch-link small{font-size:.71rem}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important;padding:8px!important;gap:8px}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-width:72px!important}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.star{right:82px;top:3px}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{font-size:1.6rem!important}#profile .lab-field-brief{padding:10px}#profile .lab-planner-workbench>.bp-top{display:flex}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
+@media(max-width:1050px){#home .lab-dispatch{grid-template-columns:1fr}#profile .qb-root .qb-layout{grid-template-columns:1fr;grid-template-areas:"next" "counter" "tail"}#profile .lab-queue-tail{border-top:1px solid var(--dispatch-rule);padding-top:10px}#team.lab-team-compact .tb-strip{grid-template-columns:36px minmax(0,1fr)}#team.lab-team-compact .tb-compact-face{width:36px}}
+@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important;padding:8px!important;gap:8px}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-width:72px!important}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.star{right:82px;top:3px}#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{font-size:1.6rem!important}#profile .lab-field-brief{padding:10px}#profile .lab-planner-workbench>.bp-top{display:flex}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
 
 /* Illustrated roster refinement: retain the art-led gallery, share its visual grammar
    with favorites. The dense index remains an opt-in representation. */
@@ -2853,14 +2853,14 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 :root{--refine-space:clamp(12px,1.5vw,22px);--refine-rule:color-mix(in srgb,var(--game-frame) 75%,var(--game-title));--refine-inset:color-mix(in srgb,var(--surface) 85%,var(--surface2))}
 #home .lab-dispatch{display:flex;flex-direction:column;background:none;border:0;gap:12px;margin-bottom:24px}
 #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){height:auto;min-height:clamp(260px,32vw,420px);border:1px solid var(--game-frame);border-radius:6px;overflow:hidden}
-#home .lab-dispatch-tools{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:8px 20px;padding:10px 0;border:0;border-bottom:1px solid var(--dispatch-rule);align-items:center}
-#home .lab-dispatch-tools>.lab-kicker{grid-column:1/-1;line-height:1;color:var(--muted)}
-#home .lab-resume{margin:0;padding:8px 12px;border-inline-start:2px solid var(--game-title);background:transparent}
-#home .lab-resume-copy{font-size:.85rem;margin-bottom:7px}
-#home .lab-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-#home .lab-launch-link{border-top:0;padding:7px 4px;min-height:44px;gap:8px}
-#home .lab-launch-link strong{font-size:.86rem}
-#home .lab-launch-link small{font-size:.73rem}
+
+
+
+
+
+
+
+
 #home .lab-home-shelf{margin-top:4px}
 #home .lab-home-shelf .lab-section-head{margin-bottom:14px}
 #profile .proto-overview .lab-field-brief{background:transparent;border:0;padding:0;gap:12px;margin-bottom:20px}
@@ -2944,10 +2944,10 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 :is(.ux-dialog,.dialog-head,#workspace) :is(button,input,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:760px){
  #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:230px}
- #home .lab-dispatch-tools{grid-template-columns:1fr;gap:8px}
- #home .lab-dispatch-tools>.lab-kicker{grid-column:auto}
- #home .lab-launch{gap:4px 8px}
- #home .lab-launch-link{min-height:48px}
+ 
+ 
+ 
+ 
  #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important}
  #profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-height:72px}
  #profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:38px}
@@ -11001,29 +11001,10 @@ window.CompanionQuickBuyData = {
   searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))(searchReturn||more).focus({preventScroll:true});searchReturn=null});
   byId('exportData').closest('.panel').classList.add('ux-backup-panel');
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
-  // A task-oriented launch strip supplements, rather than replaces, the game artwork.
-  const launch=el('nav','lab-launch');launch.setAttribute('aria-label','Companion shortcuts');
-  for(const [route,label,desc,glyph] of [
-    ['heroes','Find a hero','Browse the roster','nav-graph'],
-    ['items','Find an item','Shop by need','learn-bullet'],
-    ['team','Plan your team','Picks and counters','learn-stun'],
-    ['learn','Learn the game','Lessons and practice','nav-learn']
-  ]){
-    const a=el('a','lab-launch-link');a.href='#'+route;
-    const icon=window.CompanionNativeUI?.icon(glyph,'lab-launch-icon');if(icon)a.append(icon);
-    const copy=el('span');copy.append(el('strong','',label),el('small','',desc));a.append(copy);launch.append(a);
-  }
-  // Illustrated dispatch: the real masthead and a usable resume/action column.
+  // Keep the illustrated masthead followed directly by the personal hero collection.
   const homePage=byId('home'),mast=homePage.querySelector('.hero-banner');
-  const spread=el('div','lab-dispatch'),dispatch=el('section','lab-dispatch-tools');
-  dispatch.setAttribute('aria-label','Start or resume');
-  dispatch.append(el('span','lab-kicker','Your companion'));
-  const resume=el('div','lab-resume');
-  const resumeButton=button('Browse heroes',()=>go('heroes'),'primary lab-resume-action');
-  const resumeCopy=el('p','lab-resume-copy','Choose a hero to get started.');
-  resume.append(resumeCopy,resumeButton);
-  dispatch.append(resume,launch);
-  mast.before(spread);spread.append(mast,dispatch);
+  const spread=el('div','lab-dispatch');
+  mast.before(spread);spread.append(mast);
   const favorites=byId('homeHeroes'),favoriteHeading=favorites.previousElementSibling;
   const shelf=el('section','lab-home-shelf');
   const shelfHead=el('div','lab-section-head');shelfHead.append(favoriteHeading);
@@ -11075,10 +11056,6 @@ window.CompanionQuickBuyData = {
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
-    const h=H.get(recent);
-    resumeCopy.textContent=h?'Continue playing '+h.name:'Find a hero that suits you';
-    resumeButton.textContent=h?'Open '+h.name+' build':'Browse heroes';
-    resumeButton.onclick=()=>go(h?'hero/'+h.id+'/builds':'heroes');
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');

@@ -72,8 +72,9 @@ with sync_playwright() as p:
                 page.wait_for_timeout(100)
                 assert page.evaluate("document.documentElement.scrollWidth-innerWidth<=2"), (engine,width,route)
             page.evaluate("go('home')")
-            expect(page.locator(".lab-resume-action")).to_be_visible()
-            assert page.locator("#home .lab-dispatch .hero-banner").bounding_box()["y"] < page.locator("#home .lab-dispatch-tools").bounding_box()["y"]
+            expect(page.locator("#home .lab-home-shelf")).to_be_visible()
+            expect(page.locator(".lab-dispatch-tools, .lab-resume-action, .lab-launch")).to_have_count(0)
+            assert page.locator("#home .lab-dispatch + .lab-home-shelf").count() == 1
             page.evaluate("go('learn')")
             expect(page.locator(".lab-reading-meter")).to_be_visible()
             assert not errors,(engine,width,errors)
