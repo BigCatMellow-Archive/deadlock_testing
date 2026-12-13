@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 concurrency:
   group: lab-pages
@@ -32,6 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Require workflow-based Pages publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.build_type')
+          if [ "$mode" != "workflow" ]; then
+            echo "::error::Open Settings > Pages and set Source to GitHub Actions. Branch publishing serves stale checked-in HTML."
+            exit 1
+          fi
       - run: python tests/build.py
       - name: Stage only the rebuilt companion
         run: |
@@ -42,6 +52,17 @@ jobs:
           touch _site/.nojekyll
           test -s _site/dist/web/index.html
           test -s _site/dist/Deadlock_Companion.html
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          html = Path('_site/dist/web/index.html')
+          source = html.read_text()
+          for marker in ('Dispatch edition', 'lab-match-status', 'lab-dispatch'):
+              assert marker in source, f'Missing current UI marker: {marker}'
+          sha = os.environ['GITHUB_SHA']
+          html.write_text(source.replace('</head>', f'<meta name="lab-build-revision" content="{sha}"></head>', 1))
+          Path('_site/build-info.json').write_text(json.dumps({'revision': sha, 'web_sha256': hashlib.sha256(html.read_bytes()).hexdigest()}) + '\n')
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -60,3 +81,29 @@ jobs:
       - name: Deploy experimental site
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public HTML matches the deployed revision
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, time, urllib.request
+          base = os.environ['PAGE_URL'].rstrip('/') + '/'
+          sha = os.environ['GITHUB_SHA']
+          for attempt in range(18):
+              try:
+                  suffix = '?revision=' + sha
+                  with urllib.request.urlopen(base + 'build-info.json' + suffix, timeout=15) as r:
+                      info = json.load(r)
+                  assert info['revision'] == sha, f"Unexpected revision: {info}"
+                  with urllib.request.urlopen(base + 'dist/web/index.html' + suffix, timeout=15) as r:
+                      data = r.read()
+                  assert hashlib.sha256(data).hexdigest() == info['web_sha256'], 'Live HTML differs from deployed HTML'
+                  assert sha.encode() in data and b'lab-match-status' in data, 'Current UI missing'
+                  print(f'Public preview verified at {base}: {sha}')
+                  break
+              except Exception as e:
+                  print(f'Check {attempt+1}: {e}')
+                  if attempt == 17:
+                      raise
+                  time.sleep(10)
+          PY

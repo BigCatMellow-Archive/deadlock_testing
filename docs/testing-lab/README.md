@@ -69,3 +69,7 @@ The manual [Lab preview workflow](../../.github/workflows/lab-preview.yml) rebui
 ## Current state
 
 Experimental overhaul: see [experiment record](experiments/2026-12-13-overhaul.md). The experiment branch triggers a fork-only preview build and uploads fresh artifacts; generated files checked into Git are the baseline until rebuilt. Runtime and independent visual review are required before any production promotion.
+
+### Pages source and revision verification
+
+**Use Settings → Pages → Source → GitHub Actions, not Deploy from a branch.** Branch-based Pages jobs serve the checked-in dist files, which are baseline builds in this fork. A successful custom deployment alone is insufficient: competing branch deployments can overwrite it. On 2026-12-13 the owner observed the old Quick Buy layout after the Dispatch deployment; Actions history showed separate successful branch-based Pages runs (including the experimental branch). The custom workflow now requires the correct publishing mode, emits build-info.json and verifies that public HTML matches the built revision and hash before reporting success. After switching the setting, manually run Publish testing lab browser preview on main. No production deployment is involved.
