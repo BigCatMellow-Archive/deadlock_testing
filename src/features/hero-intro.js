@@ -333,7 +333,11 @@
     const t = e.target instanceof Element ? e.target.closest('[data-go]') : null;
     if (!t || (active && active.root.contains(t))) return;
     const target = targetOf(t.dataset.go);
-    if (target) request(target);
+    if(target&&/\/(?:builds|counters)(?:\/|$)/.test(t.dataset.go)){
+      if(active)finish('navigated-away');
+      last={hero:target,verdict:'direct-utility'};
+      ev('skip',{hero:target,reason:'direct-utility'});
+    }else if (target) request(target);
     else if (active) finish('navigated-away');
   }, true);
   // Warm up a hero as soon as their card is hovered, touched or focused.

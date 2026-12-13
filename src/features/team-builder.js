@@ -112,6 +112,7 @@
   const art = (key, fallback) => { const u = typeof artCandidates === 'function' ? artCandidates(key) : []; return u[0] || fallback || ''; };
   const plate = n => { const v = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null; return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : ''; };
 
+  let compact=true;
   function strip(id, i, side, open) {
     const b = el('button', 'tb-strip' + (id ? '' : ' is-empty'));
     b.type = 'button';
@@ -125,6 +126,14 @@
     const h = H.get(id), n = norm(h.name), [r, what] = role(h), cfg = root.CompanionHeroIntro?.HEROES?.[n];
     b.dataset.hero = id;
     b.setAttribute('aria-label', h.name + ', ' + r + ': ' + what + '. Change ' + (side === 'enemy' ? 'the enemy team' : 'your team'));
+    if(compact){
+      const portrait=el('span','tb-compact-face');
+      portrait.setAttribute('aria-hidden','true');portrait.innerHTML=teamIcon(h);
+      const name=el('span','tb-compact-name',h.name);
+      const roleLabel=el('small','tb-compact-role',r);
+      b.append(portrait,name,roleLabel);
+      return b;
+    }
     const pic = el('span', 'tb-pic'); pic.setAttribute('aria-hidden', 'true');
     const scene = art('intro-scene:' + n, cfg?.scene), fig = art('intro:' + n, cfg?.src);
     if (scene) { const s = el('img', 'tb-scene'); s.alt = ''; s.decoding = 'async'; s.src = scene; pic.append(s); }
@@ -157,9 +166,18 @@
     const before = mine.length;
     mine = mine.filter(id => !enemy.includes(id) && !bans.includes(id));
     if (mine.length !== before) saveMine();
-    p.replaceChildren();
+    p.replaceChildren();p.classList.toggle('lab-team-compact',compact);
     // Heading straight under the page, so it gets the shared page-title style.
-    const head = [el('h1', '', 'Team builder')];
+    const heading=el('div','lab-team-head');
+    heading.append(el('h1','','Team builder'));
+    const views=el('div','ux-segments lab-team-views');views.setAttribute('role','group');views.setAttribute('aria-label','Team layout');
+    for(const [label,value] of [['Compact',true],['Cinematic',false]]){
+      const control=el('button','',label);control.type='button';control.setAttribute('aria-pressed',String(compact===value));
+      control.addEventListener('click',()=>{if(compact===value)return;compact=value;render();p.querySelector('.lab-team-views button[aria-pressed="true"]')?.focus({preventScroll:true})});
+      views.append(control);
+    }
+    heading.append(views);
+    const head=[heading];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -272,6 +290,7 @@
       item.innerHTML = itemArt(I.get(r.t.items[0]));
       item.append(el('span', '', r.t.items[0]));
       row.append(item);
+      line.append(el('p','lab-team-reason',r.t.why));
       // Or bring a hero who handles it.
       const answer = ANSWERS[r.t.id];
       const bring = answer ? heroes.filter(h => !taken.has(h.id) && answer.test(h)).sort((a, b) => prefer(b.id) - prefer(a.id)).slice(0, 3) : [];
@@ -284,7 +303,7 @@
       against.append(line);
     }
     notes.append(needs, against);
-    p.append(...head, banRow, board, notes);
+    p.append(...head, board, notes, banRow);
     if (typeof artRefresh === 'function') artRefresh();
     jump(p, entering);
     shown = { mine: mine.slice(), theirs: enemy.slice() };
@@ -292,7 +311,7 @@
   // Everyone jumps in at once, a little staggered: yours from the left, theirs from the
   // right. On a change only the new heroes jump.
   function jump(p, all) {
-    if (reduce()) return;
+    if (reduce() || compact) return;
     p.querySelectorAll('.tb-strip[data-hero]').forEach(s => {
       const enemy = !!s.closest('.is-enemy'), id = s.dataset.hero, k = Number(s.style.getPropertyValue('--i')) || 0;
       if (!all && (enemy ? shown.theirs : shown.mine).includes(id)) return;

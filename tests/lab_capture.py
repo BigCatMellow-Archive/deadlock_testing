@@ -16,7 +16,7 @@ OUT = ROOT / "test-artifacts" / "lab-preview"
 ROUTES = [
     ("home", "home"),
     ("heroes", "heroes"),
-    ("hero/wraith", "profile"),
+    ("hero/wraith/overview", "profile"),
     ("hero/wraith/abilities", "profile"),
     ("hero/wraith/builds", "profile"),
     ("items", "items"),
@@ -68,6 +68,12 @@ def main():
                             page.on("pageerror", lambda exc: errors.append(str(exc)))
                             page.goto(HTML.as_uri() + "#" + route, wait_until="load")
                             page.wait_for_function("Boolean(window.CompanionUX)")
+                            if route=="team":
+                                page.evaluate("CompanionThreats.setTeam(['haze','warden','abrams']);CompanionTeamBuilder.render()")
+                            elif route=="hero/wraith/builds":
+                                page.evaluate("CompanionThreats.setTeam(['haze','warden','abrams']);companionMatchData.set({}, {})")
+                            elif route=="items":
+                                page.locator("#itemFilterToggle").wait_for()
                             page.wait_for_function(
                                 "id => document.querySelector('.page:not([hidden])')?.id === id",
                                 arg=expected,

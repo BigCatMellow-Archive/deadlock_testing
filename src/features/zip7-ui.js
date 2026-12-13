@@ -27,18 +27,16 @@
   (function navArt(){
     if(!artOn)return;
     const G='../docs/wiki/art/',slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-    const favs=typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[];
-    const pool=[...mix(heroes.filter(h=>favs.includes(h.id))),...mix(heroes.filter(h=>!favs.includes(h.id)))];
-    // Items: one of the painted (full-colour) item icons, also changing each visit.
-    const gear=mix(['blood-tribute','cloak-of-opportunity','counterspell','cultist-sacrifice','electric-slippers','eternal-gift','express-shot','indomitable','juggernaut','rebuttal','runed-gauntlets','shadow-strike','spellbreaker','spellslinger','transcendent-cooldown','unstable-concoction'])[0];
+    // Fixed game-art marks: recognition should not change between visits.
+    const pool=['abrams','wraith','dynamo'].map(id=>H.get(id)).filter(Boolean);
+    const gear='indomitable';
     const portrait=h=>['hero-icon:'+artNorm(h.name),G+'game/heroes/'+slug(h.name)+'/icon.png'];
-    const navigationHero=heroes[Math.floor(Math.random()*heroes.length)];
+    const navigationHero=H.get('wraith')||heroes[0];
     const art={
       home:[['splash-emblem',G+'startup-splash/web/emblem.webp']],
       heroes:[['hero-minimap:'+artNorm(navigationHero.name),G+'game/heroes/'+slug(navigationHero.name)+'/minimap.png']],
       items:[['item:'+artNorm(gear),G+'game/items/'+gear+'.png']],
-      team:pool.slice(1,4).map(portrait)
+      team:pool.map(portrait)
     };
     for(const a of document.querySelectorAll('#nav a[data-nav],.ux-mobile-nav a[data-nav]')){
       const key=a.dataset.nav;
@@ -203,7 +201,7 @@
 
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
-    p.replaceChildren(intro,pair,quick,mistake);
+    p.replaceChildren(intro,mistake,pair,quick);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
       if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;

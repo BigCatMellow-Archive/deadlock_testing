@@ -68,4 +68,4 @@ The manual [Lab preview workflow](../../.github/workflows/lab-preview.yml) rebui
 
 ## Current state
 
-Initial fork setup: research copied, baseline app preserved, preview capture tooling added. Runtime validation requires running the preview workflow or local commands; no claim that browser captures or builds have passed until evidence exists. No visual redesign has been selected or implemented. Initial candidate order: Quick Buy/counters, team builder, component system, mobile/filter context, roster/items/abilities. See research experiment plan for details.
+Experimental overhaul: see [experiment record](experiments/2026-12-13-overhaul.md). The experiment branch triggers a fork-only preview build and uploads fresh artifacts; generated files checked into Git are the baseline until rebuilt. Runtime and independent visual review are required before any production promotion.

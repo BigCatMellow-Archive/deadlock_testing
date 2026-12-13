@@ -305,6 +305,10 @@
       const done=reading.completed.includes(lesson.id);
       const mark=btn(done?'Completed · undo':'Mark complete',()=>{reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...reading.completed,lesson.id];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
       mark.setAttribute('aria-pressed',String(done));controls.append(mark);
+      controls.append(make('p','lab-learning-note','Completion tracks reviewed lessons, not mastery.'));
+      if(lesson.group==='Fundamentals'&&lesson.id!=='fundamentals-practice'){
+        controls.append(btn('Practice what you learned',()=>selectLesson('fundamentals-practice')));
+      }
       pager.append(controls);
       if(i>0)pager.append(btn('← '+lessons[i-1].title,()=>selectLesson(lessons[i-1].id)));
       if(i+1<lessons.length)pager.append(btn('Next: '+lessons[i+1].title,()=>selectLesson(lessons[i+1].id),'primary'));

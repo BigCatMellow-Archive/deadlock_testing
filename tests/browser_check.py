@@ -186,7 +186,7 @@ with sync_playwright() as p:
             page.set_viewport_size({"width":width,"height":height})
         def open_utility(name,desktop_selector):
             if width<=760:
-                page.locator(".ux-mobile-nav button").click()
+                page.locator(".ux-mobile-nav button.lab-more").click()
                 page.locator("#ux-more").get_by_role("button",name=name,exact=True).click()
             else:
                 page.locator(desktop_selector).click()
@@ -845,6 +845,9 @@ with sync_playwright() as p:
         queue = page.locator(".qb-shop")
         queue.wait_for()
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
+        assert page.locator(".lab-next-purchase").is_visible()
+        assert not page.locator(".lab-bonus-details").evaluate("e=>e.open")
+        page.locator(".lab-bonus-details summary").first.click()
         page.evaluate("artSet(true)")
         quick_buy_actions = [
             queue.get_by_role("button", name="Edit queue"),
@@ -1021,7 +1024,7 @@ with sync_playwright() as p:
         assert page.locator("#profile [data-learning-key]").count() == 0
         if width == 390:
             assert page.locator(".ux-mobile-nav").is_visible()
-            page.locator(".ux-mobile-nav button").click()
+            page.locator(".ux-mobile-nav button.lab-more").click()
             page.locator("#ux-more").wait_for(state="visible")
             page.keyboard.press("Escape")
         page.evaluate("go('learn/fundamentals-1')")

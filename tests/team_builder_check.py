@@ -51,6 +51,9 @@ with sync_playwright() as p:
                 });
             })"""), f"{tag} {state} icons without frames with small gaps and full tap targets")
 
+        check(page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')"), f"{tag} compact is default")
+        page.get_by_role("button", name="Cinematic", exact=True).click()
+        # Existing cinematic regression remains required.
         # Your team: Haze, Wraith, Vindicta (all gun, no healer).
         page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
         team_picker(page, ["Haze", "Wraith", "Vindicta"])
