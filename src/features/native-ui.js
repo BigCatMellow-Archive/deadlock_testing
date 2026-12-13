@@ -2,6 +2,23 @@
 (() => {
   'use strict';
   const sources = {
+  "learn-health": "property-icons/health.svg",
+  "learn-heal": "property-icons/heal.svg",
+  "learn-bullet": "property-icons/damage_bullet.svg",
+  "learn-spirit": "property-icons/damage_magic_color.svg",
+  "learn-melee": "property-icons/melee.svg",
+  "learn-bullet-resist": "property-icons/armor_bullet_color.svg",
+  "learn-spirit-resist": "property-icons/armor_spirit.svg",
+  "learn-lifesteal": "property-icons/health_steal.svg",
+  "learn-stamina": "property-icons/move_stamina.svg",
+  "learn-movement": "property-icons/move_speed.svg",
+  "learn-cooldown": "property-icons/cooldown.svg",
+  "learn-duration": "property-icons/duration.svg",
+  "learn-stun": "property-icons/condition_stun.svg",
+  "learn-slow": "property-icons/condition_slow.svg",
+  "learn-silence": "property-icons/condition_silence.svg",
+  "learn-disarm": "property-icons/condition_disarm.svg",
+  "learn-cleanse": "property-icons/debuff_remove.svg",
   "fire": "property-icons/fire_rate.svg",
   "ammo": "property-icons/ammo.svg",
   "antiheal": "property-icons/debuff_healing_reduction.svg",

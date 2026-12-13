@@ -747,6 +747,7 @@ with sync_playwright() as p:
         assert stages.count() == 2
         assert stages.nth(0).locator(".hb-rotation-lanes>div").nth(0).locator("[data-hb-hero='kelvin']").count() == 1
         assert stages.nth(1).locator(".hb-rotation-lanes>div").nth(1).locator("[data-hb-hero='kelvin']").count() == 1
+        assert rotation.locator('img[data-art="hero-minimap:kelvin"]').count() == 2
         assert rotation.locator(".hb-rotation-lanes>div>span").all_text_contents() == ["2 : 2","2 : 2","2 : 2","1 : 2","3 : 2","2 : 2"]
         page.evaluate("go('learn/advanced-7')")
         peel=page.locator("[data-diagram='peel']")
@@ -755,9 +756,10 @@ with sync_playwright() as p:
         assert peel.locator(".hb-hero-chip>span:last-child").all_text_contents() == ["Carry · Ally","Protector · Ally","Attacker · Enemy"]
         assert peel.locator(".hb-portrait").count() == 3
         assert peel.locator(".hb-hero-chip").evaluate_all("nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+2)")
-        assert page.locator("#chapters .hb-visual img[data-art]").evaluate_all("nodes=>nodes.every(n=>/^(hero:|city:)/.test(n.dataset.art))")
+        assert page.locator("#chapters .hb-visual img[data-art]").evaluate_all("nodes=>nodes.every(n=>/^(hero-icon:|hero-minimap:|city:)/.test(n.dataset.art))")
         page.evaluate("go('learn/fundamentals-8')")
         page.locator("#fundamentals-8:visible").wait_for()
+        assert page.locator('#fundamentals-8 [data-native-glyph^="learn-"]').count() >= 10
         assert page.locator("#chapters .chapter:visible").count() == 1
         assert page.locator("#chapters .chapter details").count() == 0
         assert page.locator(".zip-toc [data-chapter='fundamentals-8']").get_attribute("aria-current") == "page"

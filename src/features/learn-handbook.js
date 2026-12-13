@@ -31,8 +31,13 @@
   const svg=(w,h,label,body)=>'<svg class="hb-map" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+safe(label)+'" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
   const artwork=(key,cls)=>'<img class="'+cls+'" data-art="'+key+'" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" aria-hidden="true">';
   const scene=(body,key='street')=>'<div class="hb-scene">'+artwork('city:'+key,'hb-scene-art')+'<div class="hb-scene-content">'+body+'</div></div>';
-  const portrait=(name,side)=>'<span class="hb-portrait hb-'+side+'" data-hb-hero="'+safe(name.toLowerCase())+'"><span class="hb-portrait-fallback" aria-hidden="true">'+safe(name[0])+'</span>'+artwork('hero:'+name.toLowerCase(),'hb-portrait-art')+'</span>';
-  const marker=(x,y,name,side,size=24)=>'<foreignObject x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"><div xmlns="http://www.w3.org/1999/xhtml" class="hb-map-portrait">'+portrait(name,side)+'</div></foreignObject>';
+  // Local fallbacks share the verified offline and hosted art registry keys.
+  for(const name of ['Wraith','Kelvin','Paradox','Dynamo','Lash','Abrams']){
+    for(const [kind,file] of [['hero-minimap','minimap'],['hero-icon','icon']])
+      artAdd(kind+':'+artNorm(name),'../docs/wiki/art/game/heroes/'+name.toLowerCase()+'/'+file+'.png');
+  }
+  const portrait=(name,side,kind='hero-icon')=>'<span class="hb-portrait hb-'+side+'" data-hb-hero="'+safe(name.toLowerCase())+'"><span class="hb-portrait-fallback" aria-hidden="true">'+safe(name[0])+'</span>'+artwork(kind+':'+artNorm(name),'hb-portrait-art')+'</span>';
+  const marker=(x,y,name,side,size=24)=>'<foreignObject x="'+(x-size/2)+'" y="'+(y-size/2)+'" width="'+size+'" height="'+size+'"><div xmlns="http://www.w3.org/1999/xhtml" class="hb-map-portrait">'+portrait(name,side,'hero-minimap')+'</div></foreignObject>';
   const example=(text)=>'<p class="hb-example">'+safe(text)+'</p>';
   const chip=(name,role,side)=>'<div class="hb-hero-chip hb-'+side+'">'+portrait(name,side)+'<strong>'+safe(name)+'</strong><span>'+safe(role)+'</span></div>';
   const line=(x1,y1,x2,y2,cls='hb-route')=>'<path class="'+cls+'" d="M'+x1+' '+y1+'L'+x2+' '+y2+'" />';
@@ -150,6 +155,20 @@
     const c=make('details','chapter hb-lesson');c.id=lesson.id;c.dataset.lessonGroup=lesson.group;
     const summary=make('summary','hb-title');summary.append(make('span','',lesson.title));
     const body=make('div','chapter-body hb-body');body.innerHTML=markdown(lesson.source);
+    // Decorate exact table terms; keep labels and source text intact.
+    const termGlyphs={
+      'Health':'health','HP':'health','Max HP':'health','Healing':'heal',
+      'Weapon':'bullet','Weapon damage':'bullet','Bullet damage':'bullet','Spirit':'spirit','Spirit damage':'spirit',
+      'Melee damage':'melee','Bullet resistance':'bullet-resist','Spirit resistance':'spirit-resist',
+      'Lifesteal':'lifesteal','Stamina':'stamina','Mobility':'movement','Cooldown':'cooldown',
+      'Duration':'duration','Stun':'stun','Slow':'slow','Silence':'silence',
+      'Disarm':'disarm','Cleanse':'cleanse'
+    };
+    for(const cell of body.querySelectorAll('tbody tr > td:first-child')){
+      const key=termGlyphs[cell.textContent.trim()];
+      const glyph=key&&window.CompanionNativeUI?.icon('learn-'+key,'native-learn-glyph');
+      if(glyph)cell.prepend(glyph);
+    }
     const example=[...body.querySelectorAll('p > strong')].find(el=>
       el.textContent==='M1' && el.nextSibling?.textContent?.startsWith(' means Mouse Button 1'));
     const input=example && window.CompanionNativeUI?.icon('m1','native-learn-glyph');

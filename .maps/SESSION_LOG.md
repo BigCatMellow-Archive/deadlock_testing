@@ -96,3 +96,7 @@ Append-only save points (`maps save`). Newest at the bottom. `maps resume` shows
 - Did: Cards: gun info now a labeled mini table (Fires/Range/Aiming/Magazine/Rhythm, values clickable); tip removed from cards (kept on profile); dist rebuilt
 - Next: bigboss feedback
 
+
+## 2026-12-12 — Learn game icons
+
+Reused existing manifest-verified hero minimap icons in tactical diagrams, hero icons in role examples, and native stat/status glyphs beside exact table terms. Rebuilt offline and web outputs. `python3 tests/check.py`: 0 failures. MAPS CLI is unavailable on this machine; MISSION.md and the referenced Windows team files are absent. Changes remain local pending owner approval to push/publish.

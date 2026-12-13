@@ -2006,3 +2006,8 @@ html.art-disabled .native-ui-glyph{display:none}
   #profile .bp-order-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
   #profile .bp-chip{max-width:none;flex:1 1 100%}
 }
+
+/* Keep minimap silhouettes fully visible inside tactical markers. */
+#learn .hb-map-portrait .hb-portrait-art{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
+#learn .hb-body td .native-learn-glyph{display:inline-block;width:1.25em;height:1.25em;vertical-align:middle;margin-inline-end:.45em}
+html.art-disabled #learn .hb-body td .native-learn-glyph{display:none}
