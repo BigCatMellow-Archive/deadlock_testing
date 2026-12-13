@@ -534,7 +534,9 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("artSet(false)")
 
-        assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
+        assert page.locator(".ux-weapon-panel, .ux-modebar").count() == 0
+        assert page.locator("#heroActive").count() == 1
+        # The redesigned roster exposes removable selected filters, but choices remain modal.
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
         close = page.get_by_role('button', name='Close Filter heroes', exact=True)

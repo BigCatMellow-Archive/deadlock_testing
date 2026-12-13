@@ -14,6 +14,8 @@ follow the [clear-writing standard](docs/clear-writing.md).
 
 ## Use it
 
+**Browser preview:** [Open the testing lab](https://bigcatmellow-archive.github.io/deadlock_testing/). GitHub Pages must be enabled for this fork (Settings → Pages → Source: GitHub Actions). The fork-only Pages workflow rebuilds from current main, rather than serving the checked-in baseline HTML. This is an experimental preview, not a production release.
+
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
   self-contained file with manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Distinct profile artwork retains the existing fallback behavior.
 - **Online:** the hosted site opens `dist/web/`, the same page with each image and sound as its
