@@ -2308,3 +2308,114 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 #heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{min-height:0;align-items:center;padding:8px 10px}
 #heroes[data-lab-roster="index"] #heroGrid .ux-card-stage::after{height:auto;background:linear-gradient(90deg,transparent,var(--surface2) 28%)}
 @media(max-width:700px){.lab-roster-toolbar{gap:6px}.lab-mix-legend{gap:5px 8px;font-size:.68rem}:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name{min-height:40px;padding:8px}:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready,:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready.tall{max-height:34px}}
+
+/* Refined edition — one visual language, different density for different player jobs.
+   Shared art and semantic colors remain the established Deadlock companion identity. */
+:root{--refine-space:clamp(12px,1.5vw,22px);--refine-rule:color-mix(in srgb,var(--game-frame) 75%,var(--game-title));--refine-inset:color-mix(in srgb,var(--surface) 85%,var(--surface2))}
+#home .lab-dispatch{display:flex;flex-direction:column;background:none;border:0;gap:12px;margin-bottom:24px}
+#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){height:auto;min-height:clamp(260px,32vw,420px);border:1px solid var(--game-frame);border-radius:6px;overflow:hidden}
+#home .lab-dispatch-tools{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:8px 20px;padding:10px 0;border:0;border-bottom:1px solid var(--dispatch-rule);align-items:center}
+#home .lab-dispatch-tools>.lab-kicker{grid-column:1/-1;line-height:1;color:var(--muted)}
+#home .lab-resume{margin:0;padding:8px 12px;border-inline-start:2px solid var(--game-title);background:transparent}
+#home .lab-resume-copy{font-size:.85rem;margin-bottom:7px}
+#home .lab-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#home .lab-launch-link{border-top:0;padding:7px 4px;min-height:44px;gap:8px}
+#home .lab-launch-link strong{font-size:.86rem}
+#home .lab-launch-link small{font-size:.73rem}
+#home .lab-home-shelf{margin-top:4px}
+#home .lab-home-shelf .lab-section-head{margin-bottom:14px}
+#profile .proto-overview .lab-field-brief{background:transparent;border:0;padding:0;gap:12px;margin-bottom:20px}
+#profile .lab-field-brief .zip-dossier-intro{gap:var(--refine-space)}
+#profile .lab-field-brief .zip-dossier-mistake{border:0!important;border-inline-start:2px solid var(--game-title)!important;border-radius:0;background:var(--refine-inset);padding:12px 16px}
+#profile .lab-field-brief .zip-dossier-mistake>h3{margin:0 0 6px;font-size:.9rem}
+#profile .lab-field-brief .zip-dossier-mistake>p{margin:0;line-height:1.5}
+#profile .lab-hero-reference{display:grid;gap:20px}
+#profile .lab-hero-reference>.zip-dossier-pair{margin:0}
+#profile .lab-hero-reference>.zip-dossier-abilities{margin:0}
+#profile .zip-ability-entry{min-width:0}
+#profile .zip-ability-copy p{line-height:1.48;overflow-wrap:anywhere}
+#profile .proto-ability-panel .proto-ability-copy p{line-height:1.33;letter-spacing:.015em;text-wrap:pretty}
+#profile .proto-ability-detail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile{min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(76px,104px)!important}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{margin:0!important;padding-bottom:8px!important;text-align:left!important;min-width:0}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:clamp(36px,4vw,64px);width:auto;max-width:100%;object-fit:contain}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{align-self:center;justify-self:end;max-height:104px}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco{align-self:flex-start;line-height:1.3}
+#profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:8px 0;margin-bottom:6px}
+#profile .lab-match-tally{display:flex;gap:12px;align-items:baseline;font-variant-numeric:tabular-nums}
+#profile .lab-match-enemy-count{white-space:nowrap}
+#profile .qb-root .qb-layout{gap:14px var(--refine-space)}
+#profile .qb-root .lab-next-purchase{border:1px solid var(--game-frame);border-inline-start:3px solid var(--game-title);border-radius:4px;background:var(--refine-inset);padding:12px}
+#profile .lab-next-purchase .qb-item-label strong{font-size:clamp(1rem,1.55vw,1.25rem)}
+#profile .lab-buy-effect{font-size:.84rem;line-height:1.42;margin:8px 0 0}
+#profile .lab-upcoming{font:750 .85rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.06em;color:var(--game-title);margin:0 0 6px}
+#profile .lab-counter-empty{padding:14px 0}
+#profile .lab-counter-empty strong{font-size:.94rem;color:var(--fg)}
+#profile .lab-counter-empty p{margin:5px 0 10px}
+#profile .lab-counter-pick{min-height:44px;padding:8px 12px;border:1px solid var(--game-title);border-radius:3px;background:transparent;color:var(--game-title);font-weight:700}
+#profile .lab-counter-pick:hover{background:var(--game-active);color:var(--game-active-text)}
+#profile .lab-alternative-label{display:block;flex-basis:100%;font-size:.74rem;color:var(--muted);margin:4px 0}
+#profile .lab-build-secondary{margin-top:10px;border-top:1px solid var(--game-frame)}
+#profile .lab-build-secondary>details>summary{min-height:44px;align-content:center}
+#profile .lab-planner-guide{padding:8px 12px;border-inline-start:2px solid var(--game-title);line-height:1.4}
+#profile .lab-planner-workbench{gap:var(--refine-space)}
+#profile .lab-planner-workbench>.bp-catalog{padding-inline-start:var(--refine-space)}
+#profile .bp-order-list .bp-order-item{border-bottom:1px solid var(--line)}
+:is(#itemGrid,.bp-shop) .lab-tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 9px;border-bottom:1px solid var(--game-frame);margin-bottom:10px}
+:is(#itemGrid,.bp-shop) .lab-tier-head h2{margin:0!important}
+.lab-tier-cost{font-size:.77rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#items .lab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 0;line-height:1.4}
+#items .lab-empty p{margin:0 0 4px}
+#items .lab-needs{gap:6px}
+#items .lab-need{border-radius:3px!important}
+#items .lab-item-context{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#team .lab-team-brief{margin:0 0 16px;color:var(--muted);font-size:.88rem;line-height:1.4;max-width:75ch}
+#team .tb-board{border-radius:4px}
+#team .tb-card{border-top:2px solid var(--game-frame);padding-top:12px}
+#team .tb-card h3{margin-bottom:10px}
+#team .tb-line{padding-block:12px;border-bottom:1px solid var(--line)}
+#team .tb-line:last-child{border-bottom:0}
+#team .lab-team-reason{padding-inline-start:10px;border-inline-start:2px solid var(--c,var(--game-frame));line-height:1.4}
+#team .tb-item{border-radius:3px!important;max-width:100%;text-align:left;white-space:normal}
+#compare .lab-compare-intro{align-items:baseline;border-bottom:1px solid var(--game-frame)}
+#compare .lab-compare-panel .ux-compare-table td{font-variant-numeric:tabular-nums;line-height:1.4}
+#compare .lab-compare-panel .ux-compare-table tr:nth-child(2n) td{background:transparent}
+#compare .lab-compare-panel .ux-compare-table th{background:var(--refine-inset);border-inline:0}
+#compare .lab-compare-panel .ux-compare-table tr{border-bottom:1px solid var(--line)}
+#tracker .zip-trial{padding:12px 0;gap:12px}
+#tracker .zip-trial-bars{font-variant-numeric:tabular-nums}
+#tracker .zip-trial .zip-rating{color:var(--game-title)}
+#learn .lab-reading-status{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+#learn .lab-reading-status .zip-progress{margin:0;flex:1}
+#learn .lab-reading-meter{width:min(26%,130px);height:6px;accent-color:var(--game-title)}
+#learn .lab-contents>summary{padding:8px 0;border-bottom:1px solid var(--game-frame)}
+#learn .zip-reader .chapter{border-top-width:2px;padding:clamp(14px,2.3vw,26px)}
+#learn .hb-body>p,#learn .hb-body>ul,#learn .hb-body>ol{line-height:1.6}
+#learn .hb-body .hb-worked-example,#learn .hb-body .hb-quiz-scene{border-inline-start-width:2px}
+#learn .hb-complete{border-top:1px solid var(--game-frame);padding-top:10px}
+#companion-item-tooltip .tip-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#companion-item-tooltip .lab-tip-effect{line-height:1.45;font-size:.91rem;margin:10px 0}
+#companion-item-tooltip .lab-tip-stats{border-top:1px solid var(--game-frame);padding-top:9px;margin-top:10px}
+#companion-item-tooltip .lab-tip-stats .lab-kicker{color:inherit;margin-bottom:6px}
+#companion-item-tooltip .tip-stats{font-variant-numeric:tabular-nums}
+.ux-dialog-head,.dialog-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+.ux-dialog-footer{border-top:1px solid var(--game-frame);padding-top:10px;gap:8px}
+.ux-dialog-body{min-width:0}
+.ux-search-result{min-height:44px;border-radius:3px!important}
+:is(.ux-dialog,.dialog-head,#workspace) :is(button,input,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:230px}
+ #home .lab-dispatch-tools{grid-template-columns:1fr;gap:8px}
+ #home .lab-dispatch-tools>.lab-kicker{grid-column:auto}
+ #home .lab-launch{gap:4px 8px}
+ #home .lab-launch-link{min-height:48px}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-height:72px}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:38px}
+ #profile .lab-match-status{font-size:.78rem}
+ #profile .lab-match-tally{gap:8px}
+ #profile .lab-planner-workbench>.bp-catalog{padding-inline-start:0}
+ #learn .lab-reading-status{gap:8px}
+ #team .lab-team-reason{font-size:.8rem}
+}
+html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr)!important}

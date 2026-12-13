@@ -411,7 +411,10 @@
   ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
     grid.replaceChildren();
     for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
+      const section=el('section','ux-shop-tier');const tierHead=el('div','lab-tier-head');
+      tierHead.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));
+      if(group.tier>=1&&group.tier<=4)tierHead.append(el('span','lab-tier-cost',[800,1600,3200,6400][group.tier-1].toLocaleString()+' souls'));
+      section.append(tierHead);const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
         for(const item of column.items)tiles.append(tile(item));
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
@@ -455,7 +458,12 @@
       if(itemPurpose)tile.append(el('span','lab-item-effect',item.effect));
       return tile;
     });
-    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
+    if(!visible.length){
+      const empty=el('div','lab-empty');
+      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the selected filters.'));
+      empty.append(button('Clear search and filters',()=>{byId('itemSearch').value='';itemColor.value='';itemTier.value='';itemPurpose='';renderItems();byId('itemSearch').focus()},'primary'));
+      grid.prepend(empty);
+    }
     artRefresh()
   };
   // Compare aligned rows, no inferred winners.
@@ -471,7 +479,7 @@
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
-    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Compare the same attributes, not an overall winner.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
+    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Choose by playstyle, not by an overall score.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
   const originalTrial=byId('saveTrial').closest('.panel');originalTrial.classList.add('ux-playtest-original');
@@ -612,7 +620,7 @@
   const homePage=byId('home'),mast=homePage.querySelector('.hero-banner');
   const spread=el('div','lab-dispatch'),dispatch=el('section','lab-dispatch-tools');
   dispatch.setAttribute('aria-label','Start or resume');
-  dispatch.append(el('span','lab-kicker','The companion'),el('h2','','Back to the streets'));
+  dispatch.append(el('span','lab-kicker','Your companion'));
   const resume=el('div','lab-resume');
   const resumeButton=button('Browse heroes',()=>go('heroes'),'primary lab-resume-action');
   const resumeCopy=el('p','lab-resume-copy','Choose a hero to get started.');
@@ -644,9 +652,9 @@
   viewBar.append(viewModes);
   byId('heroFilters').after(viewBar);
   setRosterView('gallery');
-  const edition=el('div','lab-edition','Testing lab · Illustrated edition');
+  const edition=el('div','lab-edition','Testing lab · Refined edition');
   byId('nav').querySelector('.ux-sidebar-brand').after(edition);
-  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Illustrated edition'));
+  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Refined edition'));
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
@@ -671,7 +679,7 @@
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const h=H.get(recent);
-    resumeCopy.textContent=h?'Continue your '+h.name+' build.':'Choose a hero to get started.';
+    resumeCopy.textContent=h?'Continue playing '+h.name:'Find a hero that suits you';
     resumeButton.textContent=h?'Open '+h.name+' build':'Browse heroes';
     resumeButton.onclick=()=>go(h?'hero/'+h.id+'/builds':'heroes');
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;

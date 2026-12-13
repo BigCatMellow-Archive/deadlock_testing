@@ -69,7 +69,7 @@
     const groups=heroes.map(h=>{const trials=state.trials.filter(t=>t.hero===h.id);return {h,trials,scores:dimensions.map((_,i)=>trials.length?trials.reduce((sum,t)=>sum+t.ratings[i],0)/trials.length:0)}}).filter(g=>g.trials.length).sort((a,b)=>b.scores[4]-a.scores[4]);
     ranks.replaceChildren();
     if(!groups.length)return;
-    ranks.append(make('h3','zip-deco','Your favorites so far'));
+    ranks.append(make('h3','zip-deco','Heroes you enjoyed most'));
     groups.forEach((g,i)=>{
       const row=make('article','zip-trial'),rank=make('strong','',String(i+1)),portrait=make('div');portrait.innerHTML=heroArt(g.h);const art=portrait.firstElementChild;
       const name=make('div');name.append(make('h3','',g.h.name),make('p','muted small',g.trials.length+' playtest'+(g.trials.length===1?'':'s')+' · last: '+g.trials.at(-1).date));
@@ -203,8 +203,9 @@
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
     const brief=make('div','lab-field-brief');
-    brief.append(make('div','lab-kicker','Field briefing'),intro,mistake);
-    p.replaceChildren(brief,quick,pair);
+    brief.append(intro,mistake);
+    const reference=make('div','lab-hero-reference');reference.append(quick,pair);
+    p.replaceChildren(brief,reference);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
       if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;

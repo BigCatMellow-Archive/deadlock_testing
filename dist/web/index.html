@@ -2848,6 +2848,117 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 #heroes[data-lab-roster="index"] #heroGrid .ux-card-stage::after{height:auto;background:linear-gradient(90deg,transparent,var(--surface2) 28%)}
 @media(max-width:700px){.lab-roster-toolbar{gap:6px}.lab-mix-legend{gap:5px 8px;font-size:.68rem}:is(#heroGrid,#homeHeroes) .ux-card-stage .ux-card-name{min-height:40px;padding:8px}:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready,:is(#heroGrid,#homeHeroes) .ux-card-name .hero-name-img.ready.tall{max-height:34px}}
 
+/* Refined edition — one visual language, different density for different player jobs.
+   Shared art and semantic colors remain the established Deadlock companion identity. */
+:root{--refine-space:clamp(12px,1.5vw,22px);--refine-rule:color-mix(in srgb,var(--game-frame) 75%,var(--game-title));--refine-inset:color-mix(in srgb,var(--surface) 85%,var(--surface2))}
+#home .lab-dispatch{display:flex;flex-direction:column;background:none;border:0;gap:12px;margin-bottom:24px}
+#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){height:auto;min-height:clamp(260px,32vw,420px);border:1px solid var(--game-frame);border-radius:6px;overflow:hidden}
+#home .lab-dispatch-tools{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:8px 20px;padding:10px 0;border:0;border-bottom:1px solid var(--dispatch-rule);align-items:center}
+#home .lab-dispatch-tools>.lab-kicker{grid-column:1/-1;line-height:1;color:var(--muted)}
+#home .lab-resume{margin:0;padding:8px 12px;border-inline-start:2px solid var(--game-title);background:transparent}
+#home .lab-resume-copy{font-size:.85rem;margin-bottom:7px}
+#home .lab-launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#home .lab-launch-link{border-top:0;padding:7px 4px;min-height:44px;gap:8px}
+#home .lab-launch-link strong{font-size:.86rem}
+#home .lab-launch-link small{font-size:.73rem}
+#home .lab-home-shelf{margin-top:4px}
+#home .lab-home-shelf .lab-section-head{margin-bottom:14px}
+#profile .proto-overview .lab-field-brief{background:transparent;border:0;padding:0;gap:12px;margin-bottom:20px}
+#profile .lab-field-brief .zip-dossier-intro{gap:var(--refine-space)}
+#profile .lab-field-brief .zip-dossier-mistake{border:0!important;border-inline-start:2px solid var(--game-title)!important;border-radius:0;background:var(--refine-inset);padding:12px 16px}
+#profile .lab-field-brief .zip-dossier-mistake>h3{margin:0 0 6px;font-size:.9rem}
+#profile .lab-field-brief .zip-dossier-mistake>p{margin:0;line-height:1.5}
+#profile .lab-hero-reference{display:grid;gap:20px}
+#profile .lab-hero-reference>.zip-dossier-pair{margin:0}
+#profile .lab-hero-reference>.zip-dossier-abilities{margin:0}
+#profile .zip-ability-entry{min-width:0}
+#profile .zip-ability-copy p{line-height:1.48;overflow-wrap:anywhere}
+#profile .proto-ability-panel .proto-ability-copy p{line-height:1.33;letter-spacing:.015em;text-wrap:pretty}
+#profile .proto-ability-detail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile{min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(76px,104px)!important}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{margin:0!important;padding-bottom:8px!important;text-align:left!important;min-width:0}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:clamp(36px,4vw,64px);width:auto;max-width:100%;object-fit:contain}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{align-self:center;justify-self:end;max-height:104px}
+#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco{align-self:flex-start;line-height:1.3}
+#profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:8px 0;margin-bottom:6px}
+#profile .lab-match-tally{display:flex;gap:12px;align-items:baseline;font-variant-numeric:tabular-nums}
+#profile .lab-match-enemy-count{white-space:nowrap}
+#profile .qb-root .qb-layout{gap:14px var(--refine-space)}
+#profile .qb-root .lab-next-purchase{border:1px solid var(--game-frame);border-inline-start:3px solid var(--game-title);border-radius:4px;background:var(--refine-inset);padding:12px}
+#profile .lab-next-purchase .qb-item-label strong{font-size:clamp(1rem,1.55vw,1.25rem)}
+#profile .lab-buy-effect{font-size:.84rem;line-height:1.42;margin:8px 0 0}
+#profile .lab-upcoming{font:750 .85rem/1.2 var(--game-head);text-transform:uppercase;letter-spacing:.06em;color:var(--game-title);margin:0 0 6px}
+#profile .lab-counter-empty{padding:14px 0}
+#profile .lab-counter-empty strong{font-size:.94rem;color:var(--fg)}
+#profile .lab-counter-empty p{margin:5px 0 10px}
+#profile .lab-counter-pick{min-height:44px;padding:8px 12px;border:1px solid var(--game-title);border-radius:3px;background:transparent;color:var(--game-title);font-weight:700}
+#profile .lab-counter-pick:hover{background:var(--game-active);color:var(--game-active-text)}
+#profile .lab-alternative-label{display:block;flex-basis:100%;font-size:.74rem;color:var(--muted);margin:4px 0}
+#profile .lab-build-secondary{margin-top:10px;border-top:1px solid var(--game-frame)}
+#profile .lab-build-secondary>details>summary{min-height:44px;align-content:center}
+#profile .lab-planner-guide{padding:8px 12px;border-inline-start:2px solid var(--game-title);line-height:1.4}
+#profile .lab-planner-workbench{gap:var(--refine-space)}
+#profile .lab-planner-workbench>.bp-catalog{padding-inline-start:var(--refine-space)}
+#profile .bp-order-list .bp-order-item{border-bottom:1px solid var(--line)}
+:is(#itemGrid,.bp-shop) .lab-tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 9px;border-bottom:1px solid var(--game-frame);margin-bottom:10px}
+:is(#itemGrid,.bp-shop) .lab-tier-head h2{margin:0!important}
+.lab-tier-cost{font-size:.77rem;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+#items .lab-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 0;line-height:1.4}
+#items .lab-empty p{margin:0 0 4px}
+#items .lab-needs{gap:6px}
+#items .lab-need{border-radius:3px!important}
+#items .lab-item-context{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#team .lab-team-brief{margin:0 0 16px;color:var(--muted);font-size:.88rem;line-height:1.4;max-width:75ch}
+#team .tb-board{border-radius:4px}
+#team .tb-card{border-top:2px solid var(--game-frame);padding-top:12px}
+#team .tb-card h3{margin-bottom:10px}
+#team .tb-line{padding-block:12px;border-bottom:1px solid var(--line)}
+#team .tb-line:last-child{border-bottom:0}
+#team .lab-team-reason{padding-inline-start:10px;border-inline-start:2px solid var(--c,var(--game-frame));line-height:1.4}
+#team .tb-item{border-radius:3px!important;max-width:100%;text-align:left;white-space:normal}
+#compare .lab-compare-intro{align-items:baseline;border-bottom:1px solid var(--game-frame)}
+#compare .lab-compare-panel .ux-compare-table td{font-variant-numeric:tabular-nums;line-height:1.4}
+#compare .lab-compare-panel .ux-compare-table tr:nth-child(2n) td{background:transparent}
+#compare .lab-compare-panel .ux-compare-table th{background:var(--refine-inset);border-inline:0}
+#compare .lab-compare-panel .ux-compare-table tr{border-bottom:1px solid var(--line)}
+#tracker .zip-trial{padding:12px 0;gap:12px}
+#tracker .zip-trial-bars{font-variant-numeric:tabular-nums}
+#tracker .zip-trial .zip-rating{color:var(--game-title)}
+#learn .lab-reading-status{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+#learn .lab-reading-status .zip-progress{margin:0;flex:1}
+#learn .lab-reading-meter{width:min(26%,130px);height:6px;accent-color:var(--game-title)}
+#learn .lab-contents>summary{padding:8px 0;border-bottom:1px solid var(--game-frame)}
+#learn .zip-reader .chapter{border-top-width:2px;padding:clamp(14px,2.3vw,26px)}
+#learn .hb-body>p,#learn .hb-body>ul,#learn .hb-body>ol{line-height:1.6}
+#learn .hb-body .hb-worked-example,#learn .hb-body .hb-quiz-scene{border-inline-start-width:2px}
+#learn .hb-complete{border-top:1px solid var(--game-frame);padding-top:10px}
+#companion-item-tooltip .tip-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+#companion-item-tooltip .lab-tip-effect{line-height:1.45;font-size:.91rem;margin:10px 0}
+#companion-item-tooltip .lab-tip-stats{border-top:1px solid var(--game-frame);padding-top:9px;margin-top:10px}
+#companion-item-tooltip .lab-tip-stats .lab-kicker{color:inherit;margin-bottom:6px}
+#companion-item-tooltip .tip-stats{font-variant-numeric:tabular-nums}
+.ux-dialog-head,.dialog-head{border-bottom:1px solid var(--game-frame);padding-bottom:10px}
+.ux-dialog-footer{border-top:1px solid var(--game-frame);padding-top:10px;gap:8px}
+.ux-dialog-body{min-width:0}
+.ux-search-result{min-height:44px;border-radius:3px!important}
+:is(.ux-dialog,.dialog-head,#workspace) :is(button,input,select,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){
+ #home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:230px}
+ #home .lab-dispatch-tools{grid-template-columns:1fr;gap:8px}
+ #home .lab-dispatch-tools>.lab-kicker{grid-column:auto}
+ #home .lab-launch{gap:4px 8px}
+ #home .lab-launch-link{min-height:48px}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-height:72px}
+ #profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:38px}
+ #profile .lab-match-status{font-size:.78rem}
+ #profile .lab-match-tally{gap:8px}
+ #profile .lab-planner-workbench>.bp-catalog{padding-inline-start:0}
+ #learn .lab-reading-status{gap:8px}
+ #team .lab-team-reason{font-size:.8rem}
+}
+html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr)!important}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -6934,7 +7045,13 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const box = el('section', 'mb-threat');
     box.append(enemyPicker(ctx.rerender));
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
-    if (!team.length) { box.append(el('p', 'mb-threat-hint', 'Add enemy heroes to see counters.')); return { node: box, answered: false }; }
+    if (!team.length) {
+      const empty=el('div','lab-counter-empty');
+      empty.append(el('strong','','No enemies selected'),el('p','mb-threat-hint','Choose enemies to see which items can help.'));
+      const pick=el('button','lab-counter-pick','Choose enemy heroes');pick.type='button';
+      pick.addEventListener('click',()=>box.querySelector('.mb-slot')?.click());
+      empty.append(pick);box.append(empty);return {node:box,answered:false};
+    }
     if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
     // The answer: biggest threat -> the item for it.
     const top = rows[0], answer = el('div', 'mb-answer');
@@ -6950,13 +7067,14 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const card = ctx.card(top.answer, top.why);
     card.classList.add('mb-answer-card');
     answer.append(threat, arrow, card);
-    box.append(el('p','lab-counter-context','Situational response · consider if this threat is causing problems.'));
+    box.append(el('p','lab-counter-context','Situational counter · buy if this threat is causing problems.'));
     box.append(answer);
     // The other threats, one tap to make any of them the main answer.
     if (rows.length > 1) {
       const also = el('div', 'mb-also');
       also.setAttribute('role', 'group');
       also.setAttribute('aria-label', 'Other threats');
+      also.append(el('span','lab-alternative-label','Other threats'));
       rows.slice(1).forEach(r => {
         const b = el('button', 'mb-also-item'); b.type = 'button';
         b.style.setProperty('--threat', r.color);
@@ -7167,7 +7285,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       views.append(control);
     }
     heading.append(views);
-    const head=[heading];
+    const hint=el('p','lab-team-brief','Choose both teams to identify gaps, useful heroes and situational item counters.');
+    const head=[heading,hint];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -7242,7 +7361,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes.'));
+    if (!mine.length) needs.append(el('p', 'tb-hint', 'Choose allies above to reveal team gaps and suggested picks.'));
     else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
@@ -7268,7 +7387,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
     const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add enemy heroes.'));
+    if (!enemy.length) against.append(el('p', 'tb-hint', 'Choose enemies above to reveal counters.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
@@ -7278,6 +7397,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       line.append(el('b', '', r.t.name), row);
       const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
       item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
+      item.dataset.counterReason=r.t.why;
       item.innerHTML = itemArt(I.get(r.t.items[0]));
       item.append(el('span', '', r.t.items[0]));
       row.append(item);
@@ -9175,6 +9295,8 @@ window.CompanionQuickBuyData = {
     const layout = node('div','bp-top');
     const browser = node('section','bp-catalog bp-shopview');
     const aside = node('div','bp-side');
+    order.setAttribute('aria-label','Draft purchase order');
+    browser.setAttribute('aria-label','Browse items for your draft');
     const totals = node('div','bp-totals');
     const library = node('section','bp-library');
     const status = node('p','bp-status');
@@ -9219,7 +9341,7 @@ window.CompanionQuickBuyData = {
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
-    const guide=node('p','lab-planner-guide','Draft your purchase order here. Changes only affect Quick Buy when you apply the draft.');
+    const guide=node('p','lab-planner-guide','Planning mode · apply your draft to update Quick Buy. Your current match purchases stay separate.');
     box.append(heading,guide,counter,workbench,status);
 
     let answers = new Map();
@@ -10082,7 +10204,7 @@ window.CompanionQuickBuyData = {
         lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
         lead.append(node('p','lab-buy-effect',I.get(visible[0])?.effect||''));
         queue.append(lead);
-        if(visible.length>1)tail.append(node('p','lab-kicker lab-upcoming','Coming up'));
+        if(visible.length>1)tail.append(node('h3','lab-upcoming','Coming up'));
         visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
       }
     } else queue.append(node('p','qb-note','Queue empty. Add an item to plan your next buy.'));
@@ -10126,7 +10248,10 @@ window.CompanionQuickBuyData = {
     const secondary=node('div','lab-build-secondary');
     secondary.append(inventory,bonusDetails,actions);
     const status=node('div','lab-match-status');
-    status.append(node('span','lab-kicker','Match workspace'),node('strong','',marked.length+' bought'),node('span','',pending.length+' remaining'),node('span','',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
+    status.append(node('span','lab-kicker','Your match'));
+    const tally=node('div','lab-match-tally');
+    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' in queue'));
+    status.append(tally,node('span','lab-match-enemy-count',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
     root.replaceChildren(modes,status,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();
@@ -10683,7 +10808,10 @@ window.CompanionQuickBuyData = {
   ux.shopGrid=(grid,visible,tile=ux.shopTile)=>{
     grid.replaceChildren();
     for(const group of shopGroups(visible).filter(g=>g.columns.some(column=>column.items.length))){
-      const section=el('section','ux-shop-tier');section.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));const row=el('div','ux-shop-row');section.append(row);
+      const section=el('section','ux-shop-tier');const tierHead=el('div','lab-tier-head');
+      tierHead.append(el('h2','',group.tier===5?'Street Brawl legendary':'Tier '+group.tier));
+      if(group.tier>=1&&group.tier<=4)tierHead.append(el('span','lab-tier-cost',[800,1600,3200,6400][group.tier-1].toLocaleString()+' souls'));
+      section.append(tierHead);const row=el('div','ux-shop-row');section.append(row);
       for(const column of group.columns){const i=colors.indexOf(column.color),col=el('div','ux-shop-col');col.dataset.color=column.color;col.style.setProperty('--ux-color','var(--'+column.color.toLowerCase()+')');col.append(el('h3','',cats[i]));const tiles=el('div','ux-shop-items');
         for(const item of column.items)tiles.append(tile(item));
         if(!column.items.length)tiles.append(el('span','muted small','No items'));col.append(tiles);row.append(col)
@@ -10727,7 +10855,12 @@ window.CompanionQuickBuyData = {
       if(itemPurpose)tile.append(el('span','lab-item-effect',item.effect));
       return tile;
     });
-    if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
+    if(!visible.length){
+      const empty=el('div','lab-empty');
+      empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the selected filters.'));
+      empty.append(button('Clear search and filters',()=>{byId('itemSearch').value='';itemColor.value='';itemTier.value='';itemPurpose='';renderItems();byId('itemSearch').focus()},'primary'));
+      grid.prepend(empty);
+    }
     artRefresh()
   };
   // Compare aligned rows, no inferred winners.
@@ -10743,7 +10876,7 @@ window.CompanionQuickBuyData = {
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
-    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Compare the same attributes, not an overall winner.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
+    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Choose by playstyle, not by an overall score.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
   const originalTrial=byId('saveTrial').closest('.panel');originalTrial.classList.add('ux-playtest-original');
@@ -10884,7 +11017,7 @@ window.CompanionQuickBuyData = {
   const homePage=byId('home'),mast=homePage.querySelector('.hero-banner');
   const spread=el('div','lab-dispatch'),dispatch=el('section','lab-dispatch-tools');
   dispatch.setAttribute('aria-label','Start or resume');
-  dispatch.append(el('span','lab-kicker','The companion'),el('h2','','Back to the streets'));
+  dispatch.append(el('span','lab-kicker','Your companion'));
   const resume=el('div','lab-resume');
   const resumeButton=button('Browse heroes',()=>go('heroes'),'primary lab-resume-action');
   const resumeCopy=el('p','lab-resume-copy','Choose a hero to get started.');
@@ -10916,9 +11049,9 @@ window.CompanionQuickBuyData = {
   viewBar.append(viewModes);
   byId('heroFilters').after(viewBar);
   setRosterView('gallery');
-  const edition=el('div','lab-edition','Testing lab · Illustrated edition');
+  const edition=el('div','lab-edition','Testing lab · Refined edition');
   byId('nav').querySelector('.ux-sidebar-brand').after(edition);
-  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Illustrated edition'));
+  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Refined edition'));
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
@@ -10943,7 +11076,7 @@ window.CompanionQuickBuyData = {
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const h=H.get(recent);
-    resumeCopy.textContent=h?'Continue your '+h.name+' build.':'Choose a hero to get started.';
+    resumeCopy.textContent=h?'Continue playing '+h.name:'Find a hero that suits you';
     resumeButton.textContent=h?'Open '+h.name+' build':'Browse heroes';
     resumeButton.onclick=()=>go(h?'hero/'+h.id+'/builds':'heroes');
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
@@ -12073,6 +12206,7 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"audio/voice-abrams.mp3","selec
   function enhance(){
     if(!profile||!currentHero)return;
     profile.dataset.labTab=profileTab;
+    document.getElementById('profile').dataset.labTab=profileTab;
     const header=profile.querySelector('.profile-head');
     if(!header||header.classList.contains('proto-profile'))return;
     const h=currentHero,copy=Array.from(header.children).find(n=>n.querySelector('h1'));
@@ -12143,6 +12277,8 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"audio/voice-abrams.mp3","selec
           }
           trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
           copy.classList.add('proto-ability-copy');
+          trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
+          const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
@@ -12445,10 +12581,12 @@ window.DeadlockHandbookSources={
   const toc=make('nav','zip-toc hb-toc');toc.setAttribute('aria-label','Guide chapters');
   const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No lessons match. Try another search.');
   progress.setAttribute('aria-live','polite');empty.hidden=true;
+  const meter=make('progress','lab-reading-meter');meter.max=lessons.length;meter.value=0;meter.setAttribute('aria-label','Lessons marked complete');
   const groupBar=make('div','hb-groups');groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Learning level');
   const contents=make('details','lab-contents');contents.open=true;
   contents.append(make('summary','','Lesson contents'),toc);
-  root.before(groupBar,progress,shell);shell.append(contents,reader);reader.append(root,empty,pager);
+  const readingStatus=make('div','lab-reading-status');readingStatus.append(progress,meter);
+  root.before(groupBar,readingStatus,shell);shell.append(contents,reader);reader.append(root,empty,pager);
   let activeGroup='Fundamentals',shown='',groupButtons=[],chapterButtons=[];
   const selectLesson=id=>{if(location.hash==='#learn/'+id)show(id,true);else go('learn/'+id)};
   for(const group of groups){
@@ -12471,6 +12609,7 @@ window.DeadlockHandbookSources={
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));
     chapterButtons.forEach(b=>{b.hidden=!visible.some(l=>l.id===b.dataset.chapter);b.setAttribute('aria-current',b.dataset.chapter===shown?'page':'false');b.querySelector('.zip-read-check').textContent=reading.completed.includes(b.dataset.chapter)?'✓':''});
     progress.textContent=reading.completed.length+' of '+lessons.length+' sections complete'+(q?' · '+visible.length+' matches':'');
+    meter.value=reading.completed.length;
     empty.hidden=!!lesson;pager.replaceChildren();
     if(lesson){
       const i=lessons.indexOf(lesson),c=$id(lesson.id),summary=c.querySelector('summary');
@@ -12588,7 +12727,7 @@ window.DeadlockHandbookSources={
     const groups=heroes.map(h=>{const trials=state.trials.filter(t=>t.hero===h.id);return {h,trials,scores:dimensions.map((_,i)=>trials.length?trials.reduce((sum,t)=>sum+t.ratings[i],0)/trials.length:0)}}).filter(g=>g.trials.length).sort((a,b)=>b.scores[4]-a.scores[4]);
     ranks.replaceChildren();
     if(!groups.length)return;
-    ranks.append(make('h3','zip-deco','Your favorites so far'));
+    ranks.append(make('h3','zip-deco','Heroes you enjoyed most'));
     groups.forEach((g,i)=>{
       const row=make('article','zip-trial'),rank=make('strong','',String(i+1)),portrait=make('div');portrait.innerHTML=heroArt(g.h);const art=portrait.firstElementChild;
       const name=make('div');name.append(make('h3','',g.h.name),make('p','muted small',g.trials.length+' playtest'+(g.trials.length===1?'':'s')+' · last: '+g.trials.at(-1).date));
@@ -12722,8 +12861,9 @@ window.DeadlockHandbookSources={
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
     const brief=make('div','lab-field-brief');
-    brief.append(make('div','lab-kicker','Field briefing'),intro,mistake);
-    p.replaceChildren(brief,quick,pair);
+    brief.append(intro,mistake);
+    const reference=make('div','lab-hero-reference');reference.append(quick,pair);
+    p.replaceChildren(brief,reference);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
       if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;
@@ -12801,7 +12941,7 @@ window.DeadlockHandbookSources={
       const art=node('div');art.innerHTML=itemArt(item);
       const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';
       meta.append(node('h3','',item.name),node('div','tip-meta',category+' · '+tier));
-      head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','',item.effect));
+      head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','lab-tip-effect',item.effect));
       if(b.dataset.counterReason){
         const reason=node('div','tip-pairing lab-tip-reason');
         reason.append(node('strong','','Why this counter'),node('p','',b.dataset.counterReason));
@@ -12822,7 +12962,7 @@ window.DeadlockHandbookSources={
           if(glyph)term.prepend(glyph);
           list.append(term,node('dd','',value));
         }
-        tip.append(list);
+        const statsGroup=node('div','lab-tip-stats');statsGroup.append(node('div','lab-kicker','Item stats'),list);tip.append(statsGroup);
         const verified = new Date(item.statsVerifiedOn + 'T00:00:00Z');
         tip.append(node('p','tip-note','Default stats · '+statDate.format(verified)+' snapshot'));
       }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));

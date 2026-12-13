@@ -135,7 +135,13 @@
     const box = el('section', 'mb-threat');
     box.append(enemyPicker(ctx.rerender));
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
-    if (!team.length) { box.append(el('p', 'mb-threat-hint', 'Add enemy heroes to see counters.')); return { node: box, answered: false }; }
+    if (!team.length) {
+      const empty=el('div','lab-counter-empty');
+      empty.append(el('strong','','No enemies selected'),el('p','mb-threat-hint','Choose enemies to see which items can help.'));
+      const pick=el('button','lab-counter-pick','Choose enemy heroes');pick.type='button';
+      pick.addEventListener('click',()=>box.querySelector('.mb-slot')?.click());
+      empty.append(pick);box.append(empty);return {node:box,answered:false};
+    }
     if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
     // The answer: biggest threat -> the item for it.
     const top = rows[0], answer = el('div', 'mb-answer');
@@ -151,13 +157,14 @@
     const card = ctx.card(top.answer, top.why);
     card.classList.add('mb-answer-card');
     answer.append(threat, arrow, card);
-    box.append(el('p','lab-counter-context','Situational response · consider if this threat is causing problems.'));
+    box.append(el('p','lab-counter-context','Situational counter · buy if this threat is causing problems.'));
     box.append(answer);
     // The other threats, one tap to make any of them the main answer.
     if (rows.length > 1) {
       const also = el('div', 'mb-also');
       also.setAttribute('role', 'group');
       also.setAttribute('aria-label', 'Other threats');
+      also.append(el('span','lab-alternative-label','Other threats'));
       rows.slice(1).forEach(r => {
         const b = el('button', 'mb-also-item'); b.type = 'button';
         b.style.setProperty('--threat', r.color);

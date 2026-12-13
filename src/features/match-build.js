@@ -370,7 +370,7 @@
         lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
         lead.append(node('p','lab-buy-effect',I.get(visible[0])?.effect||''));
         queue.append(lead);
-        if(visible.length>1)tail.append(node('p','lab-kicker lab-upcoming','Coming up'));
+        if(visible.length>1)tail.append(node('h3','lab-upcoming','Coming up'));
         visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
       }
     } else queue.append(node('p','qb-note','Queue empty. Add an item to plan your next buy.'));
@@ -414,7 +414,10 @@
     const secondary=node('div','lab-build-secondary');
     secondary.append(inventory,bonusDetails,actions);
     const status=node('div','lab-match-status');
-    status.append(node('span','lab-kicker','Match workspace'),node('strong','',marked.length+' bought'),node('span','',pending.length+' remaining'),node('span','',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
+    status.append(node('span','lab-kicker','Your match'));
+    const tally=node('div','lab-match-tally');
+    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' in queue'));
+    status.append(tally,node('span','lab-match-enemy-count',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
     root.replaceChildren(modes,status,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();

@@ -53,6 +53,8 @@ with sync_playwright() as p:
             expect(page.locator(".lab-next-purchase .qb-item.is-next")).to_be_visible()
             expect(page.locator(".qb-layout .mb-threat")).to_be_visible()
             expect(page.locator(".lab-match-status")).to_be_visible()
+            expect(page.locator("#profile")).to_have_attribute("data-lab-tab","builds")
+            expect(page.locator(".lab-counter-pick")).to_be_visible()
             if width<760:
                 assert page.locator(".qb-layout .mb-threat").bounding_box()["y"] < page.locator(".lab-queue-tail").bounding_box()["y"]
             assert not page.locator(".lab-bonus-details").evaluate("e=>e.open")
@@ -71,6 +73,9 @@ with sync_playwright() as p:
                 assert page.evaluate("document.documentElement.scrollWidth-innerWidth<=2"), (engine,width,route)
             page.evaluate("go('home')")
             expect(page.locator(".lab-resume-action")).to_be_visible()
+            assert page.locator("#home .lab-dispatch .hero-banner").bounding_box()["y"] < page.locator("#home .lab-dispatch-tools").bounding_box()["y"]
+            page.evaluate("go('learn')")
+            expect(page.locator(".lab-reading-meter")).to_be_visible()
             assert not errors,(engine,width,errors)
             context.close()
         browser.close()

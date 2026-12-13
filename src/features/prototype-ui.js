@@ -69,6 +69,7 @@
   function enhance(){
     if(!profile||!currentHero)return;
     profile.dataset.labTab=profileTab;
+    document.getElementById('profile').dataset.labTab=profileTab;
     const header=profile.querySelector('.profile-head');
     if(!header||header.classList.contains('proto-profile'))return;
     const h=currentHero,copy=Array.from(header.children).find(n=>n.querySelector('h1'));
@@ -139,6 +140,8 @@
           }
           trigger.append(art);trigger.onclick=()=>window.CompanionItemTips?.activate(trigger);
           copy.classList.add('proto-ability-copy');
+          trigger.setAttribute('aria-describedby','lab-ability-effect-'+i);
+          const effectCopy=copy.querySelector('p');if(effectCopy)effectCopy.id='lab-ability-effect-'+i;
           const name=copy.querySelector('h3');name.classList.add('proto-ability-name');
           const caption=make('div','proto-ability-caption');caption.append(name);
           const artField=make('div','proto-ability-art-field');artField.append(trigger);

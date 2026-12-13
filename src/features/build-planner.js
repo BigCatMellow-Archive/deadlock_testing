@@ -319,6 +319,8 @@
     const layout = node('div','bp-top');
     const browser = node('section','bp-catalog bp-shopview');
     const aside = node('div','bp-side');
+    order.setAttribute('aria-label','Draft purchase order');
+    browser.setAttribute('aria-label','Browse items for your draft');
     const totals = node('div','bp-totals');
     const library = node('section','bp-library');
     const status = node('p','bp-status');
@@ -363,7 +365,7 @@
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
-    const guide=node('p','lab-planner-guide','Draft your purchase order here. Changes only affect Quick Buy when you apply the draft.');
+    const guide=node('p','lab-planner-guide','Planning mode · apply your draft to update Quick Buy. Your current match purchases stay separate.');
     box.append(heading,guide,counter,workbench,status);
 
     let answers = new Map();

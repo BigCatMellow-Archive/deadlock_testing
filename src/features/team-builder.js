@@ -177,7 +177,8 @@
       views.append(control);
     }
     heading.append(views);
-    const head=[heading];
+    const hint=el('p','lab-team-brief','Choose both teams to identify gaps, useful heroes and situational item counters.');
+    const head=[heading,hint];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -252,7 +253,7 @@
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Add your heroes.'));
+    if (!mine.length) needs.append(el('p', 'tb-hint', 'Choose allies above to reveal team gaps and suggested picks.'));
     else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
@@ -278,7 +279,7 @@
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
     const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Add enemy heroes.'));
+    if (!enemy.length) against.append(el('p', 'tb-hint', 'Choose enemies above to reveal counters.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
@@ -288,6 +289,7 @@
       line.append(el('b', '', r.t.name), row);
       const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
       item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
+      item.dataset.counterReason=r.t.why;
       item.innerHTML = itemArt(I.get(r.t.items[0]));
       item.append(el('span', '', r.t.items[0]));
       row.append(item);

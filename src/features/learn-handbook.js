@@ -273,10 +273,12 @@
   const toc=make('nav','zip-toc hb-toc');toc.setAttribute('aria-label','Guide chapters');
   const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No lessons match. Try another search.');
   progress.setAttribute('aria-live','polite');empty.hidden=true;
+  const meter=make('progress','lab-reading-meter');meter.max=lessons.length;meter.value=0;meter.setAttribute('aria-label','Lessons marked complete');
   const groupBar=make('div','hb-groups');groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Learning level');
   const contents=make('details','lab-contents');contents.open=true;
   contents.append(make('summary','','Lesson contents'),toc);
-  root.before(groupBar,progress,shell);shell.append(contents,reader);reader.append(root,empty,pager);
+  const readingStatus=make('div','lab-reading-status');readingStatus.append(progress,meter);
+  root.before(groupBar,readingStatus,shell);shell.append(contents,reader);reader.append(root,empty,pager);
   let activeGroup='Fundamentals',shown='',groupButtons=[],chapterButtons=[];
   const selectLesson=id=>{if(location.hash==='#learn/'+id)show(id,true);else go('learn/'+id)};
   for(const group of groups){
@@ -299,6 +301,7 @@
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));
     chapterButtons.forEach(b=>{b.hidden=!visible.some(l=>l.id===b.dataset.chapter);b.setAttribute('aria-current',b.dataset.chapter===shown?'page':'false');b.querySelector('.zip-read-check').textContent=reading.completed.includes(b.dataset.chapter)?'✓':''});
     progress.textContent=reading.completed.length+' of '+lessons.length+' sections complete'+(q?' · '+visible.length+' matches':'');
+    meter.value=reading.completed.length;
     empty.hidden=!!lesson;pager.replaceChildren();
     if(lesson){
       const i=lessons.indexOf(lesson),c=$id(lesson.id),summary=c.querySelector('summary');
