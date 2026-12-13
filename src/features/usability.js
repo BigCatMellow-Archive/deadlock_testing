@@ -204,8 +204,8 @@
     select.addEventListener('change',sync);sync();
   }
   // Compact card with direct Profile and Builds; quick view is optional.
-  const cardPalette=['#ada1c1','#bfaa86','#91acb0','#a1b298','#b69aa4','#96a5bd','#bba594','#a2afaa'];
-  function cardInk(id){let hash=0;for(const c of id)hash=(hash*31+c.charCodeAt(0))>>>0;return cardPalette[hash%cardPalette.length]}
+  // Neutral editorial framing; the actual hero artwork supplies character color.
+  function cardInk(){return '#bca477'}
   // Roster-specific artwork uses verified local card files, then the existing artwork fallbacks.
   const rosterPortraits=new Map(Object.entries({"Abrams":"../docs/wiki/art/game/heroes/abrams/card.png","Apollo":"../docs/wiki/art/game/heroes/apollo/card.png","Baba":"../docs/wiki/art/game/heroes/baba/card.png","Bebop":"../docs/wiki/art/game/heroes/bebop/card.png","Billy":"../docs/wiki/art/game/heroes/billy/card.png","Calico":"../docs/wiki/art/game/heroes/calico/card.png","Celeste":"../docs/wiki/art/game/heroes/celeste/card.png","Deadman Danny":"../docs/wiki/art/game/heroes/deadman-danny/card.png","Drifter":"../docs/wiki/art/game/heroes/drifter/card.png","Dynamo":"../docs/wiki/art/game/heroes/dynamo/card.png","Graves":"../docs/wiki/art/game/heroes/graves/card.png","Grey Talon":"../docs/wiki/art/game/heroes/grey-talon/card.png","Haze":"../docs/wiki/art/game/heroes/haze/card.png","Holliday":"../docs/wiki/art/game/heroes/holliday/card.png","Infernus":"../docs/wiki/art/game/heroes/infernus/card.png","Ivy":"../docs/wiki/art/game/heroes/ivy/card.png","Kelvin":"../docs/wiki/art/game/heroes/kelvin/card.png","Lady Geist":"../docs/wiki/art/game/heroes/lady-geist/card.png","Lash":"../docs/wiki/art/game/heroes/lash/card.png","McGinnis":"../docs/wiki/art/game/heroes/mcginnis/card.png","Mina":"../docs/wiki/art/game/heroes/mina/card.png","Mirage":"../docs/wiki/art/game/heroes/mirage/card.png","Mo & Krill":"../docs/wiki/art/game/heroes/mo-krill/card.png","Nurse Harrow":"../docs/wiki/art/game/heroes/nurse-harrow/card.png","Paige":"../docs/wiki/art/game/heroes/paige/card.png","Paradox":"../docs/wiki/art/game/heroes/paradox/card.png","Pocket":"../docs/wiki/art/game/heroes/pocket/card.png","Rat King":"../docs/wiki/art/game/heroes/rat-king/card.png","Rem":"../docs/wiki/art/game/heroes/rem/card.png","Seven":"../docs/wiki/art/game/heroes/seven/card.png","Shiv":"../docs/wiki/art/game/heroes/shiv/card.png","Silver":"../docs/wiki/art/game/heroes/silver/card.png","Sinclair":"../docs/wiki/art/game/heroes/sinclair/card.png","Solomon":"../docs/wiki/art/game/heroes/solomon/card.png","The Doorman":"../docs/wiki/art/game/heroes/the-doorman/card.png","Venator":"../docs/wiki/art/game/heroes/venator/card.png","Victor":"../docs/wiki/art/game/heroes/victor/card.png","Vindicta":"../docs/wiki/art/game/heroes/vindicta/card.png","Violet":"../docs/wiki/art/game/heroes/violet/card.png","Viscous":"../docs/wiki/art/game/heroes/viscous/card.png","Vyper":"../docs/wiki/art/game/heroes/vyper/card.png","Warden":"../docs/wiki/art/game/heroes/warden/card.png","Wraith":"../docs/wiki/art/game/heroes/wraith/card.png","Yamato":"../docs/wiki/art/game/heroes/yamato/card.png"}).map(([name,path])=>[artKey('hero',name),path]));
   const originalArtCandidates=artCandidates;
@@ -233,7 +233,7 @@
       const info=el('div','ux-quick-head');info.innerHTML=heroArt(h,true)+'<div><h3>'+esc(h.role)+'</h3><p class="muted">'+esc(h.weapon)+' · '+h.mag+' rounds</p></div>';body.append(info);
       const rest=el('div');rest.innerHTML=feelCard(h)+bar(h.ratio)+'<h3>Combat loop</h3><p>'+esc(h.loop)+'</p><h3>Abilities</h3>'+abilities(h);body.append(rest);
       footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Builds</button>';
-      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-go="hero/'+esc(h.id)+'/builds">Builds</button><button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
+      const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
   const FILTER_IDS=['gun_fires','gun_range','tagFilter','viewFilter'];
@@ -307,7 +307,18 @@
   ux.syncRosterMode=()=>{
     const ids=rosterFilterIds().filter(id=>byId(id).value);
     byId('filterToggle').textContent='Filters'+(ids.length?' ('+ids.length+')':'');byId('filterToggle').setAttribute('aria-haspopup','dialog');byId('filterToggle').removeAttribute('aria-expanded');
-    byId('heroActive').classList.add('ux-hidden');
+    const active=byId('heroActive');
+    active.classList.remove('ux-hidden');
+    active.classList.add('ux-active','lab-active-filters');
+    active.replaceChildren();
+    active.hidden=!ids.length;
+    for(const id of ids){
+      const select=byId(id),label=select.selectedOptions[0]?.textContent||select.value;
+      const chip=button(label+' ×',()=>{setSelect(select,'');ux.syncRosterMode();byId('filterToggle').focus({preventScroll:true})},'lab-filter-chip');
+      chip.setAttribute('aria-label','Remove '+select.getAttribute('aria-label')+': '+label);
+      active.append(chip);
+    }
+    if(ids.length>1)active.append(button('Reset filters',()=>{clearFilters();ux.syncRosterMode();byId('filterToggle').focus({preventScroll:true})},'lab-filter-reset'));
     fitRosterDeco();
   };
   ux.renderWeaponMode=()=>{renderHeroes();ux.syncRosterMode()};
@@ -320,6 +331,21 @@
   itemFilter.id='itemFilterToggle';itemFilter.setAttribute('aria-haspopup','dialog');
   itemColor.classList.add('ux-hidden');itemTier.classList.add('ux-hidden');byId('clearItems').classList.add('ux-hidden');
   byId('itemSearch').after(itemFilter);
+  const itemActive=el('div','ux-active lab-active-filters');itemActive.id='labItemActive';
+  itemActive.hidden=true;itemFilter.closest('.filters').after(itemActive);
+  const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
+  needsBar.append(el('span','lab-kicker','Find by need'));
+  const needButtons=[];
+  for(const [id,label,glyph] of [['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']]){
+    const b=button(label,()=>{
+      itemPurpose=itemPurpose===id?'':id;
+      renderItems();
+    },'lab-need');
+    b.dataset.purpose=id;
+    const icon=window.CompanionNativeUI?.icon(glyph,'native-filter-glyph');if(icon)b.prepend(icon);
+    needButtons.push(b);needsBar.append(b);
+  }
+  itemFilter.closest('.stickyfilters').after(needsBar);
   const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
   clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
   const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
@@ -398,6 +424,23 @@
     byId('itemCount').textContent=visible.length+' of '+items.length;
     const activeCount=Number(Boolean(c))+Number(Boolean(t))+Number(Boolean(itemPurpose));
     itemFilter.textContent='Filters'+(activeCount?' ('+activeCount+')':'');
+    itemActive.replaceChildren();itemActive.hidden=!activeCount;
+    const selections=[
+      [c,itemColorOptions.find(([v])=>v===c)?.[1],()=>{itemColor.value=''}],
+      [t,itemTierOptions.find(([v])=>v===t)?.[1],()=>{itemTier.value=''}],
+      [itemPurpose,shopPurposeOptions.find(([v])=>v===itemPurpose)?.[1],()=>{itemPurpose=''}]
+    ];
+    for(const [value,label,remove] of selections)if(value){
+      const chip=button(label+' ×',()=>{remove();renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-chip');
+      chip.setAttribute('aria-label','Remove filter: '+label);itemActive.append(chip);
+    }
+    if(activeCount>1)itemActive.append(button('Reset filters',()=>{itemColor.value='';itemTier.value='';itemPurpose='';renderItems();itemFilter.focus({preventScroll:true})},'lab-filter-reset'));
+    for(const b of needButtons){
+      const id=b.dataset.purpose;
+      b.setAttribute('aria-pressed',String(itemPurpose===id));
+      b.disabled=!shopAvailable(items,{color:c,tier:t,purpose:id});
+      b.title=b.disabled?'No matching items in the selected category and tier':'';
+    }
     ux.shopGrid(grid,visible);
     if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
@@ -413,7 +456,7 @@
     // Numbers both heroes have get a bar growing out from the middle, scaled to the larger value.
     const num=(h,k)=>{const v=Number(h[k]);return Number.isFinite(v)&&v>0?v:null};
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
-    const body=row('Hero',title(a),title(b))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+
+    const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
     byId('compareResult').innerHTML='<div class="panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
@@ -482,6 +525,11 @@
   for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['team','Team','⚔']]){
     const a=el('a');a.href='#'+id;a.dataset.nav=id;const i=el('span','',icon);i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(label));mobileNav.append(a)
   }
+  let searchReturn=null;
+  const mobileSearch=button('Search',()=>{searchReturn=mobileSearch;byId('globalButton').click()},'lab-mobile-search');
+  mobileSearch.setAttribute('aria-label','Search');
+  controlGlyph(mobileSearch,'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0','Search');
+  mobileNav.append(mobileSearch);
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
     for(const [id,label] of [['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
@@ -489,9 +537,9 @@
       if(glyph)entry.prepend(glyph);
       body.append(entry);
     }
-    body.append(button('Search',()=>{d.close();byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
+    body.append(button('Search',()=>{d.close();searchReturn=more;byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
   },more));
-  more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
+  more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
@@ -530,12 +578,43 @@
   top.classList.add('ux-sidebar-tools');top.setAttribute('role','group');top.setAttribute('aria-label','Companion utilities');sidebar.append(top);
   oldHeader.remove();
   document.documentElement.classList.add('ux-sidebar-layout');
-  searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))more.focus({preventScroll:true})});
+  searchDialog.addEventListener('close',()=>{if(matchMedia('(max-width:760px)').matches&&!document.querySelector('dialog[open]'))(searchReturn||more).focus({preventScroll:true});searchReturn=null});
   byId('exportData').closest('.panel').classList.add('ux-backup-panel');
   const homeTools=byId('homeTools');homeTools.previousElementSibling.classList.add('ux-hidden');homeTools.classList.add('ux-hidden');
+  // A task-oriented launch strip supplements, rather than replaces, the game artwork.
+  const launch=el('nav','lab-launch');launch.setAttribute('aria-label','Companion shortcuts');
+  for(const [route,label,desc,glyph] of [
+    ['heroes','Find a hero','Browse the roster','nav-graph'],
+    ['items','Find an item','Shop by need','learn-bullet'],
+    ['team','Plan your team','Picks and counters','learn-stun'],
+    ['learn','Learn the game','Lessons and practice','nav-learn']
+  ]){
+    const a=el('a','lab-launch-link');a.href='#'+route;
+    const icon=window.CompanionNativeUI?.icon(glyph,'lab-launch-icon');if(icon)a.append(icon);
+    const copy=el('span');copy.append(el('strong','',label),el('small','',desc));a.append(copy);launch.append(a);
+  }
+  byId('home').querySelector('.hero-banner').after(launch);
+  // A returning browser keeps its scroll position without adding persisted storage.
+  const browsePositions=new Map();
+  let browseRoute=location.hash;
+  const browseKey=route=>{
+    if(route==='#heroes')return route+'|'+[byId('heroSearch').value,...rosterFilterIds().map(id=>id+':'+byId(id).value)].join('|');
+    if(route==='#items')return route+'|'+[byId('itemSearch').value,itemColor.value,itemTier.value,itemPurpose].join('|');
+    return '';
+  };
+  window.addEventListener('scroll',()=>{
+    const key=browseRoute===location.hash&&browseKey(browseRoute);
+    if(key)browsePositions.set(key,window.scrollY);
+  },{passive:true});
+  window.addEventListener('hashchange',()=>{
+    browseRoute=location.hash;
+    const key=browseKey(browseRoute);
+    const y=key&&browsePositions.get(key);
+    if(y)requestAnimationFrame(()=>{if(browseRoute===location.hash&&browseKey(browseRoute)===key)window.scrollTo({top:y,left:0,behavior:'instant'})});
+  });
   function updateHome(){
     const recent=state.recent[0],primary=byId('home').querySelector('.hero-banner .primary');
-    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='hero/wraith/builds';primary.textContent="Open Wraith's build"}
+    if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;

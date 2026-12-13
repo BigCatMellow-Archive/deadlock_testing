@@ -148,7 +148,7 @@
     const text = node('span','qb-item-label');
     const price = item.tier === 5 ? 'Brawl legendary' : (prices[item.tier]?.toLocaleString() || '') + ' souls';
     text.append(node('strong','',item.name),node('small','',category[item.color] + ' · ' + price));
-    if (note) text.append(node('small','mb-effect',note));
+    if (note) { text.append(node('small','mb-effect',note)); open.dataset.counterReason=note; }
     open.append(art,text);
 
     const toggle = focusControl(command(owned ? 'Undo' : 'Bought', () => {
@@ -334,7 +334,6 @@
       if (add.open && add.isConnected && document.activeElement === add.firstChild) search.focus();
     });
     add.append(search,results);
-    queue.append(add);
     const visible = edit ? pending : pending.slice(0,3);
     const createRow = (name,index) => {
       const row = itemRow(I.get(name),hero,stages,index===0?'next':'queue');
@@ -361,8 +360,16 @@
       return row;
     };
     if (visible.length) {
-      queue.append(node('p','qb-note',pending.length + ' queued'));
-      visible.forEach((name,index) => queue.append(createRow(name,index)));
+      if(edit){
+        queue.append(node('p','qb-note',pending.length+' queued'));
+        visible.forEach((name,index)=>queue.append(createRow(name,index)));
+      }else{
+        const lead=node('div','lab-next-purchase');
+        lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
+        queue.append(lead);
+        if(visible.length>1)queue.append(node('p','lab-kicker lab-upcoming','Coming up'));
+        visible.slice(1).forEach((name,index)=>queue.append(createRow(name,index+1)));
+      }
     } else queue.append(node('p','qb-note','Queue empty. Add an item to plan your next buy.'));
     if (!edit && pending.length>3) {
       const rest = panel('qb-more','Show '+(pending.length-3)+' more in queue',openPanels);
@@ -370,9 +377,12 @@
       queue.append(rest);
     }
 
+    queue.append(add);
     const bonusIds = unique((plannedBonuses ? [...marked,...pending] : marked).map(name => I.get(name)?.id).filter(Boolean));
     const bonus = renderBonus(bonusIds,marked.length,openPanels);
-    layout.append(queue,bonus);
+    layout.append(queue);
+    const bonusDetails=panel('lab-bonus-details','Item bonuses · '+marked.length+' bought',openPanels);
+    bonusDetails.append(bonus);
     const inventory = panel('qb-owned','Bought items · '+marked.length,openPanels);
     if (marked.length) marked.forEach(name => {if (I.has(name)) inventory.append(itemRow(I.get(name),hero,stages,'owned'))});
     else inventory.append(node('p','qb-note','No purchases marked yet.'));
@@ -380,7 +390,10 @@
       owned,card:(name,note) => itemRow(I.get(name),hero,stages,'counter',note),
       rerender:() => render()
     });
-    if(threats)threats.node.prepend(node('h3','qb-title qb-counter-title','Enemy counters'));
+    if(threats){
+      threats.node.prepend(node('h3','qb-title qb-counter-title','Enemy counters'));
+      layout.append(threats.node);
+    }
     const reset = focusControl(command('Reset match',async () => {
       const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
@@ -394,7 +407,9 @@
     const actions = node('div','qb-footer');
     actions.append(reset);
     root.setAttribute('aria-label','Match Quick Buy');
-    root.replaceChildren(modes,layout,inventory,...(threats?[threats.node]:[]),actions);
+    const secondary=node('div','lab-build-secondary');
+    secondary.append(inventory,bonusDetails,actions);
+    root.replaceChildren(modes,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();
     focusAfter(focus);

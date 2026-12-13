@@ -61,6 +61,11 @@
       const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';
       meta.append(node('h3','',item.name),node('div','tip-meta',category+' · '+tier));
       head.append(art,meta);tip.dataset.color=item.color;tip.replaceChildren(head,node('p','',item.effect));
+      if(b.dataset.counterReason){
+        const reason=node('div','tip-pairing lab-tip-reason');
+        reason.append(node('strong','','Why this counter'),node('p','',b.dataset.counterReason));
+        head.after(reason);
+      }
       if(b.dataset.pairingReason){
         const pairing=node('div','tip-pairing');
         pairing.append(node('strong','','Pairs with '+b.dataset.pairingAbility),node('p','',b.dataset.pairingReason));

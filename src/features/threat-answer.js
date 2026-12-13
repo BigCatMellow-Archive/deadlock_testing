@@ -151,6 +151,7 @@
     const card = ctx.card(top.answer, top.why);
     card.classList.add('mb-answer-card');
     answer.append(threat, arrow, card);
+    box.append(el('p','lab-counter-context','Situational response · consider if this threat is causing problems.'));
     box.append(answer);
     // The other threats, one tap to make any of them the main answer.
     if (rows.length > 1) {
