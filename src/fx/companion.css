@@ -871,13 +871,13 @@ body.light #learn .hb-visual,html.light #learn .hb-visual{--hb-ally:#336a79;--hb
 #learn .hb-scene-content{position:relative;padding:5px}
 #learn .hb-scene .hb-lane-road{fill:color-mix(in srgb,var(--surface) 66%,transparent)}
 #learn .hb-scene .hb-rotation-lanes>div{background:color-mix(in srgb,var(--surface) 82%,transparent)}
-#learn .hb-portrait{box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:52px;height:52px;overflow:hidden;border-radius:50%;border:2px solid currentColor;background:var(--surface);flex-shrink:0}
-#learn .hb-portrait-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0}
+#learn .hb-portrait{box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:52px;height:52px;overflow:visible;border-radius:0;border:0;background:transparent;flex-shrink:0}
+#learn .hb-portrait-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:0;filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)}
 #learn .hb-portrait-art.ready{opacity:1}
 #learn .hb-portrait-fallback{font:700 1rem/1 var(--game-head);color:currentColor}
 #learn .hb-portrait:has(.hb-portrait-art.ready) .hb-portrait-fallback{visibility:hidden}
 #learn .hb-map-portrait{width:100%;height:100%;display:grid;place-items:center}
-#learn .hb-map-portrait .hb-portrait{width:100%;height:100%;border-width:1.5px}
+#learn .hb-map-portrait .hb-portrait{width:100%;height:100%}
 #learn .hb-map-portrait .hb-portrait-fallback{font-size:10px}
 #learn .hb-hero-line{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
 #learn .hb-hero-chip{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px}
@@ -2011,3 +2011,43 @@ html.art-disabled .native-ui-glyph{display:none}
 #learn .hb-map-portrait .hb-portrait-art{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
 #learn .hb-body td .native-learn-glyph{display:inline-block;width:1.25em;height:1.25em;vertical-align:middle;margin-inline-end:.45em}
 html.art-disabled #learn .hb-body td .native-learn-glyph{display:none}
+
+/* Named minimap players make both rotation snapshots traceable. */
+#learn .hb-lane-team{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;min-height:150px}
+#learn .hb-lane-team+.hb-lane-team{border-top:1px dashed var(--line)}
+#learn .hb-lane-team small{font-size:.62rem;letter-spacing:.04em;text-transform:uppercase}
+#learn .hb-lane-player{display:flex;align-items:center;flex-direction:column;gap:3px;min-width:0;max-width:100%}
+#learn .hb-lane-player .hb-portrait{width:32px;height:32px}
+#learn .hb-lane-player .hb-portrait-art{object-fit:contain;object-position:center;padding:2px;box-sizing:border-box}
+#learn .hb-lane-player>span{font-size:.65rem;line-height:1.2;overflow-wrap:anywhere}
+#learn .hb-lane-player[data-rotating]>span{font-weight:800;color:var(--fg)}
+
+/* Lesson examples teach with the same local assets as the game reference. */
+#learn .hb-battlefield{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin:12px auto;background:#101612;border:1px solid var(--line);isolation:isolate}
+#learn .hb-battlefield-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(2.1);opacity:0;z-index:-1}
+#learn .hb-battlefield-art.ready{opacity:1}
+#learn .hb-battlefield>.hb-map{max-width:none;width:100%;height:100%}
+html.art-disabled #learn .hb-battlefield-art{display:none}
+#learn .hb-worked-example{margin:18px 0;padding:clamp(10px,2vw,18px);border:1px solid var(--line);border-inline-start:3px solid var(--game-title);background:var(--surface);min-width:0}
+#learn .hb-worked-example>figcaption{font:700 1rem/1.4 var(--game-head);color:var(--fg);margin-bottom:12px}
+#learn .hb-case-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:example}
+#learn .hb-case-steps>li{display:flex;gap:12px;align-items:flex-start;counter-increment:example}
+#learn .hb-case-steps .hb-portrait{width:36px;height:36px;flex-shrink:0}
+#learn .hb-case-steps .hb-portrait-art{object-fit:contain;object-position:center}
+#learn .hb-case-steps strong{font-size:.86rem}
+#learn .hb-case-steps p,#learn .hb-case-items p,#learn .hb-case-ability p{font-size:.83rem;line-height:1.5;margin:4px 0 0}
+#learn .hb-case-numbers{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#learn .hb-case-numbers>div{flex:1 1 95px;padding:10px;border:1px solid var(--line)}
+#learn .hb-case-numbers span,#learn .hb-case-numbers strong{display:block;font-size:.84rem}
+#learn .hb-case-numbers span{color:var(--muted);margin-bottom:5px}
+#learn .hb-case-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px;margin-top:14px}
+#learn .hb-case-items>div{padding:10px;border:1px solid var(--line);min-width:0}
+#learn .hb-case-item-art{display:block;width:40px;height:40px;object-fit:contain;margin-bottom:6px;opacity:0}
+#learn .hb-case-item-art.ready{opacity:1}
+#learn .hb-case-items strong{display:block;font-size:.85rem}
+#learn .hb-case-ability{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px;border:1px solid var(--line)}
+#learn .hb-case-ability .hb-case-item-art{flex-shrink:0}
+html.art-disabled #learn .hb-case-item-art{display:none}
+
+#learn .hb-quiz-scene{margin:12px 0;padding:12px;border:1px solid var(--line);min-width:0}
+#learn .hb-quiz-scene>figcaption{font:700 .9rem/1.4 var(--game-head);margin-bottom:8px}

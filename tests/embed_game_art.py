@@ -14,7 +14,7 @@ PROMOTIONAL = {
     "promotional/hero_capsule": "hero-capsule",
     "promotional/capsule_616x353": "main-capsule",
 }
-SCENES = {"amber", "blue", "hideout", "street"}
+SCENES = {"amber", "blue", "hideout", "street", "battlefield"}
 MISSING = {"item:frostbitecharm", "item:mysticconduit", "item:stalker"}
 
 def canonical_bytes(path, asset):

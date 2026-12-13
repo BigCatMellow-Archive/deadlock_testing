@@ -722,13 +722,15 @@ with sync_playwright() as p:
         assert glyph.count() == 1 and "Mouse Button 1" in glyph.evaluate("n=>n.parentElement.textContent")
         # Every supplied diagram has a purpose-built, offline-capable representation.
         assert page.locator("#chapters .hb-visual").count() == 14
+        assert page.locator("#chapters .hb-worked-example").count() == 25
+        assert page.locator('#chapters img[data-art="city:battlefield"]').count() >= 10
         assert page.locator("#chapters .hb-diagram pre").count() == 0
         assert page.locator("#chapters .hb-map").evaluate_all("nodes=>nodes.every(n=>n.getAttribute('role')==='img' && n.getAttribute('aria-label') && n.getAttribute('viewBox'))")
-        diagram_routes = ["fundamentals-1","fundamentals-2","fundamentals-4","fundamentals-5","fundamentals-11","fundamentals-13","advanced-2","advanced-4","advanced-5","advanced-6","advanced-7"]
+        diagram_routes = page.locator("#chapters > .chapter").evaluate_all("nodes=>nodes.filter(n=>n.querySelector('.hb-worked-example')).map(n=>n.id)")
         for lesson in diagram_routes:
             page.evaluate("(id)=>go('learn/'+id)", lesson)
             page.locator("#"+lesson+":visible").wait_for()
-            assert page.locator("#"+lesson+" .hb-visual:visible").count() >= 1
+            assert page.locator("#"+lesson+" .hb-visual:visible, #"+lesson+" .hb-worked-example:visible").count() >= 1
             assert page.evaluate("document.documentElement.scrollWidth-innerWidth") <= 2
             assert page.locator("#"+lesson+" .hb-map:visible").evaluate_all("nodes=>nodes.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=-1&&b.right<=innerWidth+1})")
         page.evaluate("go('learn/fundamentals-4')")
@@ -748,6 +750,13 @@ with sync_playwright() as p:
         assert stages.nth(0).locator(".hb-rotation-lanes>div").nth(0).locator("[data-hb-hero='kelvin']").count() == 1
         assert stages.nth(1).locator(".hb-rotation-lanes>div").nth(1).locator("[data-hb-hero='kelvin']").count() == 1
         assert rotation.locator('img[data-art="hero-minimap:kelvin"]').count() == 2
+        assert rotation.locator('img[data-art^="hero-minimap:"]').count() == 24
+        assert stages.evaluate_all("""stages=>{
+            const rosters=stages.map(s=>[...s.querySelectorAll('[data-hb-hero]')].map(h=>h.dataset.hbHero).sort());
+            return new Set(rosters[0]).size===12 && JSON.stringify(rosters[0])===JSON.stringify(rosters[1]);
+        }""")
+        assert page.locator('#chapters .hb-map circle.hb-symbol').count() == 0
+
         assert rotation.locator(".hb-rotation-lanes>div>span").all_text_contents() == ["2 : 2","2 : 2","2 : 2","1 : 2","3 : 2","2 : 2"]
         page.evaluate("go('learn/advanced-7')")
         peel=page.locator("[data-diagram='peel']")

@@ -10342,6 +10342,26 @@
       ],
       "bytes": 31573,
       "sha256": "87e8eb3cb5f00ad357872f725f2f417379442557db3ff1130a25540fc42f3fbf"
+    },
+    {
+      "key": "environment/battlefield",
+      "category": "environment",
+      "name": "battlefield",
+      "path": "docs/wiki/art/game/learn/battlefield.png",
+      "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/maps/minimap_midtown_mid.png",
+      "source_page": "https://api.deadlock-api.com/v1/assets/map",
+      "credit": "Valve Corporation; public image delivery via Deadlock API",
+      "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
+      "source_dimensions": [
+        1024,
+        1024
+      ],
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "bytes": 213336,
+      "sha256": "1407c740783776bb52f075e2cc535c4ab7f3f047bb60d339f2277fd627e6fc06"
     }
   ],
   "missing": [
