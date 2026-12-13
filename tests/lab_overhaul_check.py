@@ -16,12 +16,15 @@ with sync_playwright() as p:
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(HTML+"#heroes")
             page.wait_for_function("Boolean(window.CompanionUX)")
+            expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","gallery")
+            expect(page.locator(".lab-mix-legend")).to_be_visible()
+            expect(page.locator(".lab-mix-key")).to_have_count(3)
+            gallery_height=page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]
+            page.get_by_role("button",name="Index",exact=True).click()
             expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","index")
-            index_height=page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]
+            assert page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]<gallery_height
             page.get_by_role("button",name="Gallery",exact=True).click()
             expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","gallery")
-            assert page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]>index_height
-            page.get_by_role("button",name="Index",exact=True).click()
             page.locator("#filterToggle").click()
             expect(page.locator("#ux-filters")).to_be_visible()
             # Apply any non-Any choice that actually matches heroes.

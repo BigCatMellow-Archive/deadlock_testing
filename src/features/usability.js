@@ -226,7 +226,7 @@
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
     const portrait='<span class="hero-art ux-card-portrait"><span class="art-fallback" aria-hidden="true">'+esc(h.name[0])+'</span><img data-art="'+(roster?'roster:':'')+artKey('hero',h.name)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
-    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+' builds">Builds</button></div></article>';
+    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+' builds">Builds</button></div></article>';
   };
   function quick(h,opener){
     modal('quick',h.name,(body,footer)=>{
@@ -625,22 +625,28 @@
   const browse=el('a','lab-text-link','All heroes →');browse.href='#heroes';shelfHead.append(browse);
   spread.after(shelf);shelf.append(shelfHead,favorites);
   const viewBar=el('div','lab-roster-toolbar');
-  viewBar.append(el('span','lab-kicker','Roster view'));
+  const legend=el('div','lab-mix-legend');legend.setAttribute('aria-label','Suggested build distribution legend');
+  legend.append(el('span','lab-mix-caption','Build mix'));
+  cats.forEach((label,i)=>{
+    const key=el('span','lab-mix-key');const swatch=el('span','lab-mix-swatch '+colors[i].toLowerCase());
+    swatch.setAttribute('aria-hidden','true');key.append(swatch,el('span','',label));legend.append(key);
+  });
+  viewBar.append(legend);
   const viewModes=el('div','ux-segments lab-roster-views');viewModes.setAttribute('role','group');viewModes.setAttribute('aria-label','Roster layout');
   const setRosterView=mode=>{
     byId('heroes').dataset.labRoster=mode;
     for(const control of viewModes.children)control.setAttribute('aria-pressed',String(control.dataset.view===mode));
     fitRosterDeco();
   };
-  for(const [mode,label] of [['index','Index'],['gallery','Gallery']]){
+  for(const [mode,label] of [['gallery','Gallery'],['index','Index']]){
     const b=button(label,()=>setRosterView(mode));b.dataset.view=mode;viewModes.append(b);
   }
   viewBar.append(viewModes);
   byId('heroFilters').after(viewBar);
-  setRosterView('index');
-  const edition=el('div','lab-edition','Testing lab · Dispatch edition');
+  setRosterView('gallery');
+  const edition=el('div','lab-edition','Testing lab · Illustrated edition');
   byId('nav').querySelector('.ux-sidebar-brand').after(edition);
-  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Dispatch edition'));
+  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Illustrated edition'));
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
