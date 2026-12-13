@@ -55,6 +55,19 @@ with sync_playwright() as p:
             expect(page.locator(".lab-match-status")).to_be_visible()
             expect(page.locator("#profile")).to_have_attribute("data-lab-tab","builds")
             expect(page.locator(".lab-counter-pick")).to_be_visible()
+            next_buy=page.locator(".lab-next-purchase .qb-bought")
+            expect(next_buy).to_have_text("Mark bought")
+            assert next_buy.bounding_box()["height"]>=52
+            first=page.locator(".lab-next-purchase .qb-item").get_attribute("data-item-id")
+            next_buy.click()
+            expect(page.locator(".lab-undo-buy")).to_be_visible()
+            page.locator(".lab-undo-buy").click()
+            expect(page.locator(".lab-next-purchase .qb-item")).to_have_attribute("data-item-id",first)
+            page.locator(".lab-counter-pick").click()
+            expect(page.locator("#ux-team")).to_be_visible()
+            page.locator("#ux-team .ux-team-pick:not(:disabled)").first.click()
+            expect(page.locator("#ux-team .lab-picker-chosen")).to_have_count(1)
+            page.get_by_role("button",name="Cancel",exact=True).click()
             if width<760:
                 assert page.locator(".qb-layout .mb-threat").bounding_box()["y"] < page.locator(".lab-queue-tail").bounding_box()["y"]
             assert not page.locator(".lab-bonus-details").evaluate("e=>e.open")

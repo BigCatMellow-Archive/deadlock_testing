@@ -2959,6 +2959,55 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 }
 html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr)!important}
 
+/* Playskool live tools: one obvious purchase, one conditional response. */
+#profile .qb-root .lab-next-purchase{background:var(--surface)!important;border:1px solid var(--game-frame);border-inline-start:4px solid var(--game-title);padding:14px;margin-top:10px}
+#profile .qb-root .lab-next-purchase>.lab-kicker,#profile .lab-counter-response>.lab-kicker{font-size:.82rem;letter-spacing:.05em;margin-bottom:9px;color:var(--game-title)}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-main{align-items:center;min-width:0;gap:12px;text-align:left}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;padding:8px 0;border:0}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-art .item-art{width:64px;height:64px;margin:0}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-label strong{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.15;letter-spacing:0}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-price{font-size:.86rem;line-height:1.25;color:var(--fg)}
+#profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-bought{width:100%;min-height:52px!important;max-width:none;justify-self:stretch;font-size:.96rem;white-space:normal;line-height:1.15}
+#profile .qb-root .lab-next-purchase .qb-bought[data-qb-primary]{color:var(--game-active-text);background:var(--game-active)}
+#profile .qb-root .lab-counter-response{background:var(--surface);border:1px solid var(--game-frame);border-inline-start:4px solid var(--threat);padding:12px;min-width:0}
+#profile .qb-root .lab-counter-response>.lab-kicker{color:var(--threat)}
+#profile .qb-root .mb-answer .lab-counter-response .mb-answer-card{background:none!important;border:0;padding:0;min-width:0;max-width:none;width:100%}
+#profile .qb-root .lab-counter-response .mb-effect{display:block;font-size:.95rem;color:var(--fg);line-height:1.35;margin-top:4px}
+#profile .qb-root .mb-threat-main{align-items:flex-start;gap:10px;padding:6px 0}
+#profile .qb-root .mb-threat-ring{width:42px;height:42px}
+#profile .qb-root .mb-threat-what b{font-size:1.1rem;letter-spacing:0}
+#profile .qb-root .mb-threat-src{flex-wrap:wrap;gap:7px;margin-top:5px}
+#profile .lab-threat-hero{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;text-align:center}
+#profile .lab-threat-hero .mb-face{width:42px;height:42px;flex:none}
+#profile .lab-threat-name{font-size:.7rem;line-height:1.1;overflow-wrap:anywhere;color:var(--fg)}
+#profile .mb-team .mb-slot{width:48px;height:48px}
+#profile .qb-root .lab-counter-pick{min-height:52px;width:100%;font-size:.92rem}
+#profile .qb-root .mb-also-item{min-height:48px;flex:1 1 170px;letter-spacing:0;font-size:.82rem}
+#profile .qb-root .mb-also-art{width:34px;height:34px;flex:none}
+#profile .qb-root .lab-queue-tail .qb-item-art .item-art{width:42px;height:42px}
+#profile .qb-root .lab-queue-tail .qb-item-label strong{font-size:.93rem}
+#profile .qb-root .lab-queue-tail .qb-bought{min-height:44px}
+#profile .qb-root .lab-match-status{min-height:44px;gap:8px;margin:0;padding:4px 0 8px}
+#profile .qb-root .lab-undo-buy{min-height:44px;font-size:.82rem}
+#profile .qb-root .lab-match-tally{gap:12px;font-size:.84rem}
+#profile .qb-root .lab-build-secondary>details>summary{min-height:48px}
+#items .lab-needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0 12px}
+#items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0 0 2px;font-size:.85rem}
+#items .lab-needs .lab-need{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:56px;text-align:left;font-size:.94rem;line-height:1.15;white-space:normal;padding:8px 10px}
+#items .lab-need .native-filter-glyph{width:25px;height:25px;flex:none}
+.lab-picker-selection{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--game-frame);font-size:.85rem}
+.lab-picker-chosen{border:1px solid var(--game-frame);padding:4px 8px;border-radius:3px}
+#ux-team .ux-team-grid.is-enemy .ux-team-pick{min-height:86px;font-size:.8rem}
+#ux-team .ux-team-grid.is-enemy .ux-team-pick[aria-pressed="true"]{border-color:#c77f71!important;box-shadow:inset 0 0 0 1px #c77f71}
+@media(max-width:760px){
+ #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #items .lab-needs .lab-need{font-size:.9rem;padding:8px;min-height:54px}
+ #profile .qb-root .lab-next-purchase,#profile .qb-root .lab-counter-response{padding:10px}
+ #profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-art .item-art{width:56px;height:56px}
+ #profile .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-label strong{font-size:1.22rem}
+ #profile .qb-root .mb-also-item{flex:1 1 100%}
+}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -7020,6 +7069,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       const b = el('button', 'mb-slot is-on'); b.type = 'button';
       b.append(face(id, 'mb-slot-face'));
       b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. Change enemy team');
+      b.title=H.get(id).name;
       b.addEventListener('click', () => open(b));
       row.append(b);
     });
@@ -7029,7 +7079,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       b.addEventListener('click', () => open(b));
       row.append(b);
     }
-    const label = el('span', 'mb-team-label', 'Enemy team');
+    const label = el('span', 'mb-team-label', team.length+' / '+TEAM_SIZE+' enemies');
     row.append(label);
     if (team.length) {
       const clear = el('button', 'mb-team-clear', 'Clear');
@@ -7047,12 +7097,16 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
     if (!team.length) {
       const empty=el('div','lab-counter-empty');
-      empty.append(el('strong','','No enemies selected'),el('p','mb-threat-hint','Choose enemies to see which items can help.'));
+      empty.append(el('p','mb-threat-hint','Pick the enemy team to see suggested counters.'));
       const pick=el('button','lab-counter-pick','Choose enemy heroes');pick.type='button';
       pick.addEventListener('click',()=>box.querySelector('.mb-slot')?.click());
       empty.append(pick);box.append(empty);return {node:box,answered:false};
     }
-    if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
+    if (!rows.length) {
+      const known=analyse(team,id=>H.get(id),new Set(),pin);
+      box.append(el('p','mb-threat-hint',known.length?'All suggested counter items are marked bought.':'No clear counter suggestion for this team.'));
+      return {node:box,answered:false};
+    }
     // The answer: biggest threat -> the item for it.
     const top = rows[0], answer = el('div', 'mb-answer');
     answer.style.setProperty('--threat', top.color);
@@ -7060,21 +7114,26 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const ring = el('span', 'mb-threat-ring'); ring.innerHTML = glyph(top.id, 44);
     const what = el('div', 'mb-threat-what'); what.append(el('b', '', top.name));
     const src = el('span', 'mb-threat-src');
-    top.from.forEach(id => src.append(face(id, 'mb-face')));
+    top.from.forEach(id => {
+      const hero=el('span','lab-threat-hero');
+      hero.append(face(id,'mb-face'),el('span','lab-threat-name',H.get(id).name));
+      src.append(hero);
+    });
     src.setAttribute('aria-label', 'From ' + top.from.map(id => H.get(id).name).join(', '));
     what.append(src); threat.append(ring, what);
     const arrow = el('span', 'mb-threat-arrow', '→'); arrow.setAttribute('aria-hidden', 'true');
     const card = ctx.card(top.answer, top.why);
     card.classList.add('mb-answer-card');
-    answer.append(threat, arrow, card);
-    box.append(el('p','lab-counter-context','Situational counter · buy if this threat is causing problems.'));
+    const response=el('div','lab-counter-response');
+    response.append(el('div','lab-kicker','Buy if needed'),card);
+    answer.append(threat, arrow, response);
     box.append(answer);
     // The other threats, one tap to make any of them the main answer.
     if (rows.length > 1) {
       const also = el('div', 'mb-also');
       also.setAttribute('role', 'group');
       also.setAttribute('aria-label', 'Other threats');
-      also.append(el('span','lab-alternative-label','Other threats'));
+      also.append(el('span','lab-alternative-label','Other problems'))
       rows.slice(1).forEach(r => {
         const b = el('button', 'mb-also-item'); b.type = 'button';
         b.style.setProperty('--threat', r.color);
@@ -9971,6 +10030,7 @@ window.CompanionQuickBuyData = {
     const owned = (bought[hero.id] || []).includes(item.name);
     const row = node('div', 'qb-item mb-item' + (owned ? ' is-owned' : ''));
     row.dataset.itemId = item.id;
+    row.dataset.buyMode = mode;
     row.dataset.color = item.color;
     row.dataset.tipOwner = '';
     const open = button('', () => {}, 'qb-item-main mb-open', item.name + '. Show details');
@@ -9981,11 +10041,11 @@ window.CompanionQuickBuyData = {
     art.innerHTML = itemArt(item);
     const text = node('span','qb-item-label');
     const price = item.tier === 5 ? 'Brawl legendary' : (prices[item.tier]?.toLocaleString() || '') + ' souls';
-    text.append(node('strong','',item.name),node('small','',category[item.color] + ' · ' + price));
+    text.append(node('strong','',item.name),node('small','qb-price',category[item.color] + ' · ' + price));
     if (note) { text.append(node('small','mb-effect',note)); open.dataset.counterReason=note; }
     open.append(art,text);
 
-    const toggle = focusControl(command(owned ? 'Undo' : 'Bought', () => {
+    const toggle = focusControl(command(owned ? 'Undo' : (mode==='next'||mode==='counter'?'Mark bought':'Bought'), () => {
       mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
     },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name, mode==='next'&&!owned), mode==='next'?'next':'buy-'+item.id);
     toggle.dataset.matchName = item.name;
@@ -10132,6 +10192,7 @@ window.CompanionQuickBuyData = {
     }
 
     const layout = node('div','qb-layout');
+    layout.classList.toggle('lab-match-editing',edit);
     const queue = node('section','qb-card qb-shop');
     const tail = node('section','lab-queue-tail');
     tail.setAttribute('aria-label','Remaining purchase queue');
@@ -10201,8 +10262,7 @@ window.CompanionQuickBuyData = {
         visible.forEach((name,index)=>queue.append(createRow(name,index)));
       }else{
         const lead=node('div','lab-next-purchase');
-        lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
-        lead.append(node('p','lab-buy-effect',I.get(visible[0])?.effect||''));
+        lead.append(node('div','lab-kicker','Buy next'),createRow(visible[0],0));
         queue.append(lead);
         if(visible.length>1)tail.append(node('h3','lab-upcoming','Coming up'));
         visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
@@ -10248,10 +10308,15 @@ window.CompanionQuickBuyData = {
     const secondary=node('div','lab-build-secondary');
     secondary.append(inventory,bonusDetails,actions);
     const status=node('div','lab-match-status');
-    status.append(node('span','lab-kicker','Your match'));
     const tally=node('div','lab-match-tally');
-    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' in queue'));
-    status.append(tally,node('span','lab-match-enemy-count',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
+    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' remaining'));
+    status.append(tally);
+    if(marked.length){
+      const last=marked[marked.length-1];
+      const undo=focusControl(command('Undo last buy',()=>mark(last,hero,stages,'','next'),'lab-undo-buy','Undo purchase of '+last),'undo-last');
+      status.append(undo);
+    }
+    status.setAttribute('aria-label','Match purchase progress');
     root.replaceChildren(modes,status,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();
@@ -10731,7 +10796,7 @@ window.CompanionQuickBuyData = {
   const itemActive=el('div','ux-active lab-active-filters');itemActive.id='labItemActive';
   itemActive.hidden=true;itemFilter.closest('.filters').after(itemActive);
   const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
-  needsBar.append(el('span','lab-kicker','Find by need'));
+  needsBar.append(el('span','lab-kicker','Filter by need'));
   const needButtons=[];
   for(const [id,label,glyph] of [['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']]){
     const b=button(label,()=>{
@@ -11071,6 +11136,7 @@ window.CompanionQuickBuyData = {
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
+    const picks=el('div','lab-picker-selection');picks.setAttribute('aria-label','Selected heroes');
     // tone: 'enemy' (enemy team, bans) marks picks in red; your own picks use the usual cream.
     const grid=el('div','ux-team-grid'+(tone==='enemy'?' is-enemy':''));grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
     // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
@@ -11081,6 +11147,9 @@ window.CompanionQuickBuyData = {
       const full=picked.length>=max;
       hints=suggest?suggest(picked.slice()):new Map();
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
+      picks.replaceChildren();
+      if(picked.length)for(const id of picked){const h=H.get(id);const selected=el('span','lab-picker-chosen',h.name);picks.append(selected)}
+      else picks.append(el('span','muted','Tap heroes to select them'));
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
         b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);
@@ -11098,8 +11167,8 @@ window.CompanionQuickBuyData = {
       const q=search.value.trim();
       grid.replaceChildren();
       // Suggested heroes first, then favorites (ordered once per draw, so tiles never jump while picking).
-      const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
-      for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
+      const first=suggest?suggest(picked.slice()):new Map(),rank=h=>tone==='enemy'?0:first.has(h.id)?0:favs.has(h.id)?1:2;
+      for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||(tone==='enemy'?a[0].name.localeCompare(b[0].name):a[1]-b[1])).map(x=>x[0])){
         const b=button('',()=>{
           const removing=picked.includes(h.id);
           if(removing)picked=picked.filter(x=>x!==h.id);
@@ -11117,7 +11186,7 @@ window.CompanionQuickBuyData = {
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
       sync();artRefresh();
     }
-    search.oninput=()=>draw();body.append(search,grid);draw();
+    search.oninput=()=>draw();body.append(search,picks,grid);draw();
     footer.append(count,button('Clear',()=>{picked=[];sync()}),button('Cancel',()=>d.close()),button('Done',()=>{d.close();callback(picked.slice())},'primary'));
   },opener);
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);

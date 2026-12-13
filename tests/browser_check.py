@@ -900,8 +900,9 @@ with sync_playwright() as p:
         assert button_metrics["top"] in ("auto", "0px"), button_metrics
         assert 0 < button_metrics["faceWidth"] <= button_metrics["buttonWidth"], button_metrics
         assert 0 < button_metrics["faceHeight"] <= button_metrics["buttonHeight"], button_metrics
-        assert button_metrics["buttonWidth"] < button_metrics["rowWidth"]/2, button_metrics
-        assert all(button_metrics[key] >= -1 for key in ("labelGap", "topGap", "bottomGap")), button_metrics
+        assert button_metrics["buttonWidth"] >= button_metrics["rowWidth"]*.9, button_metrics
+        assert button_metrics["buttonHeight"] >= 52, button_metrics
+        assert all(button_metrics[key] >= -1 for key in ("topGap", "bottomGap")), button_metrics
         page.evaluate("artSet(false)")
         assert page.locator(".qb-shop .qb-item:visible, .lab-queue-tail .qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
@@ -973,7 +974,7 @@ with sync_playwright() as p:
         page.get_by_role("button", name="Done editing queue", exact=True).click()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
         first_buy = page.locator(".qb-item.is-next .qb-bought")
-        assert first_buy.inner_text() == "Bought" and first_buy.bounding_box()["height"] >= 44
+        assert first_buy.inner_text() == "Mark bought" and first_buy.bounding_box()["height"] >= 52
         first_buy.click()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
         page.locator(".qb-item.is-next .qb-bought").click()

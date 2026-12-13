@@ -137,6 +137,7 @@
     const owned = (bought[hero.id] || []).includes(item.name);
     const row = node('div', 'qb-item mb-item' + (owned ? ' is-owned' : ''));
     row.dataset.itemId = item.id;
+    row.dataset.buyMode = mode;
     row.dataset.color = item.color;
     row.dataset.tipOwner = '';
     const open = button('', () => {}, 'qb-item-main mb-open', item.name + '. Show details');
@@ -147,11 +148,11 @@
     art.innerHTML = itemArt(item);
     const text = node('span','qb-item-label');
     const price = item.tier === 5 ? 'Brawl legendary' : (prices[item.tier]?.toLocaleString() || '') + ' souls';
-    text.append(node('strong','',item.name),node('small','',category[item.color] + ' · ' + price));
+    text.append(node('strong','',item.name),node('small','qb-price',category[item.color] + ' · ' + price));
     if (note) { text.append(node('small','mb-effect',note)); open.dataset.counterReason=note; }
     open.append(art,text);
 
-    const toggle = focusControl(command(owned ? 'Undo' : 'Bought', () => {
+    const toggle = focusControl(command(owned ? 'Undo' : (mode==='next'||mode==='counter'?'Mark bought':'Bought'), () => {
       mark(item.name,hero,stages,art.querySelector('img')?.currentSrc || '',owned ? 'add' : 'next');
     },'qb-bought mb-toggle', (owned ? 'Undo purchase of ' : 'Mark bought: ') + item.name, mode==='next'&&!owned), mode==='next'?'next':'buy-'+item.id);
     toggle.dataset.matchName = item.name;
@@ -298,6 +299,7 @@
     }
 
     const layout = node('div','qb-layout');
+    layout.classList.toggle('lab-match-editing',edit);
     const queue = node('section','qb-card qb-shop');
     const tail = node('section','lab-queue-tail');
     tail.setAttribute('aria-label','Remaining purchase queue');
@@ -367,8 +369,7 @@
         visible.forEach((name,index)=>queue.append(createRow(name,index)));
       }else{
         const lead=node('div','lab-next-purchase');
-        lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
-        lead.append(node('p','lab-buy-effect',I.get(visible[0])?.effect||''));
+        lead.append(node('div','lab-kicker','Buy next'),createRow(visible[0],0));
         queue.append(lead);
         if(visible.length>1)tail.append(node('h3','lab-upcoming','Coming up'));
         visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
@@ -414,10 +415,15 @@
     const secondary=node('div','lab-build-secondary');
     secondary.append(inventory,bonusDetails,actions);
     const status=node('div','lab-match-status');
-    status.append(node('span','lab-kicker','Your match'));
     const tally=node('div','lab-match-tally');
-    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' in queue'));
-    status.append(tally,node('span','lab-match-enemy-count',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
+    tally.append(node('strong','',marked.length+' bought'),node('span','',pending.length+' remaining'));
+    status.append(tally);
+    if(marked.length){
+      const last=marked[marked.length-1];
+      const undo=focusControl(command('Undo last buy',()=>mark(last,hero,stages,'','next'),'lab-undo-buy','Undo purchase of '+last),'undo-last');
+      status.append(undo);
+    }
+    status.setAttribute('aria-label','Match purchase progress');
     root.replaceChildren(modes,status,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();

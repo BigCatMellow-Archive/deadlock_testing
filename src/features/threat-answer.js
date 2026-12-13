@@ -110,6 +110,7 @@
       const b = el('button', 'mb-slot is-on'); b.type = 'button';
       b.append(face(id, 'mb-slot-face'));
       b.setAttribute('aria-label', 'Enemy: ' + H.get(id).name + '. Change enemy team');
+      b.title=H.get(id).name;
       b.addEventListener('click', () => open(b));
       row.append(b);
     });
@@ -119,7 +120,7 @@
       b.addEventListener('click', () => open(b));
       row.append(b);
     }
-    const label = el('span', 'mb-team-label', 'Enemy team');
+    const label = el('span', 'mb-team-label', team.length+' / '+TEAM_SIZE+' enemies');
     row.append(label);
     if (team.length) {
       const clear = el('button', 'mb-team-clear', 'Clear');
@@ -137,12 +138,16 @@
     const rows = team.length ? analyse(team, id => H.get(id), ctx.owned, pin) : [];
     if (!team.length) {
       const empty=el('div','lab-counter-empty');
-      empty.append(el('strong','','No enemies selected'),el('p','mb-threat-hint','Choose enemies to see which items can help.'));
+      empty.append(el('p','mb-threat-hint','Pick the enemy team to see suggested counters.'));
       const pick=el('button','lab-counter-pick','Choose enemy heroes');pick.type='button';
       pick.addEventListener('click',()=>box.querySelector('.mb-slot')?.click());
       empty.append(pick);box.append(empty);return {node:box,answered:false};
     }
-    if (!rows.length) { box.append(el('p', 'mb-threat-hint', 'No clear threat from these heroes yet. Follow your build.')); return { node: box, answered: false }; }
+    if (!rows.length) {
+      const known=analyse(team,id=>H.get(id),new Set(),pin);
+      box.append(el('p','mb-threat-hint',known.length?'All suggested counter items are marked bought.':'No clear counter suggestion for this team.'));
+      return {node:box,answered:false};
+    }
     // The answer: biggest threat -> the item for it.
     const top = rows[0], answer = el('div', 'mb-answer');
     answer.style.setProperty('--threat', top.color);
@@ -150,21 +155,26 @@
     const ring = el('span', 'mb-threat-ring'); ring.innerHTML = glyph(top.id, 44);
     const what = el('div', 'mb-threat-what'); what.append(el('b', '', top.name));
     const src = el('span', 'mb-threat-src');
-    top.from.forEach(id => src.append(face(id, 'mb-face')));
+    top.from.forEach(id => {
+      const hero=el('span','lab-threat-hero');
+      hero.append(face(id,'mb-face'),el('span','lab-threat-name',H.get(id).name));
+      src.append(hero);
+    });
     src.setAttribute('aria-label', 'From ' + top.from.map(id => H.get(id).name).join(', '));
     what.append(src); threat.append(ring, what);
     const arrow = el('span', 'mb-threat-arrow', '→'); arrow.setAttribute('aria-hidden', 'true');
     const card = ctx.card(top.answer, top.why);
     card.classList.add('mb-answer-card');
-    answer.append(threat, arrow, card);
-    box.append(el('p','lab-counter-context','Situational counter · buy if this threat is causing problems.'));
+    const response=el('div','lab-counter-response');
+    response.append(el('div','lab-kicker','Buy if needed'),card);
+    answer.append(threat, arrow, response);
     box.append(answer);
     // The other threats, one tap to make any of them the main answer.
     if (rows.length > 1) {
       const also = el('div', 'mb-also');
       also.setAttribute('role', 'group');
       also.setAttribute('aria-label', 'Other threats');
-      also.append(el('span','lab-alternative-label','Other threats'));
+      also.append(el('span','lab-alternative-label','Other problems'))
       rows.slice(1).forEach(r => {
         const b = el('button', 'mb-also-item'); b.type = 'button';
         b.style.setProperty('--threat', r.color);

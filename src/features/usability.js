@@ -334,7 +334,7 @@
   const itemActive=el('div','ux-active lab-active-filters');itemActive.id='labItemActive';
   itemActive.hidden=true;itemFilter.closest('.filters').after(itemActive);
   const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
-  needsBar.append(el('span','lab-kicker','Find by need'));
+  needsBar.append(el('span','lab-kicker','Filter by need'));
   const needButtons=[];
   for(const [id,label,glyph] of [['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']]){
     const b=button(label,()=>{
@@ -674,6 +674,7 @@
     let picked=[...selected].filter(id=>H.has(id)&&!busy.has(id)).slice(0,max);
     const search=el('input');search.type='search';search.placeholder='Search heroes';search.setAttribute('aria-label','Search heroes');
     const count=el('p','ux-team-count');count.setAttribute('aria-live','polite');
+    const picks=el('div','lab-picker-selection');picks.setAttribute('aria-label','Selected heroes');
     // tone: 'enemy' (enemy team, bans) marks picks in red; your own picks use the usual cream.
     const grid=el('div','ux-team-grid'+(tone==='enemy'?' is-enemy':''));grid.setAttribute('role','group');grid.setAttribute('aria-label','Heroes');
     // Tapping a hero only updates the buttons in place (no rebuild), so the portraits never
@@ -684,6 +685,9 @@
       const full=picked.length>=max;
       hints=suggest?suggest(picked.slice()):new Map();
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
+      picks.replaceChildren();
+      if(picked.length)for(const id of picked){const h=H.get(id);const selected=el('span','lab-picker-chosen',h.name);picks.append(selected)}
+      else picks.append(el('span','muted','Tap heroes to select them'));
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
         b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);
@@ -701,8 +705,8 @@
       const q=search.value.trim();
       grid.replaceChildren();
       // Suggested heroes first, then favorites (ordered once per draw, so tiles never jump while picking).
-      const first=suggest?suggest(picked.slice()):new Map(),rank=h=>first.has(h.id)?0:favs.has(h.id)?1:2;
-      for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||a[1]-b[1]).map(x=>x[0])){
+      const first=suggest?suggest(picked.slice()):new Map(),rank=h=>tone==='enemy'?0:first.has(h.id)?0:favs.has(h.id)?1:2;
+      for(const h of heroes.filter(x=>matches(q,heroText(x))).map((h,i)=>[h,i]).sort((a,b)=>rank(a[0])-rank(b[0])||(tone==='enemy'?a[0].name.localeCompare(b[0].name):a[1]-b[1])).map(x=>x[0])){
         const b=button('',()=>{
           const removing=picked.includes(h.id);
           if(removing)picked=picked.filter(x=>x!==h.id);
@@ -720,7 +724,7 @@
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
       sync();artRefresh();
     }
-    search.oninput=()=>draw();body.append(search,grid);draw();
+    search.oninput=()=>draw();body.append(search,picks,grid);draw();
     footer.append(count,button('Clear',()=>{picked=[];sync()}),button('Cancel',()=>d.close()),button('Done',()=>{d.close();callback(picked.slice())},'primary'));
   },opener);
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
