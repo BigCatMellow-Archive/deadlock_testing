@@ -202,7 +202,9 @@
 
     const mistake=make('section','zip-dossier-mistake');
     mistake.append(make('h3','zip-deco','Common mistake'),make('p','',hero.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':hero.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':hero.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'));
-    p.replaceChildren(intro,mistake,pair,quick);
+    const brief=make('div','lab-field-brief');
+    brief.append(make('div','lab-kicker','Field briefing'),intro,mistake);
+    p.replaceChildren(brief,quick,pair);
     // The dossier shows the common mistake; drop the core panel's duplicate and its Builds pointer.
     for(const panel of profile.querySelectorAll('.panel')){
       if(panel.querySelector(':scope > h2')?.textContent!=='Against opponents')continue;

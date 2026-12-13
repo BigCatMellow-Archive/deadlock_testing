@@ -299,6 +299,8 @@
 
     const layout = node('div','qb-layout');
     const queue = node('section','qb-card qb-shop');
+    const tail = node('section','lab-queue-tail');
+    tail.setAttribute('aria-label','Remaining purchase queue');
     const head = node('div','qb-head');
     const toggleEdit = focusControl(command(edit ? 'Done' : 'Edit queue', () => {
       edit = !edit;
@@ -366,18 +368,19 @@
       }else{
         const lead=node('div','lab-next-purchase');
         lead.append(node('div','lab-kicker','Next purchase'),createRow(visible[0],0));
+        lead.append(node('p','lab-buy-effect',I.get(visible[0])?.effect||''));
         queue.append(lead);
-        if(visible.length>1)queue.append(node('p','lab-kicker lab-upcoming','Coming up'));
-        visible.slice(1).forEach((name,index)=>queue.append(createRow(name,index+1)));
+        if(visible.length>1)tail.append(node('p','lab-kicker lab-upcoming','Coming up'));
+        visible.slice(1).forEach((name,index)=>tail.append(createRow(name,index+1)));
       }
     } else queue.append(node('p','qb-note','Queue empty. Add an item to plan your next buy.'));
     if (!edit && pending.length>3) {
       const rest = panel('qb-more','Show '+(pending.length-3)+' more in queue',openPanels);
       pending.slice(3).forEach((name,index) => rest.append(createRow(name,index+3)));
-      queue.append(rest);
+      tail.append(rest);
     }
 
-    queue.append(add);
+    tail.append(add);
     const bonusIds = unique((plannedBonuses ? [...marked,...pending] : marked).map(name => I.get(name)?.id).filter(Boolean));
     const bonus = renderBonus(bonusIds,marked.length,openPanels);
     layout.append(queue);
@@ -394,6 +397,7 @@
       threats.node.prepend(node('h3','qb-title qb-counter-title','Enemy counters'));
       layout.append(threats.node);
     }
+    layout.append(tail);
     const reset = focusControl(command('Reset match',async () => {
       const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
@@ -409,7 +413,9 @@
     root.setAttribute('aria-label','Match Quick Buy');
     const secondary=node('div','lab-build-secondary');
     secondary.append(inventory,bonusDetails,actions);
-    root.replaceChildren(modes,layout,secondary);
+    const status=node('div','lab-match-status');
+    status.append(node('span','lab-kicker','Match workspace'),node('strong','',marked.length+' bought'),node('span','',pending.length+' remaining'),node('span','',String(window.CompanionThreats?.team?.length||0)+'/6 enemies selected'));
+    root.replaceChildren(modes,status,layout,secondary);
     if (add.open) paintResults(results,hero,stages,plan,owned);
     artRefresh();
     focusAfter(focus);

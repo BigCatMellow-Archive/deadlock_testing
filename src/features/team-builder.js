@@ -219,6 +219,7 @@
         h.append(clear);
       }
       const row = el('div', 'tb-row');
+      if(compact)row.classList.add('lab-team-slots');
       const open = b => root.CompanionUX?.pickTeam?.(ids, b, value => {
         if (key === 'enemy') setTheirs(value); else { mine = clean(value, x => H.has(x)); saveMine(); }
         render();

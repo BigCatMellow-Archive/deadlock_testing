@@ -195,6 +195,7 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
+        page.locator(".lab-roster-views button[data-view=gallery]").click()
         assert page.locator("#heroGrid .ux-hero").count() == 44
         card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
         assert card.locator(".ux-card-name").text_content() == "Wraith"
@@ -902,10 +903,10 @@ with sync_playwright() as p:
         assert button_metrics["buttonWidth"] < button_metrics["rowWidth"]/2, button_metrics
         assert all(button_metrics[key] >= -1 for key in ("labelGap", "topGap", "bottomGap")), button_metrics
         page.evaluate("artSet(false)")
-        assert queue.locator(".qb-item:visible").count() == 3
+        assert page.locator(".qb-shop .qb-item:visible, .lab-queue-tail .qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
-        assert queue.locator(".qb-more").count() == 1
-        assert not queue.locator(".qb-more").evaluate("e=>e.open")
+        assert page.locator(".lab-queue-tail .qb-more").count() == 1
+        assert not page.locator(".lab-queue-tail .qb-more").evaluate("e=>e.open")
         assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") >= 0
         # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
         page.evaluate("go('hero/wraith/counters')")

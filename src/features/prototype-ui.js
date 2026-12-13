@@ -68,6 +68,7 @@
   const profile=document.getElementById('profileContent');
   function enhance(){
     if(!profile||!currentHero)return;
+    profile.dataset.labTab=profileTab;
     const header=profile.querySelector('.profile-head');
     if(!header||header.classList.contains('proto-profile'))return;
     const h=currentHero,copy=Array.from(header.children).find(n=>n.querySelector('h1'));

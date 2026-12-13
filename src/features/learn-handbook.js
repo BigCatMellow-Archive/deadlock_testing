@@ -274,7 +274,9 @@
   const shell=make('div','zip-learn-shell'),reader=make('div','zip-reader'),pager=make('div','zip-chapter-nav'),progress=make('p','zip-progress'),empty=make('p','notice','No lessons match. Try another search.');
   progress.setAttribute('aria-live','polite');empty.hidden=true;
   const groupBar=make('div','hb-groups');groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Learning level');
-  root.before(groupBar,progress,shell);shell.append(toc,reader);reader.append(root,empty,pager);
+  const contents=make('details','lab-contents');contents.open=true;
+  contents.append(make('summary','','Lesson contents'),toc);
+  root.before(groupBar,progress,shell);shell.append(contents,reader);reader.append(root,empty,pager);
   let activeGroup='Fundamentals',shown='',groupButtons=[],chapterButtons=[];
   const selectLesson=id=>{if(location.hash==='#learn/'+id)show(id,true);else go('learn/'+id)};
   for(const group of groups){

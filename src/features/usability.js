@@ -346,6 +346,9 @@
     needButtons.push(b);needsBar.append(b);
   }
   itemFilter.closest('.stickyfilters').after(needsBar);
+  const problemContext=el('div','lab-item-context');
+  problemContext.setAttribute('role','status');problemContext.hidden=true;
+  needsBar.after(problemContext);
   const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
   clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
   const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
@@ -441,7 +444,17 @@
       b.disabled=!shopAvailable(items,{color:c,tier:t,purpose:id});
       b.title=b.disabled?'No matching items in the selected category and tier':'';
     }
-    ux.shopGrid(grid,visible);
+    grid.classList.toggle('lab-problem-view',Boolean(itemPurpose));
+    problemContext.hidden=!itemPurpose;problemContext.replaceChildren();
+    if(itemPurpose){
+      const label=shopPurposeOptions.find(([v])=>v===itemPurpose)?.[1]||'Selected purpose';
+      problemContext.append(el('strong','',label),el('span','',visible.length+' matching items · grouped by cost tier. Check effects before buying.'));
+    }
+    ux.shopGrid(grid,visible,item=>{
+      const tile=ux.shopTile(item);
+      if(itemPurpose)tile.append(el('span','lab-item-effect',item.effect));
+      return tile;
+    });
     if(!visible.length)grid.prepend(el('p','notice','No items match these filters. Try another search, purpose, category or tier.'));
     artRefresh()
   };
@@ -458,7 +471,7 @@
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
-    byId('compareResult').innerHTML='<div class="panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
+    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Compare the same attributes, not an overall winner.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
   const originalTrial=byId('saveTrial').closest('.panel');originalTrial.classList.add('ux-playtest-original');
@@ -472,7 +485,9 @@
         if(ratings.some(v=>v===null))return;
         byId('trackHero').value=selected;ratings.forEach((v,i)=>{byId('r'+i).value=v;byId('o'+i).textContent=v});byId('notes').value=notes.value;byId('saveTrial').click();d.close()
       },'primary');save.disabled=true;
-      dimensions.forEach((name,i)=>{const r=el('div','ux-rating-row');r.append(el('strong','',name));const g=el('div','ux-segments');for(let v=1;v<=10;v++){const b=button(String(v),()=>{ratings[i]=v;[...g.children].forEach((x,j)=>x.setAttribute('aria-pressed',String(j+1===v)));save.disabled=ratings.some(x=>x===null)});b.setAttribute('aria-pressed','false');g.append(b)}r.append(g);body.append(r)});
+      const rated=el('p','lab-rating-progress','0 of '+dimensions.length+' ratings complete');
+      rated.setAttribute('role','status');body.append(rated);
+      dimensions.forEach((name,i)=>{const r=el('div','ux-rating-row');r.append(el('strong','',name));const g=el('div','ux-segments');for(let v=1;v<=10;v++){const b=button(String(v),()=>{ratings[i]=v;[...g.children].forEach((x,j)=>x.setAttribute('aria-pressed',String(j+1===v)));save.disabled=ratings.some(x=>x===null);rated.textContent=ratings.filter(x=>x!==null).length+' of '+dimensions.length+' ratings complete'});b.setAttribute('aria-pressed','false');g.append(b)}r.append(g);body.append(r)});
       const notes=el('textarea');notes.placeholder='Optional match notes';notes.setAttribute('aria-label','Match notes');body.append(notes);footer.append(button('Cancel',()=>d.close()),save)
     },opener)
   };
@@ -593,7 +608,39 @@
     const icon=window.CompanionNativeUI?.icon(glyph,'lab-launch-icon');if(icon)a.append(icon);
     const copy=el('span');copy.append(el('strong','',label),el('small','',desc));a.append(copy);launch.append(a);
   }
-  byId('home').querySelector('.hero-banner').after(launch);
+  // Illustrated dispatch: the real masthead and a usable resume/action column.
+  const homePage=byId('home'),mast=homePage.querySelector('.hero-banner');
+  const spread=el('div','lab-dispatch'),dispatch=el('section','lab-dispatch-tools');
+  dispatch.setAttribute('aria-label','Start or resume');
+  dispatch.append(el('span','lab-kicker','The companion'),el('h2','','Back to the streets'));
+  const resume=el('div','lab-resume');
+  const resumeButton=button('Browse heroes',()=>go('heroes'),'primary lab-resume-action');
+  const resumeCopy=el('p','lab-resume-copy','Choose a hero to get started.');
+  resume.append(resumeCopy,resumeButton);
+  dispatch.append(resume,launch);
+  mast.before(spread);spread.append(mast,dispatch);
+  const favorites=byId('homeHeroes'),favoriteHeading=favorites.previousElementSibling;
+  const shelf=el('section','lab-home-shelf');
+  const shelfHead=el('div','lab-section-head');shelfHead.append(favoriteHeading);
+  const browse=el('a','lab-text-link','All heroes →');browse.href='#heroes';shelfHead.append(browse);
+  spread.after(shelf);shelf.append(shelfHead,favorites);
+  const viewBar=el('div','lab-roster-toolbar');
+  viewBar.append(el('span','lab-kicker','Roster view'));
+  const viewModes=el('div','ux-segments lab-roster-views');viewModes.setAttribute('role','group');viewModes.setAttribute('aria-label','Roster layout');
+  const setRosterView=mode=>{
+    byId('heroes').dataset.labRoster=mode;
+    for(const control of viewModes.children)control.setAttribute('aria-pressed',String(control.dataset.view===mode));
+    fitRosterDeco();
+  };
+  for(const [mode,label] of [['index','Index'],['gallery','Gallery']]){
+    const b=button(label,()=>setRosterView(mode));b.dataset.view=mode;viewModes.append(b);
+  }
+  viewBar.append(viewModes);
+  byId('heroFilters').after(viewBar);
+  setRosterView('index');
+  const edition=el('div','lab-edition','Testing lab · Dispatch edition');
+  byId('nav').querySelector('.ux-sidebar-brand').after(edition);
+  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Dispatch edition'));
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
@@ -617,6 +664,10 @@
     if(primary&&recent&&H.has(recent)){primary.dataset.go='hero/'+recent+'/builds';primary.textContent='Continue: '+H.get(recent).name+' build'}else if(primary){primary.dataset.go='heroes';primary.textContent='Find a hero'}
     const draftLink=byId('home').querySelector('.hero-banner [data-go="draft"]');
     if(draftLink){draftLink.dataset.go='heroes';draftLink.textContent='Browse heroes'}
+    const h=H.get(recent);
+    resumeCopy.textContent=h?'Continue your '+h.name+' build.':'Choose a hero to get started.';
+    resumeButton.textContent=h?'Open '+h.name+' build':'Browse heroes';
+    resumeButton.onclick=()=>go(h?'hero/'+h.id+'/builds':'heroes');
     const r=byId('recent');r.hidden=!state.recent.length;r.previousElementSibling.hidden=r.hidden;
   }
   for(const id of ['compareA','compareB'])bindPicker(byId(id),'hero');

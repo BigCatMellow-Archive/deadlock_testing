@@ -16,6 +16,12 @@ with sync_playwright() as p:
             page.on("pageerror",lambda e:errors.append(str(e)))
             page.goto(HTML+"#heroes")
             page.wait_for_function("Boolean(window.CompanionUX)")
+            expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","index")
+            index_height=page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]
+            page.get_by_role("button",name="Gallery",exact=True).click()
+            expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","gallery")
+            assert page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]>index_height
+            page.get_by_role("button",name="Index",exact=True).click()
             page.locator("#filterToggle").click()
             expect(page.locator("#ux-filters")).to_be_visible()
             # Apply any non-Any choice that actually matches heroes.
@@ -30,6 +36,7 @@ with sync_playwright() as p:
             expect(need).to_be_enabled()
             need.click()
             expect(need).to_have_attribute("aria-pressed","true")
+            expect(page.locator("#itemGrid .lab-item-effect").first).to_be_visible()
             expect(page.locator("#labItemActive .lab-filter-chip")).to_contain_text("Anti-heal")
             page.locator("#labItemActive .lab-filter-chip").click()
             expect(need).to_have_attribute("aria-pressed","false")
@@ -42,6 +49,9 @@ with sync_playwright() as p:
             page.evaluate("go('hero/wraith/builds')")
             expect(page.locator(".lab-next-purchase .qb-item.is-next")).to_be_visible()
             expect(page.locator(".qb-layout .mb-threat")).to_be_visible()
+            expect(page.locator(".lab-match-status")).to_be_visible()
+            if width<760:
+                assert page.locator(".qb-layout .mb-threat").bounding_box()["y"] < page.locator(".lab-queue-tail").bounding_box()["y"]
             assert not page.locator(".lab-bonus-details").evaluate("e=>e.open")
             page.locator(".lab-bonus-details summary").first.click()
             expect(page.locator(".qb-bonuses")).to_be_visible()
@@ -56,6 +66,8 @@ with sync_playwright() as p:
                 page.evaluate("r=>go(r)",route)
                 page.wait_for_timeout(100)
                 assert page.evaluate("document.documentElement.scrollWidth-innerWidth<=2"), (engine,width,route)
+            page.evaluate("go('home')")
+            expect(page.locator(".lab-resume-action")).to_be_visible()
             assert not errors,(engine,width,errors)
             context.close()
         browser.close()

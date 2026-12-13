@@ -361,7 +361,10 @@
     browser.append(node('h3','qb-title','Item shop'),modeRow,group,toolbar,suggestions,shop);
     aside.append(totals,library);
     layout.append(order,aside);
-    box.append(heading,layout,counter,browser,status);
+    const workbench=node('div','lab-planner-workbench');
+    workbench.append(layout,browser);
+    const guide=node('p','lab-planner-guide','Draft your purchase order here. Changes only affect Quick Buy when you apply the draft.');
+    box.append(heading,guide,counter,workbench,status);
 
     let answers = new Map();
     let book;
