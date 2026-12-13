@@ -3,7 +3,7 @@ name: Testing lab preview
 on:
   workflow_dispatch:
   push:
-    branches: ['experiment/**']
+    branches: [main, 'experiment/**']
 
 permissions:
   contents: read
@@ -32,9 +32,17 @@ jobs:
             dist/web/
           if-no-files-found: error
       - run: python tests/check.py
-      - run: pip install playwright
-      - run: python -m playwright install --with-deps chromium firefox
-      - run: python tests/lab_capture.py
+      - name: Install Playwright
+        if: ${{ !cancelled() }}
+        id: playwright
+        run: pip install playwright
+      - name: Install browsers
+        if: ${{ !cancelled() && steps.playwright.outcome == 'success' }}
+        id: browsers
+        run: python -m playwright install --with-deps chromium firefox
+      - name: Capture screenshots
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
+        run: python tests/lab_capture.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,11 +50,11 @@ jobs:
           path: test-artifacts/lab-preview/
           if-no-files-found: warn
       - name: Verify overhaul behavior
-        if: always()
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: python tests/lab_overhaul_check.py
       - name: Full browser regression
-        if: always()
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: python tests/browser_check.py
       - name: Team builder regression
-        if: always()
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         run: python tests/team_builder_check.py
