@@ -1,4 +1,6 @@
-# Deadlock Companion
+# Deadlock Companion — Testing Lab
+
+**Experimental fork, not the production application.** Start at the [lab guide](docs/testing-lab/README.md) and [December 13 design research](docs/design-research/2026-12-13/README.md). Stable upstream: [BigCatMellow/deadlock](https://github.com/BigCatMellow/deadlock). No automatic promotion to production. The inherited app documentation below describes the baseline; check current experiment notes for deviations.
 
 An unofficial, personal companion app for the game **Deadlock**. It's a single web page with no
 install and no account. It covers heroes, items, a Street Brawl draft helper, hero comparison,
