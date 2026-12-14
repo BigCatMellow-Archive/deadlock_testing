@@ -1468,15 +1468,15 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 /* Builds: against the enemy team (threat-answer.js). Tap the enemy heroes; the biggest threat
    and the item for it show as one card, the other threats on one line underneath. */
 #profile .mb-threat{margin:0 0 16px}
-#profile .mb-team{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-#profile .mb-slot{display:grid;place-items:center;width:46px;height:46px;min-height:0!important;padding:0!important;border:2px solid #c77f71!important;border-radius:50%!important;overflow:hidden;background:#141311!important;color:var(--zip-brass,#bca477);font:700 1.5rem/1 var(--game-head)}
-#profile .mb-slot:not(.is-on){border-style:dashed!important;border-color:color-mix(in srgb,var(--zip-brass,#bca477) 60%,transparent)!important}
-#profile .mb-slot-face,#profile .mb-face{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
-#profile .mb-slot-face .hero-art,#profile .mb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
-#profile .mb-slot-face img,#profile .mb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
-#profile .mb-slot-face .art-fallback,#profile .mb-face .art-fallback{font-size:1rem}
-#profile .mb-team-label{margin-left:4px;font:800 .72rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
-#profile .mb-team-clear{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:var(--muted);font:700 .72rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
+:is(#profile,#builder) .mb-team{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+:is(#profile,#builder) .mb-slot{display:grid;place-items:center;width:46px;height:46px;min-height:0!important;padding:0!important;border:2px solid #c77f71!important;border-radius:50%!important;overflow:hidden;background:#141311!important;color:var(--zip-brass,#bca477);font:700 1.5rem/1 var(--game-head)}
+:is(#profile,#builder) .mb-slot:not(.is-on){border-style:dashed!important;border-color:color-mix(in srgb,var(--zip-brass,#bca477) 60%,transparent)!important}
+:is(#profile,#builder) .mb-slot-face,:is(#profile,#builder) .mb-face{display:block;width:100%;height:100%;overflow:hidden;border-radius:50%}
+:is(#profile,#builder) .mb-slot-face .hero-art,:is(#profile,#builder) .mb-face .hero-art{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+:is(#profile,#builder) .mb-slot-face img,:is(#profile,#builder) .mb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+:is(#profile,#builder) .mb-slot-face .art-fallback,:is(#profile,#builder) .mb-face .art-fallback{font-size:1rem}
+:is(#profile,#builder) .mb-team-label{margin-left:4px;font:800 .72rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;color:var(--zip-brass,#bca477)}
+:is(#profile,#builder) .mb-team-clear{min-height:44px;padding:0 8px!important;border:0!important;background:none!important;color:var(--muted);font:700 .72rem/1 var(--game-head);letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.25em}
 #profile .mb-threat-hint{margin:10px 0 0;color:var(--muted);font-size:.9rem}
 #profile .mb-answer{display:grid;grid-template-columns:auto auto minmax(0,300px);justify-content:start;align-items:center;gap:22px;margin-top:12px;padding:16px 22px;border:2px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--threat) 6%,var(--surface))}
 #profile .mb-threat-main{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--threat);text-align:center;min-width:150px}
@@ -1502,8 +1502,8 @@ html.companion-reduce-motion .fav-jolt{animation:none}
 #profile .mb-build-art .item-art{width:100%;height:100%;border:0;background:none;margin:0}
 #profile .mb-build-art img{width:100%;height:100%;object-fit:contain}
 @media(max-width:600px){
-  #profile .mb-team{gap:6px}
-  #profile .mb-slot{width:44px;height:44px}
+  :is(#profile,#builder) .mb-team{gap:6px}
+  :is(#profile,#builder) .mb-slot{width:44px;height:44px}
   #profile .mb-answer{grid-template-columns:1fr;justify-items:stretch;gap:10px;padding:12px}
   #profile .mb-threat-main{flex-direction:row;justify-content:center;gap:14px;min-width:0}
   #profile .mb-threat-ring{width:60px;height:60px}#profile .mb-threat-ring svg{width:32px;height:32px}
@@ -1670,7 +1670,7 @@ body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness
 .ux-nav-glyph{display:none}
 @supports (mask: url("") center/contain no-repeat){
   html:not(.art-disabled) .ux-nav-glyph{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px}
-  html:not(.art-disabled) :is(#nav,.ux-mobile-nav) .ux-nav-glyph+svg{display:none}
+  html:not(.art-disabled) :is(#nav,.ux-mobile-nav) .ux-nav-glyph+:is(svg,span[aria-hidden]){display:none}
   .ux-nav-glyph .ux-nav-glyph-part{width:20px;height:20px}
   .ux-nav-glyph:has([data-native-glyph=nav-arrow-east]){flex-direction:column;gap:1px}
   .ux-nav-glyph :is([data-native-glyph=nav-arrow-east],[data-native-glyph=nav-arrow-west]){width:12px;height:11px}
@@ -1734,7 +1734,7 @@ body.light [data-nav=home]:not([aria-current]) .ux-nav-art img{filter:brightness
 #profile .mb-glyph-pair .mb-fallback-glyph{display:none}
 html.art-disabled #profile .mb-glyph-pair .mb-native-glyph{display:none}
 html.art-disabled #profile .mb-glyph-pair .mb-fallback-glyph{display:block}
-#profile .mb-slot-face img,#profile .mb-face img{object-fit:contain;object-position:center}
+:is(#profile,#builder) .mb-slot-face img,:is(#profile,#builder) .mb-face img{object-fit:contain;object-position:center}
 @media(max-width:600px){#profile .mb-threat-ring .mb-glyph-pair{width:32px;height:32px}}
 
 
@@ -2151,6 +2151,7 @@ html.art-disabled #learn .hb-case-item-art{display:none}
   .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding-inline:2px}
   .ux-mobile-nav a,.ux-mobile-nav button{font-size:.66rem;min-height:48px;gap:2px}
   .ux-mobile-nav .lab-mobile-search svg{width:21px;height:21px}
+  .ux-mobile-nav .lab-mobile-search span{font-size:inherit;line-height:inherit} /* label matches the other tabs */
   
   
   
@@ -2441,7 +2442,7 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{gr
 #profile .lab-threat-hero{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;text-align:center}
 #profile .lab-threat-hero .mb-face{width:42px;height:42px;flex:none}
 #profile .lab-threat-name{font-size:.7rem;line-height:1.1;overflow-wrap:anywhere;color:var(--fg)}
-#profile .mb-team .mb-slot{width:48px;height:48px}
+:is(#profile,#builder) .mb-team .mb-slot{width:48px;height:48px}
 :is(#profile,#builder) .qb-root .lab-counter-pick{min-height:52px;width:100%;font-size:.92rem}
 :is(#profile,#builder) .qb-root .mb-also-item{min-height:48px;flex:1 1 170px;letter-spacing:0;font-size:.82rem}
 :is(#profile,#builder) .qb-root .mb-also-art{width:34px;height:34px;flex:none}

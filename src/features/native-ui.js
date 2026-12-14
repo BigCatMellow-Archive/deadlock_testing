@@ -28,6 +28,7 @@
   "nav-arrow-west": "nav-icons/arrow-west.svg",
   "nav-graph": "nav-icons/graph.svg",
   "nav-learn": "nav-icons/learn.svg",
+  "nav-build": "property-icons/ammo_clip_size.svg",
   "tool-search": "nav-icons/search.svg",
   "tool-settings": "nav-icons/gear.svg",
   "tool-glossary": "nav-icons/book.svg"
@@ -58,7 +59,11 @@
   const navigationGlyphs = {
     compare: ['nav-arrow-east','nav-arrow-west'],
     tracker: ['nav-graph'],
-    learn: ['nav-learn']
+    learn: ['nav-learn'],
+    builder: ['nav-build'],
+    search: ['tool-search'],
+    glossary: ['tool-glossary'],
+    settings: ['tool-settings']
   };
   function navigationIcon(key) {
     if (!Object.hasOwn(navigationGlyphs,key)) return null;

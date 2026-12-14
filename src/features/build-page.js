@@ -50,8 +50,7 @@
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');
       note.setAttribute('role', 'status');
-      note.append('✓ Saved. This is now ' + hero.name + '’s Quick Buy. ');
-      note.append(button('Open it ›', () => go('hero/' + hero.id + '/builds'), 'lab-bp-link'));
+      note.append('✓ Saved. This is now ' + hero.name + '’s Quick Buy.');
       parts.push(note);
     }
     const qb = window.CompanionQuickBuy, planner = window.CompanionBuildPlanner;
@@ -59,7 +58,7 @@
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); page()?.querySelector('.lab-bp-saved button')?.focus(); }
+        apply(order) { qb.save(hero, order); saved = hero.id; render(); page()?.querySelector('.lab-bp-bar .lab-bp-link')?.focus(); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     parts.push(root);

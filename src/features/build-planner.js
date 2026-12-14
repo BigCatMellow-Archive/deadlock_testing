@@ -366,7 +366,8 @@
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
     const guide=node('p','lab-planner-guide','Save your draft to make it this hero’s Quick Buy. Purchases marked in a match stay separate.');
-    box.append(heading,guide,counter,workbench,status);
+    // The page header already explains saving; no second "Your list" heading.
+    box.append(counter,workbench,status);
 
     let answers = new Map();
     let book;

@@ -191,6 +191,8 @@
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
       search.oninput=draw;draw();
+      // Enter picks the first match, so typing "wra" + Enter chooses Wraith.
+      search.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;const first=grid.querySelector('.ux-pick');if(first){e.preventDefault();first.click()}});
       if(kind==='item'||clearLabel)footer.append(button(clearLabel||'Clear selection',()=>{d.close();choose('')}));
       footer.append(button('Cancel',()=>d.close()));
     },opener)
@@ -567,7 +569,9 @@
       if(glyph)entry.prepend(glyph);
       body.append(entry);
     }
-    body.append(button('Search',()=>{d.close();searchReturn=more;byId('globalButton').click()},'ux-selection'),button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection'),button('Settings',()=>{d.close();settings(more)},'ux-selection'));footer.append(button('Done',()=>d.close()))
+    {const tools=[['search',button('Search',()=>{d.close();searchReturn=more;byId('globalButton').click()},'ux-selection')],['glossary',button('Glossary',()=>{d.close();window.companionLearning.open(more)},'ux-selection')],['settings',button('Settings',()=>{d.close();settings(more)},'ux-selection')]];
+      // Same icon treatment as the route entries above, so every row in this sheet looks alike.
+      for(const [id,b] of tools){const g=window.CompanionNativeUI?.navigationIcon(id);if(g)b.prepend(g);body.append(b)}}footer.append(button('Done',()=>d.close()))
   },more));
   more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
