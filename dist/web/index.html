@@ -2755,16 +2755,6 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 #profile .lab-field-brief .zip-dossier-loop p{font-size:1rem;line-height:1.6}
 #profile .lab-field-brief .zip-dossier-mistake{border:0!important;border-inline-start:2px solid var(--game-title)!important;background:var(--lab-quiet);padding:10px 12px;min-width:0}
 #profile .lab-field-brief .zip-dossier-mistake::before,#profile .lab-field-brief .zip-dossier-mistake::after{display:none}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 104px!important;gap:12px;min-height:0!important;height:auto!important;padding:12px 18px!important;box-shadow:none!important}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{grid-column:2;grid-row:1;max-width:104px!important;width:100%!important;aspect-ratio:1!important;border-width:1px!important;transform:none!important}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy{grid-column:1;grid-row:1;justify-content:center;min-width:0}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{font-size:clamp(1.6rem,3vw,2.6rem)!important;text-align:left;margin:0;padding:0 42px 6px 0}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco{transform:none;justify-content:flex-start;font-size:.8rem}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco::before,#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco::after{display:none}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-stamp-base{display:none!important}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.star{right:126px}
-html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr)!important}
-html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.star{right:10px}
 #profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;border-bottom:1px solid var(--dispatch-rule);padding:0 0 10px;font-size:.82rem;color:var(--muted)}
 #profile .lab-match-status strong{color:var(--fg)}
 :is(#profile,#builder) .qb-root .qb-layout{grid-template-areas:"next counter" "tail counter";grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px}
@@ -2876,11 +2866,6 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
 #profile .zip-ability-copy p{line-height:1.48;overflow-wrap:anywhere}
 #profile .proto-ability-panel .proto-ability-copy p{line-height:1.33;letter-spacing:.015em;text-wrap:pretty}
 #profile .proto-ability-detail:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile{min-height:0!important;grid-template-columns:minmax(0,1fr) minmax(76px,104px)!important}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1{margin:0!important;padding-bottom:8px!important;text-align:left!important;min-width:0}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:clamp(36px,4vw,64px);width:auto;max-width:100%;object-fit:contain}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{align-self:center;justify-self:end;max-height:104px}
-#profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>.proto-deco{align-self:flex-start;line-height:1.3}
 #profile .lab-match-status{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:8px 0;margin-bottom:6px}
 #profile .lab-match-tally{display:flex;gap:12px;align-items:baseline;font-variant-numeric:tabular-nums}
 #profile .lab-match-enemy-count{white-space:nowrap}
@@ -2949,16 +2934,12 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile>.s
  
  
  
- #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr) 72px!important}
- #profile[data-lab-tab="builds"] .profile-head.proto-profile>.hero-art.large{max-height:72px}
- #profile[data-lab-tab="builds"] .profile-head.proto-profile>.proto-copy>h1 .hero-name-img.ready{max-height:38px}
  #profile .lab-match-status{font-size:.78rem}
  #profile .lab-match-tally{gap:8px}
  #profile .lab-planner-workbench>.bp-catalog{padding-inline-start:0}
  #learn .lab-reading-status{gap:8px}
  #team .lab-team-reason{font-size:.8rem}
 }
-html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{grid-template-columns:minmax(0,1fr)!important}
 
 /* Playskool live tools: one obvious purchase, one conditional response. */
 :is(#profile,#builder) .qb-root .lab-next-purchase{background:var(--surface)!important;border:1px solid var(--game-frame);border-inline-start:4px solid var(--game-title);padding:14px;margin-top:10px}
@@ -3183,15 +3164,15 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
    --hs-art equals the old 236px column at 1080p and below, so laptops, tablets and
    phones are unchanged. Builds tab keeps its compact header. */
 @media(min-width:1200px){
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header){
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header){
     --hs-art:clamp(236px,min(22vw,40vh),900px);
     grid-template-columns:minmax(0,1fr) clamp(170px,26%,var(--hs-art));
     min-height:clamp(250px,30vw,calc(var(--hs-art) * 1.7))}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>:is(.hero-art.large,.proto-stamp-base){max-width:var(--hs-art)!important}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header) h1 .hero-name-img.ready{height:calc(clamp(140px,44cqi,calc(var(--hs-art) * 1.4)) * var(--name-isr,.6))}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header) .proto-stamp{font-size:clamp(.62rem,calc((100cqi - 44px) / (var(--stamp-chars,18) * .62)),calc(var(--hs-art) * .068))}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.proto-copy>.proto-deco{font-size:clamp(.8rem,calc(var(--hs-art) * .054),2.6rem)}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.star{font-size:clamp(1.4rem,calc(var(--hs-art) * .095),3.4rem)}
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header)>:is(.hero-art.large,.proto-stamp-base){max-width:var(--hs-art)!important}
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header) h1 .hero-name-img.ready{height:calc(clamp(140px,44cqi,calc(var(--hs-art) * 1.4)) * var(--name-isr,.6))}
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header) .proto-stamp{font-size:clamp(.62rem,calc((100cqi - 44px) / (var(--stamp-chars,18) * .62)),calc(var(--hs-art) * .068))}
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header)>.proto-copy>.proto-deco{font-size:clamp(.8rem,calc(var(--hs-art) * .054),2.6rem)}
+  #profile:not([data-lab-tab="__none"]) .profile-head.proto-profile:not(.zip-dossier-header)>.star{font-size:clamp(1.4rem,calc(var(--hs-art) * .095),3.4rem)}
 }
 
 /* Quick Buy hero icons (owner request 2026-12-14): the minimap cutout itself, a black outline,
