@@ -2688,3 +2688,7 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 @media(max-width:480px){
   :is(#profile,#builder) .qb-root .lab-im-needs .lab-need{justify-content:center;text-align:center;min-height:76px;font-size:.8rem}
 }
+@media(max-width:760px){
+  /* No enemies yet: the counter can't help, so ask for the enemy team right under Buy next. */
+  :is(#profile,#builder) .qb-root .lab-im-enemies:not(:has(.mb-slot.is-on)){order:2}
+}

@@ -5,6 +5,7 @@
   'use strict';
   const page = () => document.getElementById('builder');
   let saved = '';
+  let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
 
   function node(tag, cls = '', text) {
     const el = document.createElement(tag);
@@ -57,10 +58,11 @@
     const root = node('div', 'qb-root lab-bp-root');
     if (qb && planner) {
       root.append(planner.render({
-        hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus,
+        hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
         apply(order) { qb.save(hero, order); saved = hero.id; render(); page()?.querySelector('.lab-bp-bar .lab-bp-link')?.focus(); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
+    fresh = '';
     parts.push(root);
     host.replaceChildren(...parts);
     artRefresh();
@@ -68,8 +70,14 @@
 
   let last = '';
   function sync() {
-    const hash = location.hash.slice(1);
+    let hash = location.hash.slice(1);
     if (!hash.startsWith('builder')) { last = ''; return; }
+    // builder/<id>/queue: open once on the live Quick Buy order, then drop the suffix.
+    if (/^builder\/[^/]+\/queue$/.test(hash)) {
+      fresh = hash.split('/')[1];
+      hash = 'builder/' + fresh;
+      location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
+    }
     if (hash !== last) saved = '';
     last = hash;
     render();

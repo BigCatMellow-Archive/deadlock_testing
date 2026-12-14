@@ -297,7 +297,8 @@
     }
   }
 
-  function render({hero, plan, command, apply, bonus}) {
+  function render({hero, plan, command, apply, bonus, fresh}) {
+    if (fresh) drafts.delete(hero.id);
     const ux = window.CompanionUX;
     const threats = window.CompanionThreats;
     const links = window.CompanionItemConnections;
@@ -305,7 +306,7 @@
     if (!drafts.has(hero.id)) {
       store = readStore();
       drafts.set(hero.id, {
-        order: toNames(entry(hero.id).draft) ?? [...plan], history: [],
+        order: (fresh ? null : toNames(entry(hero.id).draft)) ?? [...plan], history: [],
         goal:'all', category:'', tier:'', search:'', selected:''
       });
     }

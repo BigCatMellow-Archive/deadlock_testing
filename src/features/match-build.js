@@ -604,7 +604,8 @@
       chain.append(li);
     });
     if (rest.length > 3) chain.append(node('li','lab-im-more','+'+(rest.length-3)+' more'));
-    const edit2 = focusControl(button('Edit order',() => {edit=true;render('edit')},'lab-im-link'),'edit');
+    // One place to edit order: the Build planner, opened on this live Quick Buy (reuse, not a second editor).
+    const edit2 = focusControl(button('Edit order',() => go('builder/'+hero.id+'/queue'),'lab-im-link','Edit '+hero.name+'’s order in the Build planner'),'edit');
     if (rest.length) { then.append(chain); } else then.append(node('p','lab-im-hint','Nothing else queued.'));
     then.append(edit2);
     main.append(then);
