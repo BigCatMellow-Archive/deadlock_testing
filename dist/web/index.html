@@ -12033,7 +12033,6 @@ window.CompanionQuickBuyData = {
   let searchReturn=null;
   // Phone bar is exactly Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search lives in More.
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    {const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;if(h){const qb=button(h.name+'’s Quick Buy',()=>{d.close();go('hero/'+h.id+'/builds')},'ux-selection');const g=byId('nav').querySelector('a[data-nav="quickbuy"] .ux-nav-art')?.cloneNode(true);if(g)qb.prepend(g);body.append(qb)}}
     for(const [id,label] of [['tracker','Playtests'],['learn','Learn']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
       // Same picture as this page's sidebar entry: a game glyph, or the sidebar's game art.
@@ -12080,7 +12079,8 @@ window.CompanionQuickBuyData = {
   // Quick Buy in the main navigation (sidebar and phone dock): your current hero's build, one tap from anywhere.
   const qbLinks=[];
   function qbLink(){const a=el('a','has-art lab-nav-qb');a.dataset.nav='quickbuy';const art=el('span','ux-nav-art is-minimap lab-nav-qb-art');art.setAttribute('aria-hidden','true');a.append(art,document.createTextNode('Quick Buy'));qbLinks.push([a,art]);return a}
-  byId('nav').querySelector('a[data-nav="builder"]')?.before(qbLink());
+  // Quick Buy has no nav entry of its own (owner decision 2026-12-14): it lives under the Build planner
+  // ("Open Quick Buy"), on the hero page tab, and Home's "Back to … Quick Buy".
   function syncQuickBuy(){
     const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;
     const on=!byId('profile').hidden&&typeof profileTab!=='undefined'&&profileTab==='builds';
@@ -12097,7 +12097,6 @@ window.CompanionQuickBuyData = {
       }
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     }
-    if(on)document.querySelectorAll('#nav a[data-nav="heroes"],.ux-mobile-nav a[data-nav="heroes"]').forEach(a=>a.removeAttribute('aria-current'));
     artRefresh();
   }
   ux.syncQuickBuy=syncQuickBuy;

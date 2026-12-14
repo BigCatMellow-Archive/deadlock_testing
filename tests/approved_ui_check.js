@@ -120,6 +120,7 @@ async function outlined(p, sel, tag, what) {
       const after = await p.locator('#builder .bp-order-list > li').count();
       check(after === before + 1, `${tag} right-click adds ${nm} to the build (${before} -> ${after})`);
     }
+    check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {
       await open('home');
