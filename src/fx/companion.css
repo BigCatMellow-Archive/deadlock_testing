@@ -2617,18 +2617,8 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 #builder .lab-bp-head h1{margin:0 0 4px;font:800 clamp(1.6rem,3vw,2.4rem)/1.05 var(--game-head);text-transform:uppercase;color:var(--game-title)}
 #builder .lab-bp-lede{color:var(--muted);margin:0 0 18px}
 #builder .lab-bp-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;padding:12px 0;border-block:1px solid var(--lab-rule);margin-bottom:14px}
-#builder .lab-bp-who{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
-#builder .lab-bp-hero-name{font:800 1.6rem/1 var(--game-head);text-transform:uppercase}
-#builder .lab-bp-face{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#141311;border:2px solid var(--lab-rule);flex:none}
-#builder .lab-bp-face-big{width:60px;height:60px;border-color:var(--game-title)}
-#builder .lab-bp-face :is(.hero-art,img){width:100%;height:100%;object-fit:cover;min-height:0;margin:0;border:0}
+#builder .lab-bp-choice{min-width:min(100%,320px)}
 #builder .lab-bp-link{min-height:44px;padding:0 6px;border:0;background:none;color:var(--fg);font:700 .95rem/1 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.25em}
-#builder .lab-bp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0 18px}
-#builder .lab-bp-hero{display:grid;justify-items:center;gap:6px;min-height:0;padding:10px 4px;border:1px solid var(--lab-rule);border-radius:4px;background:var(--surface)}
-#builder .lab-bp-hero[aria-current]{border-color:var(--game-active);background:var(--surface2)}
-#builder .lab-bp-hero:hover{border-color:var(--fg)}
-#builder .lab-bp-name{font:700 .8rem/1.15 var(--game-head);text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
 #builder .lab-bp-saved{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-inline-start:3px solid var(--green);background:var(--lab-quiet);font-weight:700}
 #profile .qb-root .lab-im-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #profile .qb-root .lab-im-top .qb-title{margin:0}
-@media(max-width:760px){#builder .lab-bp-grid{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}#builder .lab-bp-face{width:40px;height:40px}}

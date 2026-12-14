@@ -4,7 +4,6 @@
 (() => {
   'use strict';
   const page = () => document.getElementById('builder');
-  let picking = false;
   let saved = '';
 
   function node(tag, cls = '', text) {
@@ -21,22 +20,14 @@
     el.addEventListener('click', action);
     return el;
   }
-  const face = (id, cls) => window.CompanionThreats?.face?.(id, cls) || node('span', cls, H.get(id).name[0]);
 
-  function heroGrid(current) {
-    const grid = node('div', 'lab-bp-grid');
-    grid.setAttribute('role', 'list');
-    grid.setAttribute('aria-label', 'Choose a hero');
-    const fav = new Set(typeof state !== 'undefined' ? state.favorites || [] : []);
-    const list = [...heroes].sort((a, b) => Number(fav.has(b.id)) - Number(fav.has(a.id)) || a.name.localeCompare(b.name));
-    for (const h of list) {
-      const b = button('', () => { picking = false; go('builder/' + h.id); }, 'lab-bp-hero', 'Plan a build for ' + h.name);
-      b.setAttribute('role', 'listitem');
-      if (h.id === current) b.setAttribute('aria-current', 'true');
-      b.append(face(h.id, 'lab-bp-face'), node('span', 'lab-bp-name', h.name));
-      grid.append(b);
-    }
-    return grid;
+  // Same hero picker as Compare and Draft (CompanionUX.pickHero + .ux-selection button).
+  // Reuse established app components; do not invent a new picker here.
+  function heroChoice(hero) {
+    const b = button('', () => window.CompanionUX?.pickHero(hero?.id || '', b, id => { if (id) go('builder/' + id); }, 'Choose hero'), 'ux-selection lab-bp-choice');
+    b.innerHTML = hero ? heroArt(hero) + '<span>' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';
+    b.setAttribute('aria-label', hero ? hero.name + ', change hero' : 'Choose hero');
+    return b;
   }
 
   function render() {
@@ -47,20 +38,15 @@
     const head = node('header', 'lab-bp-head');
     head.append(node('h1', '', 'Build planner'),
       node('p', 'lab-bp-lede', 'Pick a hero and build your list. Save it, and it becomes that hero’s Quick Buy.'));
+    const bar = node('div', 'lab-bp-bar');
+    bar.append(heroChoice(hero));
     if (!hero) {
-      host.replaceChildren(head, node('h2', 'lab-kicker', 'Choose a hero'), heroGrid(''));
+      host.replaceChildren(head, bar);
       artRefresh();
       return;
     }
-    const bar = node('div', 'lab-bp-bar');
-    const who = node('div', 'lab-bp-who');
-    who.append(face(hero.id, 'lab-bp-face lab-bp-face-big'), node('strong', 'lab-bp-hero-name', hero.name));
-    const change = button(picking ? 'Close' : 'Change hero', () => { picking = !picking; render(); }, 'lab-bp-link', picking ? 'Close the hero list' : 'Change hero');
-    change.setAttribute('aria-expanded', String(picking));
-    const open = button('Open Quick Buy ›', () => go('hero/' + hero.id + '/builds'), 'lab-bp-link', 'Open ' + hero.name + '’s Quick Buy');
-    bar.append(who, change, open);
+    bar.append(button('Open Quick Buy ›', () => go('hero/' + hero.id + '/builds'), 'lab-bp-link', 'Open ' + hero.name + '’s Quick Buy'));
     const parts = [head, bar];
-    if (picking) parts.push(heroGrid(hero.id));
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');
       note.setAttribute('role', 'status');
@@ -85,7 +71,7 @@
   function sync() {
     const hash = location.hash.slice(1);
     if (!hash.startsWith('builder')) { last = ''; return; }
-    if (hash !== last) { saved = ''; picking = false; }
+    if (hash !== last) saved = '';
     last = hash;
     render();
   }

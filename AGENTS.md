@@ -18,6 +18,10 @@ helper, compare, playtest tracker, learn guide). The starting point is bigboss's
 to make it look and feel like a real companion app: more art, animation and polish,
 without breaking any existing feature.
 
+## Reuse established components (owner rule, 2026-12-14)
+
+Consistency has been a recurring problem. Before building any UI control, find the one the app already uses for that job and reuse it: the hero picker (`CompanionUX.pickHero` with a `.ux-selection` button, as on Compare and Draft), the team picker (`CompanionUX.pickTeam`), item shop tiles (`CompanionUX.shopTile`), dialogs (`dcConfirm`), segmented controls (`.ux-segments`) and toasts. Only invent a new component when nothing existing fits, and say why in the change notes.
+
 ## Overarching UI acceptance criterion (owner-approved)
 
 **If the player has to stop paying attention to the game to understand the companion, the interface has failed.**
