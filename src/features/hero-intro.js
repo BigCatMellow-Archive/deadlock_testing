@@ -85,6 +85,8 @@
     yamato: hero('yamato')
   };
 
+  // Head of each character layer, for close-ups (Build planner name plate): [x%, y%, head width as % of the image width].
+  const HEADS = {abrams: [45, 13, 12], apollo: [40, 11, 12], baba: [56, 28, 12], bebop: [60, 10, 12], billy: [70, 17, 17], calico: [46, 24, 14], celeste: [61, 24, 14], deadmandanny: [30, 16, 15], drifter: [57, 17, 15], dynamo: [72, 20, 10], graves: [53, 23, 14], greytalon: [42, 25, 14], haze: [58, 20, 14], holliday: [43, 29, 14], infernus: [75, 16, 13], ivy: [54, 33, 15], kelvin: [25, 20, 16], ladygeist: [53, 27, 12], lash: [53, 17, 14], mcginnis: [30, 27, 13], mina: [47, 32, 13], mirage: [46, 22, 14], mokrill: [75, 28, 25], nurseharrow: [59, 17, 12], paige: [32, 21, 13], paradox: [58, 17, 14], pocket: [65, 15, 12], ratking: [50, 23, 15], rem: [41, 30, 18], seven: [45, 41, 20], shiv: [67, 15, 12], silver: [63, 25, 14], sinclair: [55, 22, 14], solomon: [55, 18, 13], thedoorman: [53, 18, 13], venator: [65, 18, 13], victor: [45, 20, 14], vindicta: [63, 12, 14], violet: [66, 20, 13], viscous: [60, 13, 20], vyper: [45, 18, 18], warden: [48, 18, 14], wraith: [48, 25, 13], yamato: [45, 16, 13]};
 
   const norm = x => String(x ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
   function targetOf(go) { const m = /^hero\/([a-z0-9-]+)(?:\/|$)/.exec(String(go || '')); return m ? m[1] : null; }
@@ -370,7 +372,7 @@
     TIMING, HEROES, enabled, set, settingsRow, dismiss: () => dismiss('api'),
     preload: id => preload(norm(heroById(id)?.name)),
     // The splash layers for other pages (e.g. the Build planner's name plate): {figure, scene, mark} or null.
-    layers: id => { const n = norm(heroById(id)?.name), p = preload(n); return p ? p.then(() => { const e = art.get(n); return e && e.url ? { figure: e.url, scene: e.scene, mark: e.mark } : null; }) : Promise.resolve(null); },
+    layers: id => { const n = norm(heroById(id)?.name), p = preload(n); return p ? p.then(() => { const e = art.get(n); return e && e.url ? { figure: e.url, scene: e.scene, mark: e.mark, head: HEADS[n] || null } : null; }) : Promise.resolve(null); },
     ready: id => ready(norm(heroById(id)?.name)),
     get active() { return active ? active.id : null; },
     get last() { return last; }

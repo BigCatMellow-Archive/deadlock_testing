@@ -33,6 +33,13 @@
       if (!a || !b.isConnected) return;
       b.classList.add('lab-bp-plate');
       if (a.scene) b.style.setProperty('--plate-scene', 'url("' + a.scene + '")');
+      if (a.figure && a.head) {
+        const f = document.createElement('span'), i = document.createElement('img');
+        f.className = 'lab-bp-closeup'; f.setAttribute('aria-hidden', 'true');
+        i.alt = ''; i.src = a.figure; i.decoding = 'async';
+        f.style.setProperty('--hx', a.head[0]); f.style.setProperty('--hy', a.head[1]); f.style.setProperty('--hs', a.head[2]);
+        f.append(i); b.append(f); b.classList.add('has-head');
+      }
       if (a.mark) {
         const n = b.querySelector('.lab-bp-name'), i = document.createElement('img');
         i.className = 'lab-bp-mark'; i.alt = ''; i.src = a.mark; i.setAttribute('aria-hidden', 'true');
