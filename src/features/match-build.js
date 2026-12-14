@@ -206,7 +206,8 @@
     const plan = getPlan(hero, stages);
     const done = plan.filter(item => owned.has(item)).length;
     document.dispatchEvent(new CustomEvent('companion:owned', {
-      detail: {hero:hero.id, heroName:hero.name, style:'Quick Buy', name, owned:nowOwned, done, total:plan.length, img:image}
+      detail: {hero:hero.id, heroName:hero.name, style:'Quick Buy', name, owned:nowOwned, done, total:plan.length, img:image,
+        undo:() => { if (currentHero?.id === hero.id && (bought[hero.id]||[]).includes(name) === nowOwned) mark(name,hero,stages,image,focus); }}
     }));
     window.CompanionItemTips?.hide();
     render(focus);
@@ -411,7 +412,13 @@
   /* In match: one decision at a time (docs/testing-lab/experiments/2026-12-14-in-match.md).
      Buy next is the biggest thing on screen with one labelled action; a counter appears only
      while a threat is unhandled; everything for study lives in Plan build or under More. */
-  const priceText = item => item.tier === 5 ? 'Legendary' : (prices[item.tier]?.toLocaleString() || '');
+  // What the shop actually charges: owned components count toward an upgrade (same rule as the planner).
+  const priceText = (item, owned) => {
+    if (item.tier === 5) return 'Legendary';
+    const full = prices[item.tier] || 0;
+    const credit = owned ? upgradesOwned(item,owned).reduce((sum,name) => sum + (prices[I.get(name)?.tier] || 0),0) : 0;
+    return full ? Math.max(0,full-credit).toLocaleString() : '';
+  };
   const shortEffect = item => String(item.effect || '').replace(/;.*$/,'').replace(/\.$/,'');
   function upgradesOwned(item, owned) {
     return (item.components || []).map(id => findItem(id)?.name).filter(name => name && owned.has(name));
@@ -459,7 +466,7 @@
     const row = node('div','lab-im-row');
     const label = node('div','lab-im-label');
     const name = node('strong','lab-im-name',item.name);
-    label.append(name,soul(priceText(item)),node('span','lab-im-why',live.why));
+    label.append(name,soul(priceText(item,new Set(bought[hero.id]||[]))),node('span','lab-im-why',live.why));
     const open = bigArt(item,'lab-im-art-mid');
     row.append(open,label);
     card.append(row);
@@ -541,7 +548,7 @@
       const label = node('div','lab-im-label');
       const parts = upgradesOwned(item,owned);
       const why = counters ? counters.why : parts.length ? 'Upgrades '+parts.join(' + ') : shortEffect(item);
-      label.append(node('strong','lab-im-name',item.name),soul(priceText(item)),node('span','lab-im-why',why));
+      label.append(node('strong','lab-im-name',item.name),soul(priceText(item,owned)),node('span','lab-im-why',why));
       if (counters) {
         const who = node('span','lab-im-for');
         who.append(node('span','',counters.name+':'));
@@ -586,7 +593,7 @@
       const art = node('span','lab-im-tile-art');
       art.innerHTML = itemArt(item);
       if (upgradesOwned(item,owned).length) art.append(node('span','lab-im-upgrade','Upgrade'));
-      tile.append(art,node('span','lab-im-tile-name',name),node('span','lab-im-tile-price',priceText(item)));
+      tile.append(art,node('span','lab-im-tile-name',name),node('span','lab-im-tile-price',priceText(item,new Set([...owned,...pending.slice(0,pending.indexOf(name))]))));
       li.append(tile);
       chain.append(li);
     });
@@ -623,10 +630,12 @@
       shelf.append(row,node('span','lab-im-hint','Tap an item to undo'));
     } else shelf.append(node('p','lab-im-hint','Nothing marked yet.'));
     side.append(shelf);
+    const shelfFoot = node('div','qb-footer lab-im-shelf-foot');
+    shelf.append(shelfFoot);
     view.append(side);
 
     // Study material, closed by default.
-    const more = panel('lab-im-more-panel','More: add an item, bonuses, reset',openPanels);
+    const more = panel('lab-im-more-panel','More: add an item, bonuses',openPanels);
     const add = panel('qb-add','Add an item',openPanels);
     const search = node('input','qb-search');
     search.type = 'search';
@@ -649,9 +658,9 @@
     }),'reset');
     reset.dataset.matchReset = '';
     reset.disabled = !marked.length && !threats?.team?.length;
-    const footer = node('div','qb-footer');
-    footer.append(reset);
-    more.append(add,renderBonus(bonusIds,marked.length,openPanels),footer);
+    // Between matches this is the first thing you need, so it sits under the Bought shelf, not in More.
+    if (!reset.disabled) shelfFoot.append(reset);
+    more.append(add,renderBonus(bonusIds,marked.length,openPanels));
     if (approach) { const hidden = node('div'); hidden.hidden = true; hidden.append(approach); more.append(hidden); }
 
     // Phone: the same action, pinned where the thumb is.
@@ -841,6 +850,19 @@
     root.setAttribute('aria-label','Match Quick Buy');
     select.closest('label').after(root);
     render();
+    // Phone, mid-match: open straight onto Buy next instead of the hero banner.
+    if (matchMedia('(max-width:760px)').matches) {
+      let landed = -1;
+      const land = () => {
+        const card = root?.isConnected && root.querySelector('.lab-im-next');
+        if (!card || (landed >= 0 && Math.abs(window.scrollY-landed) > 2)) return; // the player scrolled: leave them be
+        window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-12),behavior:'instant'});
+        landed = window.scrollY;
+      };
+      // Twice: once now, once after late art and fonts settle the layout.
+      setTimeout(() => requestAnimationFrame(land),60);
+      setTimeout(land,500);
+    }
   }
   const target=document.getElementById('profileContent');
   if (target) {

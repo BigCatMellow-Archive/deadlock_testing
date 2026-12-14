@@ -1881,11 +1881,11 @@ html.art-disabled .native-ui-glyph{display:none}
 :is(#profile,#builder) .bp-threat-name .mb-also-glyph{color:var(--threat)}
 :is(#profile,#builder) .bp-threat[data-covered="true"] .bp-threat-state{color:var(--fg);font-weight:700}
 :is(#profile,#builder) .bp-threat[data-covered="true"] .bp-threat-state::before{content:"✓ "}
-#profile :is(.bp-toolbar,.bp-actions,.bp-links){display:flex;flex-wrap:wrap;gap:6px}
+:is(#profile,#builder) :is(.bp-toolbar,.bp-actions,.bp-links){display:flex;flex-wrap:wrap;gap:6px}
 :is(#profile,#builder) .bp-toolbar{margin:10px 0}
 :is(#profile,#builder) .bp-search{flex:1;min-width:140px}
 :is(#profile,#builder) .bp-toolbar :is(input,select),:is(#profile,#builder) .bp-start{min-height:44px}
-#profile :is(.bp-goals,.bp-links){margin-top:8px}
+:is(#profile,#builder) :is(.bp-goals,.bp-links){margin-top:8px}
 :is(#profile,#builder) .bp-links .bp-link{min-height:44px;padding:5px 8px;font-size:.82rem}
 :is(#profile,#builder) .bp-status:empty{display:none}
 :is(#profile,#builder) .bp-root .qb-command:disabled{opacity:.5;cursor:not-allowed}
@@ -1921,15 +1921,15 @@ html.art-disabled .native-ui-glyph{display:none}
 :is(#profile,#builder) .bp-cost{margin:2px 0 0;text-align:center;font-size:.74rem;line-height:1.1;color:var(--muted)}
 :is(#profile,#builder) .bp-cost-paid{color:var(--fg);font:800 .9rem/1.1 var(--game-head);letter-spacing:.03em}
 /* Corner notches cut into the tile frame, like the favourite star on hero cards. */
-#profile :is(.bp-grip,.bp-remove){position:absolute;z-index:3;top:4px;display:flex;align-items:center;justify-content:center;gap:5px;width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;background:#1715124d;color:#f2ede2;box-shadow:none;text-shadow:0 1px 3px #000c;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove){position:absolute;z-index:3;top:4px;display:flex;align-items:center;justify-content:center;gap:5px;width:24px;height:24px;min-width:0;min-height:0;padding:0;border:0;background:#1715124d;color:#f2ede2;box-shadow:none;text-shadow:0 1px 3px #000c;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 :is(#profile,#builder) .bp-grip{left:4px;border-radius:0 0 6px 0;cursor:grab;touch-action:none}
 :is(#profile,#builder) .bp-remove{right:4px;border-radius:0 0 0 6px;font-size:.95rem;line-height:1}
 /* Small to look at, with a slightly larger invisible tap area. */
-#profile :is(.bp-grip,.bp-remove)::before{content:"";position:absolute;inset:-4px}
-@media(pointer:coarse){#profile :is(.bp-grip,.bp-remove){width:28px;height:28px}#profile :is(.bp-grip,.bp-remove)::before{inset:-6px}}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove)::before{content:"";position:absolute;inset:-4px}
+@media(pointer:coarse){:is(#profile,#builder) :is(.bp-grip,.bp-remove){width:28px;height:28px}:is(#profile,#builder) :is(.bp-grip,.bp-remove)::before{inset:-6px}}
 :is(#profile,#builder) .bp-grip-dots{width:7px;height:11px;flex:none;background:radial-gradient(circle,currentColor 1.1px,transparent 1.5px) 0 0/3.5px 3.8px;filter:drop-shadow(0 1px 2px #000c)}
 :is(#profile,#builder) .bp-grip[aria-pressed="true"]{color:var(--accent)}
-#profile :is(.bp-grip,.bp-remove):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+:is(#profile,#builder) :is(.bp-grip,.bp-remove):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 @media(hover:hover){:is(#profile,#builder) .bp-root :is(.bp-grip,.bp-remove):hover{background:#e9dfcbd9;color:#191b19;text-shadow:none}}
 :is(#profile,#builder) .bp-order-note{color:var(--muted);font-size:.72rem;line-height:1.2;text-align:center;font-style:italic}
 :is(#profile,#builder) .bp-order-item.is-absorbed .ux-shop-mat{opacity:.6}
@@ -1944,8 +1944,8 @@ html.art-disabled .native-ui-glyph{display:none}
 
 /* Saved builds and sharing */
 :is(#profile,#builder) .bp-library{display:grid;gap:8px}
-#profile :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
-#profile :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:120px;min-height:44px}
+:is(#profile,#builder) :is(.bp-save,.bp-code-row){display:flex;gap:6px;flex-wrap:wrap}
+:is(#profile,#builder) :is(.bp-save-name,.bp-code,.bp-paste){flex:1;min-width:120px;min-height:44px}
 :is(#profile,#builder) .bp-build-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 :is(#profile,#builder) .bp-build{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 4px 4px 10px;background:var(--surface2);border-radius:3px}
 :is(#profile,#builder) .bp-build-name{display:grid;flex:1 1 120px;min-width:0}
@@ -2463,6 +2463,8 @@ html.art-disabled #profile[data-lab-tab="builds"] .profile-head.proto-profile{gr
 @media(max-width:760px){
  #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
  #items .lab-needs .lab-need{font-size:.9rem;padding:8px;min-height:54px}
+ /* Typing a name means you know what you want: fold the need grid so results start on the first screen. */
+ #items:has(#itemSearch:not(:placeholder-shown)):not(:has(.lab-need[aria-pressed="true"])) .lab-needs{display:none}
  :is(#profile,#builder) .qb-root .lab-next-purchase,:is(#profile,#builder) .qb-root .lab-counter-response{padding:10px}
  :is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-art .item-art{width:56px;height:56px}
  :is(#profile,#builder) .qb-root :is(.lab-next-purchase,.lab-counter-response) .qb-item-label strong{font-size:1.22rem}
@@ -2611,7 +2613,15 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
   :is(#profile,#builder) .qb-root .lab-im-step+.lab-im-step::before{padding-top:18px}
   :is(#profile,#builder) .qb-root .lab-im-dock{display:block;position:sticky;z-index:24;bottom:calc(70px + env(safe-area-inset-bottom));margin-top:16px}
   :is(#profile,#builder) .qb-root .lab-im-dock .lab-im-bought{margin:0;min-height:58px!important;font-size:1.05rem;box-shadow:0 8px 24px #0009}
+  /* Phone order: decision first (Buy next, counter), then the inputs that change it. */
+  :is(#profile,#builder) .qb-root .lab-im-needs{order:3}
+  :is(#profile,#builder) .qb-root .lab-im-enemies{order:4}
+  :is(#profile,#builder) .qb-root .lab-im-then{order:5}:is(#profile,#builder) .qb-root .lab-im-shelf{order:6}
+  /* Toasts sit above the pinned Bought button, never on it. */
+  body:has(#profile:not([hidden]) .qb-root .lab-im-dock) .fx-toasts{bottom:calc(142px + env(safe-area-inset-bottom))}
 }
+:is(#profile,#builder) .qb-root .lab-im-shelf-foot{margin-top:12px}
+:is(#profile,#builder) .qb-root .lab-im-shelf-foot:empty{display:none}
 
 /* ---------- Build planner page (#builder) ---------- */
 #builder .lab-bp-head h1{margin:0 0 4px;font:800 clamp(1.6rem,3vw,2.4rem)/1.05 var(--game-head);text-transform:uppercase;color:var(--game-title)}
