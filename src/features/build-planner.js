@@ -571,7 +571,7 @@
       const builds = savedBuilds(hero.id);
       if (builds.length) {
         const optgroup = node('optgroup');
-        optgroup.label = 'Saved builds';
+        optgroup.label = 'Saved variants';
         builds.forEach((build,index)=>optgroup.append(new Option(build.name,'saved:'+index)));
         start.append(optgroup);
       }
@@ -713,14 +713,14 @@
     function drawLibrary() {
       const builds = savedBuilds(hero.id);
       const open = library.querySelector('.bp-share')?.open;
-      library.replaceChildren(node('h3','qb-title','Saved builds'));
+      library.replaceChildren(node('h3','qb-title','Saved variants'));
       const form = node('form','bp-save');
       const name = node('input','bp-save-name');
       name.type = 'text';
       name.maxLength = 40;
-      name.placeholder = 'Name this build';
-      name.setAttribute('aria-label','Saved build name');
-      const save = command('Save',()=>{},'','Save build with this name');
+      name.placeholder = 'Name, e.g. vs spirit';
+      name.setAttribute('aria-label','Variant name');
+      const save = command('Save variant',()=>{},'','Save this build as a named variant');
       save.type = 'submit';
       save.disabled = !saved.order.length;
       form.append(name,save);
@@ -736,7 +736,7 @@
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
-      if (!builds.length) library.append(node('p','qb-note','Save builds here to keep variants for different matchups.'));
+      if (!builds.length) library.append(node('p','qb-note','Spare copies for other matchups. They don’t change Quick Buy until you load one and Save as Quick Buy.'));
       const list = node('ul','bp-build-list');
       builds.forEach((build,index)=>{
         const li = node('li','bp-build');

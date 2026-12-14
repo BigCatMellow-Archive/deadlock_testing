@@ -120,14 +120,17 @@
       b.addEventListener('click', () => open(b));
       row.append(b);
     }
+    // Count and Clear travel together, so a narrow screen never strands Clear on its own line.
+    const meta = el('span', 'mb-team-meta');
     const label = el('span', 'mb-team-label', team.length+' / '+TEAM_SIZE+' enemies');
-    row.append(label);
+    meta.append(label);
+    row.append(meta);
     if (team.length) {
       const clear = el('button', 'mb-team-clear', 'Clear');
       clear.type = 'button';
       clear.setAttribute('aria-label', 'Clear the enemy team');
       clear.addEventListener('click', () => { team = []; pin = ''; save(); rerender(); });
-      row.append(clear);
+      meta.append(clear);
     }
     return row;
   }

@@ -2619,7 +2619,7 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
   :is(#profile,#builder) .qb-root .lab-im-enemies{order:4}
   :is(#profile,#builder) .qb-root .lab-im-then{order:5}:is(#profile,#builder) .qb-root .lab-im-shelf{order:6}
   /* Toasts sit above the pinned Bought button, never on it. */
-  body:has(#profile:not([hidden]) .qb-root .lab-im-dock) .fx-toasts{bottom:calc(142px + env(safe-area-inset-bottom))}
+  body:has(#profile:not([hidden]) .qb-root .lab-im-dock:not(:empty)) .fx-toasts{bottom:calc(142px + env(safe-area-inset-bottom))}
 }
 :is(#profile,#builder) .qb-root .lab-im-shelf-foot{margin-top:12px}
 :is(#profile,#builder) .qb-root .lab-im-shelf-foot:empty{display:none}
@@ -2667,3 +2667,5 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 :is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) .hero-art:has(img.ready) .art-fallback{display:none}
 /* Light theme: toast action (Undo) needs a darker brass to stay readable on cream. */
 :is(html.light,body.light) .fx-toast .fx-toast-act{color:#6e4f14}
+:is(#profile,#builder) .qb-root .lab-im-done{margin:6px 0 4px;font:800 1.6rem/1.1 var(--game-head);color:var(--green)}
+:is(#profile,#builder) .mb-team-meta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}

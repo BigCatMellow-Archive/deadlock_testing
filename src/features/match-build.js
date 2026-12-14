@@ -571,10 +571,16 @@
       minor.append(skip,details);
       next.append(minor);
     } else {
-      next.append(node('div','lab-kicker','Buy next'),
-        node('p','lab-im-empty',marked.length ? 'Build complete. Plan more, or add an item below.' : 'No items queued.'));
-      const plan2 = focusControl(button('Plan in Build planner',() => go('builder/'+hero.id),'lab-im-swap'),'add');
-      next.append(plan2);
+      if (marked.length) {
+        // Mid-match: stay here. The counter card stays the next action; planning is a quiet link.
+        next.classList.add('is-complete');
+        next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-done','✓ Build complete'),
+          node('p','lab-im-empty','Buy the counter if one shows, or add an item under More.'),
+          focusControl(button('Plan more in Build planner ›',() => go('builder/'+hero.id),'lab-im-link'),'add'));
+      } else {
+        next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-empty','No items queued.'));
+        next.append(focusControl(button('Plan in Build planner',() => go('builder/'+hero.id),'lab-im-swap'),'add'));
+      }
     }
     main.append(next);
 
