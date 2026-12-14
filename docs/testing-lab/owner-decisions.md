@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-14 | Compare | No "How they play" heading or "Choose by playstyle" line; the table follows the VS banner directly | (this change) |
+| 2026-12-14 | Compare | No "How they play" heading or "Choose by playstyle" line; the table follows the VS banner directly | 35838fd |
 | 2026-12-14 | Compare | No Swap heroes button (pointless, took up space) | c5316a5 |
 | 2026-12-14 | Heroes + Compare | Same pattern as Items: Explore / Compare switch at the top of both. Compare left More; Heroes stays lit on Compare. Team has no pair (nothing fits) | 594a191 |
 | 2026-12-14 | Items + Build planner | One place: an Explore / Build switch (.ux-segments) at the top of both pages. Phone bar back to Home, Heroes, Items, Team, More; Items stays lit on the planner | e69085a |
