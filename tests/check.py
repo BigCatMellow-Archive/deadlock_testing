@@ -134,6 +134,8 @@ if match_build.is_file():
         check(r.returncode == 0, "match build model tests " + (r.stdout + r.stderr).strip()[:300])
 
 # Build Planner: offline, persisted per hero, cost ledger and build codes covered by node tests.
+build_page = SRC / "features" / "build-page.js"
+check(build_page.is_file() and 'features/build-page.js" data-fx-src' in html and html.index('features/match-build.js"') < html.index('features/build-page.js"'), "build planner page included after the match build")
 build_planner = SRC / "features" / "build-planner.js"
 check(build_planner.is_file() and 'features/build-planner.js" data-fx-src' in html, "build planner included")
 if build_planner.is_file():

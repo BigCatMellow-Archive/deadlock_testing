@@ -554,7 +554,7 @@
   controlGlyph(mobileSearch,'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0','Search');
   mobileNav.append(mobileSearch);
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
+    for(const [id,label] of [['builder','Build planner'],['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
       const glyph=window.CompanionNativeUI?.navigationIcon(id);
       if(glyph)entry.prepend(glyph);

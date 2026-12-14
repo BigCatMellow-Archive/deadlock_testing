@@ -1,4 +1,4 @@
-/* Builds sandbox. Drafts and saved builds persist per hero; only "Use in Quick Buy" changes the queue. */
+/* Builds sandbox. Drafts and saved builds persist per hero; only "Save as Quick Buy" changes the queue. */
 (() => {
   'use strict';
   const STORE = 'deadlock-build-planner-v1';
@@ -313,7 +313,7 @@
     if (saved.building === undefined) saved.building = true;
     saved.selected = '';
     const box = node('section','bp-root');
-    const heading = node('h3','qb-title','Build Planner');
+    const heading = node('h3','qb-title','Your list');
     const order = node('section','bp-order bp-shopview');
     const counter = node('section','bp-counters');
     const layout = node('div','bp-top');
@@ -365,7 +365,7 @@
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
-    const guide=node('p','lab-planner-guide','Planning mode · apply your draft to update In match. Your current match purchases stay separate.');
+    const guide=node('p','lab-planner-guide','Save your draft to make it this hero’s Quick Buy. Purchases marked in a match stay separate.');
     box.append(heading,guide,counter,workbench,status);
 
     let answers = new Map();
@@ -564,7 +564,7 @@
       const start = node('select','bp-start');
       start.setAttribute('aria-label','Start build from');
       start.add(new Option('Start from…',''));
-      start.add(new Option('In match queue','queue'));
+      start.add(new Option('Current Quick Buy','queue'));
       start.add(new Option(hero.name+' guide build','guide'));
       for (const [key,label] of styles) start.add(new Option(label,'style:'+key));
       const builds = savedBuilds(hero.id);
@@ -622,7 +622,7 @@
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
-      const use = command('Use in match',()=>{
+      const use = command('Save as Quick Buy',()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
         links?.clear();

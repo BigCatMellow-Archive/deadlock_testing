@@ -120,8 +120,7 @@
   let mountedKey = '';
   let mountedHero = '';
   let edit = false;
-  let planning = false;
-  let plannedBonuses = false;
+    let plannedBonuses = false;
   let query = '';
   const notNow = {};
   const snapshot = window.CompanionQuickBuyData;
@@ -129,6 +128,28 @@
   const prices = [0, 800, 1600, 3200, 6400];
   const getPlan = (hero, stages) => plans[hero.id] ?? unique(stages.flatMap(stage => stage.items)).filter(name => I.has(name));
 
+  function planBonus(order) {
+    const active = new Set();
+    for (const name of order) {
+      const item = I.get(name);
+      if (!item) continue;
+      for (const component of item.components || []) active.delete(component);
+      active.add(item.id);
+    }
+    return renderBonus([...active],0,new Set(),true);
+  }
+  // Used by the Build planner page: read and save a hero's Quick Buy list.
+  window.CompanionQuickBuy = {
+    plan: hero => getPlan(hero, hero.stages),
+    save(hero, order) {
+      plans[hero.id] = order.filter(name => I.has(name));
+      write(QUEUE, plans);
+      if (root?.isConnected) render();
+    },
+    bought: hero => (bought[hero.id] || []).slice(),
+    command: (...args) => command(...args),
+    bonus: order => planBonus(order)
+  };
   window.companionMatchData = {
     get: () => JSON.parse(JSON.stringify(bought)),
     backup: () => convertMarks(bought, heroes, findItem, 'id'),
@@ -497,7 +518,7 @@
     } else {
       next.append(node('div','lab-kicker','Buy next'),
         node('p','lab-im-empty',marked.length ? 'Build complete. Plan more, or add an item below.' : 'No items queued.'));
-      const plan2 = focusControl(button('Plan build',() => {planning=true;render('planner-mode')},'lab-im-swap'),'add');
+      const plan2 = focusControl(button('Plan in Build planner',() => go('builder/'+hero.id),'lab-im-swap'),'add');
       next.append(plan2);
     }
     main.append(next);
@@ -604,45 +625,10 @@
     const openPanels = new Set([...root.querySelectorAll('details[open][data-qb-panel]')].map(el => el.dataset.qbPanel));
     const approach = root.querySelector('#profileStyle')?.closest('label') || document.getElementById('profileStyle')?.closest('label');
 
-    const modes = node('div','ux-segments qb-modes');
-    modes.setAttribute('role','group');
-    modes.setAttribute('aria-label','Build workspace');
-    for (const [label,value,key] of [['In match',false,'quick-buy-mode'],['Plan build',true,'planner-mode']]) {
-      const control = focusControl(button(label,()=>{
-        if (planning===value) return;
-        planning=value;
-        render(key);
-      }),key);
-      control.setAttribute('aria-pressed',String(planning===value));
-      modes.append(control);
-    }
-    if (planning && window.CompanionBuildPlanner) {
-      const hidden = node('div');
-      hidden.hidden = true;
-      if (approach) hidden.append(approach);
-      const planner = window.CompanionBuildPlanner.render({hero,plan,command,
-        apply(order) {
-          plans[hero.id]=order.filter(name=>I.has(name));write(QUEUE,plans);
-          planning=false;edit=false;render('quick-buy-mode');
-        },
-        bonus(order) {
-          const active = new Set();
-          for (const name of order) {
-            const item = I.get(name);
-            if (!item) continue;
-            for (const component of item.components || []) active.delete(component);
-            active.add(item.id);
-          }
-          return renderBonus([...active],0,new Set(),true);
-        }
-      });
-      root.replaceChildren(modes,hidden,planner);
-      root.setAttribute('aria-label','Build Planner');
-      artRefresh();
-      focusAfter(focus);
-      return;
-    }
-
+    // The full planner is its own page (#builder). The hero page keeps Quick Buy and counters.
+    const modes = node('div','qb-modes lab-im-top');
+    modes.append(node('h3','qb-title','Quick Buy'),
+      focusControl(button('Plan in Build planner ›',() => go('builder/'+hero.id),'lab-im-link lab-im-planner','Open '+hero.name+' in the Build planner'),'planner-mode'));
     if (!edit) {
       renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach});
       artRefresh();
@@ -793,7 +779,7 @@
     if (!host || !currentHero || profileTab !== 'builds' || document.getElementById('profile').hidden || !snapshot) return;
     const key = currentHero.id+'|'+buildStyle;
     if (root?.isConnected && host.contains(root) && mountedKey===key) return;
-    if (mountedHero!==currentHero.id) { edit=false;planning=false;plannedBonuses=false;query=''; }
+    if (mountedHero!==currentHero.id) { edit=false;plannedBonuses=false;query=''; }
     mountedHero=currentHero.id;
     mountedKey=key;
     for (const el of host.children) {
