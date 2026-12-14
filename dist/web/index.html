@@ -11997,7 +11997,7 @@ window.CompanionQuickBuyData = {
   // Phone bar is exactly Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search lives in More.
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
     {const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;if(h){const qb=button(h.name+'’s Quick Buy',()=>{d.close();go('hero/'+h.id+'/builds')},'ux-selection');const g=byId('nav').querySelector('a[data-nav="quickbuy"] .ux-nav-art')?.cloneNode(true);if(g)qb.prepend(g);body.append(qb)}}
-    for(const [id,label] of [['compare','Compare'],['tracker','Playtests'],['learn','Learn']]){
+    for(const [id,label] of [['tracker','Playtests'],['learn','Learn']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
       // Same picture as this page's sidebar entry: a game glyph, or the sidebar's game art.
       const glyph=window.CompanionNativeUI?.navigationIcon(id)||byId('nav').querySelector('a[data-nav="'+id+'"] .ux-nav-art')?.cloneNode(true);
@@ -12011,18 +12011,21 @@ window.CompanionQuickBuyData = {
   more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
   // Items and the Build planner share one place (owner decision 2026-12-14): an Explore | Build
   // switch (the app's .ux-segments control) at the top of both pages; the phone bar keeps Items.
+  // Same pattern for Heroes and Compare: Explore | Compare.
+  const PAIRS={items:['Items',[['items','Explore'],['builder','Build']]],builder:['Items',[['items','Explore'],['builder','Build']]],
+    heroes:['Heroes',[['heroes','Explore'],['compare','Compare']]],compare:['Heroes',[['heroes','Explore'],['compare','Compare']]]};
   function itemsSwitch(on){
-    const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label','Items');
-    for(const [id,label] of [['items','Explore'],['builder','Build']]){
-      const b=button(label,()=>{if(id==='items')go('items');else{const h=state.recent?.[0];go(h&&H.has(h)?'builder/'+h:'builder')}});
+    const [name,opts]=PAIRS[on];const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label',name);
+    for(const [id,label] of opts){
+      const b=button(label,()=>{if(id==='builder'){const h=state.recent?.[0];go(h&&H.has(h)?'builder/'+h:'builder')}else go(id)});
       b.setAttribute('aria-pressed',String(id===on));row.append(b)}
     return row}
   function syncItemsSwitch(){
-    for(const id of ['items','builder']){const pg=byId(id);if(!pg||pg.querySelector('.lab-items-switch'))continue;
+    for(const id of Object.keys(PAIRS)){const pg=byId(id);if(!pg||pg.querySelector('.lab-items-switch'))continue;
       const t=pg.querySelector('h1');if(!t)continue;(t.closest('.page-title,header')||t).after(itemsSwitch(id))}}
   ux.syncItemsSwitch=syncItemsSwitch;
   {const bp=byId('builder');if(bp)new MutationObserver(()=>syncItemsSwitch()).observe(bp,{childList:true,subtree:true})}
-  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='builder'?'items':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='builder'?'items':page==='compare'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;

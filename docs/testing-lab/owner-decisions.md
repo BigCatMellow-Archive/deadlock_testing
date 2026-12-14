@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-14 | Heroes + Compare | Same pattern as Items: Explore / Compare switch at the top of both. Compare left More; Heroes stays lit on Compare. Team has no pair (nothing fits) | (this change) |
 | 2026-12-14 | Items + Build planner | One place: an Explore / Build switch (.ux-segments) at the top of both pages. Phone bar back to Home, Heroes, Items, Team, More; Items stays lit on the planner | e69085a |
 | 2026-12-14 | Phone bottom bar | Six tabs with Build (superseded below: Build moved under Items) | bf508f8 |
 | 2026-12-14 | Removed hints | No leftover space where a hint was (empty rows collapse) | bf508f8 |
