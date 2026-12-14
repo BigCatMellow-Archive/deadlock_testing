@@ -2632,12 +2632,12 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
    phones are unchanged. Builds tab keeps its compact header. */
 @media(min-width:1200px){
   #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header){
-    --hs-art:clamp(236px,min(14vw,30vh),480px);
+    --hs-art:clamp(236px,min(22vw,40vh),900px);
     grid-template-columns:minmax(0,1fr) clamp(170px,26%,var(--hs-art));
     min-height:clamp(250px,30vw,calc(var(--hs-art) * 1.7))}
   #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>:is(.hero-art.large,.proto-stamp-base){max-width:var(--hs-art)!important}
   #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header) h1 .hero-name-img.ready{height:calc(clamp(140px,44cqi,calc(var(--hs-art) * 1.4)) * var(--name-isr,.6))}
   #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header) .proto-stamp{font-size:clamp(.62rem,calc((100cqi - 44px) / (var(--stamp-chars,18) * .62)),calc(var(--hs-art) * .068))}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.proto-copy>.proto-deco{font-size:clamp(.8rem,calc(var(--hs-art) * .054),1.6rem)}
-  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.star{font-size:clamp(1.4rem,calc(var(--hs-art) * .095),2.4rem)}
+  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.proto-copy>.proto-deco{font-size:clamp(.8rem,calc(var(--hs-art) * .054),2.6rem)}
+  #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.star{font-size:clamp(1.4rem,calc(var(--hs-art) * .095),3.4rem)}
 }
