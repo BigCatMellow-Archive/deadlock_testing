@@ -6,8 +6,8 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-14 | Phone bottom bar | Six tabs: Home, Heroes, Items, Build, Team, More (Build = Build planner) | (this change) |
-| 2026-12-14 | Removed hints | No leftover space where a hint was (empty rows collapse) | (this change) |
+| 2026-12-14 | Phone bottom bar | Six tabs: Home, Heroes, Items, Build, Team, More (Build = Build planner) | bf508f8 |
+| 2026-12-14 | Removed hints | No leftover space where a hint was (empty rows collapse) | bf508f8 |
 | 2026-12-14 | Whole app | No filler instruction lines ("Tap heroes to select them", "Choose allies above…", etc.). The screen explains itself | 4f2e915 |
 | 2026-12-14 | Home | No Play music button (ambience stays in Settings) | 4f2e915 |
 | 2026-12-14 | Phone bottom bar | Five tabs fill the full width; icons about 1.4x larger, each keeping its proportions | 4f2e915 |
