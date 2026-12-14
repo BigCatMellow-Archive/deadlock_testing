@@ -512,11 +512,13 @@
   let lastQuery='',expanded=new Set();
   const searchInput=byId('globalSearch'),searchRoot=byId('globalResults'),searchDialog=byId('globalDialog');
   function rememberSearch(q){if(!q)return;state.recentSearches=[q.slice(0,120),...(state.recentSearches||[]).filter(x=>x!==q)].slice(0,6);persist()}
+  // Players type the same idea many ways; fold them into the words the item data uses.
+  ux.searchQuery=q=>String(q).replace(/\banti[\s-]?heal(?:ing)?\b/gi,'anti heal').replace(/\bstop(?:s|ping)? heal(?:ing)?\b/gi,'anti heal').replace(/\bheal(?:ing)? reduction\b/gi,'anti heal').replace(/\blife[\s-]steal\b/gi,'lifesteal');
   ux.search=()=>{
-    const q=searchInput.value.trim();
+    const raw=searchInput.value.trim(),q=ux.searchQuery(raw);
     if(lastQuery!==q){lastQuery=q;expanded=new Set()}
     searchRoot.replaceChildren();
-    if(!q){
+    if(!raw){
       searchRoot.append(el('p','muted','Search heroes, items, abilities, guide chapters or glossary terms.'));
       if(state.recentSearches?.length){
         const recent=el('div','ux-chip-row');recent.append(el('strong','','Recent searches'));
@@ -533,7 +535,9 @@
     // Name matches first: exact, then starts-with, then a word starting with it, then name contains it.
     const nameScore=n=>{const a=String(n).toLowerCase(),t=q.toLowerCase();return a===t?4:a.startsWith(t)?3:a.split(/[^a-z0-9']+/).some(w=>w.startsWith(t))?2:a.includes(t)?1:0};
     const rank=list=>list.map((r,i)=>[r,i,nameScore(r.name)]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]);
-    const groups=[['Heroes',rank(heroResults)],['Items',rank(itemResults)],['Abilities',rank(abilityResults)],['Guide',guideResults],['Glossary',termResults]]
+    const heroRank=list=>rank(list).sort((a,b)=>Number(a.reason==='Matches hero notes or suggested items')-Number(b.reason==='Matches hero notes or suggested items'));
+    // With no name match, Items lead: mid-match, a typed need ("anti heal") is looking for something to buy.
+    const groups=[['Items',rank(itemResults)],['Heroes',heroRank(heroResults)],['Abilities',rank(abilityResults)],['Guide',guideResults],['Glossary',termResults]]
       // The group holding the best name match leads (typing "healb" puts Items above Heroes); ties keep the usual order.
       .map((g,i)=>[g,i,g[1].length?nameScore(g[1][0].name):0]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]);
     for(const [name,results] of groups){
@@ -543,7 +547,13 @@
       for(const r of list){
         const b=button('',()=>{rememberSearch(q);if(r.term){searchDialog.close();window.companionLearning.openTerm(r.term,matchMedia('(max-width:760px)').matches?more:byId('globalButton'))}else if(r.item){if(!window.CompanionItemTips){searchDialog.close();openItem(r.item)}}else go(r.go)},'ux-search-result');
         if(r.item)b.dataset.item=r.item;
-        b.innerHTML=(r.art||'')+'<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.reason)+'</small></span>';section.append(b)
+        b.innerHTML=(r.art||'')+'<span><strong>'+esc(r.name)+'</strong><small>'+esc(r.reason)+'</small></span>';
+        const mine=state.recent?.[0]&&H.has(state.recent[0])?H.get(state.recent[0]):null;
+        if(r.item&&mine&&window.CompanionQuickBuy?.buyNext){
+          // One tap from search into your build: make it the next buy and go back to Quick Buy.
+          const row=el('div','lab-search-row'),act=button('Buy next',()=>{rememberSearch(q);if(!window.CompanionQuickBuy.buyNext(mine,r.item))return;searchDialog.close();go('hero/'+mine.id+'/builds');window.dcToast?.({key:'buynext',title:r.item,sub:'Next buy for '+mine.name,icon:'›'})},'lab-search-buy');
+          act.setAttribute('aria-label','Make '+r.item+' '+mine.name+'’s next buy');row.append(b,act);section.append(row)
+        }else section.append(b)
       }
       if(results.length>5){const more=button(expanded.has(name)?'Show fewer':'Show all '+results.length,()=>{if(expanded.has(name))expanded.delete(name);else expanded.add(name);ux.search();[...searchRoot.querySelectorAll('.ux-search-group')].find(g=>g.querySelector('h3').textContent.startsWith(name+' ·'))?.querySelector('.ux-search-result')?.focus()});section.append(more)}
       searchRoot.append(section)
@@ -568,7 +578,7 @@
   controlGlyph(mobileSearch,'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0','Search');
   mobileNav.append(mobileSearch);
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['builder','Build planner'],['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
+    for(const [id,label] of [['team','Team builder'],['builder','Build planner'],['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
       const glyph=window.CompanionNativeUI?.navigationIcon(id);
       if(glyph)entry.prepend(glyph);
@@ -579,7 +589,7 @@
       for(const [id,b] of tools){const g=window.CompanionNativeUI?.navigationIcon(id);if(g)b.prepend(g);body.append(b)}}footer.append(button('Done',()=>d.close()))
   },more));
   more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['team','builder','compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;
@@ -594,6 +604,42 @@
     if(!resumeHeroes.isConnected)document.querySelector('#heroes .page-title')?.after(resumeHeroes);
     const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s Quick Buy';b.setAttribute('aria-label','Back to '+h.name+'’s Quick Buy')}}}
   ux.syncResume=syncResume;
+  // Quick Buy in the main navigation (sidebar and phone dock): your current hero's build, one tap from anywhere.
+  const qbLinks=[];
+  function qbLink(){const a=el('a','has-art lab-nav-qb');a.dataset.nav='quickbuy';const art=el('span','ux-nav-art is-minimap lab-nav-qb-art');art.setAttribute('aria-hidden','true');a.append(art,document.createTextNode('Quick Buy'));qbLinks.push([a,art]);return a}
+  byId('nav').querySelector('a[data-nav="builder"]')?.before(qbLink());
+  {const team=mobileNav.querySelector('a[data-nav="team"]');if(team){team.before(qbLink());team.remove()}}
+  function syncQuickBuy(){
+    const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;
+    const on=!byId('profile').hidden&&typeof profileTab!=='undefined'&&profileTab==='builds';
+    // The sidebar is regrouped by another layer after start-up; keep Quick Buy first under Tools.
+    {const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}
+    for(const [a,art] of qbLinks){
+      a.hidden=!h;if(!h)continue;
+      a.href='#hero/'+h.id+'/builds';a.setAttribute('aria-label',h.name+'’s Quick Buy');
+      if(!art.isConnected)a.prepend(art);
+      if(art.dataset.hero!==h.id){
+        // Same minimap art as the Heroes entry, so the two read as a pair.
+        const src=(typeof artCandidates==='function'&&typeof artNorm==='function')?artCandidates('hero-minimap:'+artNorm(h.name)).find(Boolean):null;
+        if(src){art.dataset.hero=h.id;const img=el('img');img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';img.src=src;art.replaceChildren(img)}else{art.dataset.hero=h.id;art.innerHTML=heroArt(h)}
+      }
+      if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    }
+    if(on)document.querySelectorAll('#nav a[data-nav="heroes"],.ux-mobile-nav a[data-nav="heroes"]').forEach(a=>a.removeAttribute('aria-current'));
+    artRefresh();
+  }
+  ux.syncQuickBuy=syncQuickBuy;
+  // Watch for the late sidebar regroup so Quick Buy never ends up above Browse.
+  new MutationObserver(()=>{const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}).observe(byId('nav'),{childList:true});
+  // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
+  document.addEventListener('click',e=>{
+    const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
+    setTimeout(()=>{const want='#hero/'+currentHero.id+'/'+profileTab;if(location.hash!==want){const y=scrollY;location.replace(want);requestAnimationFrame(()=>scrollTo({top:y,left:0,behavior:'instant'}))}syncQuickBuy()});
+  },true);
+  // A toast belongs to the page it came from.
+  let toastPage=location.hash.split('/').slice(0,2).join('/');
+  window.addEventListener('hashchange',()=>{const p=location.hash.split('/').slice(0,2).join('/');if(p!==toastPage)document.querySelectorAll('.fx-toasts > *').forEach(t=>t.remove());toastPage=p});
+  {const tr=byId('tracker'),h1=tr?.querySelector(':scope > h1'),eb=tr?.querySelector(':scope > .eyebrow');if(h1&&h1.textContent.trim()==='Find your favorite'){h1.textContent='Playtests';if(eb)eb.textContent='Find your favorite hero'}}
   window.CompanionUX=ux;
   // Retire the manual draft form from the enhanced UI. Keep the source-owned
   // core markup dormant so the standalone fallback and shared scoring stay intact.
@@ -762,8 +808,8 @@
     const b=e.target.closest('[data-ux-quick]');if(b){const h=H.get(b.dataset.uxQuick);if(h)quick(h,b)}
     queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome()})
   });
-  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume()})});
+  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume();syncQuickBuy()})});
   // Redraw only the active route once, after installing the hooks.
   if(location.hash==='#weapons'){route()}else if(!byId('heroes').hidden)renderHeroes();else if(!byId('items').hidden)renderItems();else if(!byId('compare').hidden)compare();else if(!byId('home').hidden){home();updateHome()}
-  if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();syncResume();artRefresh()
+  if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();syncResume();syncQuickBuy();artRefresh()
 })();

@@ -148,6 +148,14 @@
       if (root?.isConnected) render();
     },
     bought: hero => (bought[hero.id] || []).slice(),
+    // Search and other pages: make an item this hero's next buy (front of the queue).
+    buyNext(hero, name) {
+      if (!I.has(name)) return false;
+      plans[hero.id] = [name, ...getPlan(hero, hero.stages).filter(n => n !== name)];
+      write(QUEUE, plans);
+      if (root?.isConnected) render();
+      return true;
+    },
     command: (...args) => command(...args),
     bonus: order => planBonus(order)
   };
@@ -195,6 +203,11 @@
     (options.find(el => el.dataset.qbFocus === key && available(el)) ||
       options.find(el => el.dataset.qbFocus === 'next' && available(el)) ||
       options.find(el => el.dataset.qbFocus === 'add' && available(el)))?.focus({preventScroll:true});
+    // A need button answers with a card; bring that card into view where the player is looking.
+    if (key.startsWith('need-')) {
+      const card = root.querySelector('.lab-im-counter'), r = card?.getBoundingClientRect();
+      if (r && (r.top < 0 || r.bottom > innerHeight - 80)) card.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }
   }
 
   function mark(name, hero, stages, image, focus) {
@@ -335,8 +348,12 @@
     container.replaceChildren();
     if (query.trim().length < 2) return;
     const text = query.trim().toLowerCase();
-    const hits = items.filter(item => item.name.toLowerCase().includes(text))
-      .sort((a,b) => Number(!a.name.toLowerCase().startsWith(text)) - Number(!b.name.toLowerCase().startsWith(text)) ||
+    // Names first; then what an item does ("anti heal", "antiheal", "stop healing"), same as global search.
+    const q2 = window.CompanionUX?.searchQuery ? window.CompanionUX.searchQuery(text) : text;
+    const byWhat = item => typeof matches === 'function' && typeof itemText === 'function' && matches(q2, itemText(item));
+    const hits = items.filter(item => item.name.toLowerCase().includes(text) || byWhat(item))
+      .sort((a,b) => Number(!a.name.toLowerCase().includes(text)) - Number(!b.name.toLowerCase().includes(text)) ||
+        Number(!a.name.toLowerCase().startsWith(text)) - Number(!b.name.toLowerCase().startsWith(text)) ||
         a.name.localeCompare(b.name)).slice(0,6);
     if (!hits.length) { container.append(node('p','qb-note','No items match.')); return; }
     for (const item of hits) {
@@ -556,7 +573,7 @@
         label.append(who);
       }
       row.append(bigArt(item,'lab-im-art-big'),label);
-      next.append(node('div','lab-kicker','Buy next'),row,boughtButton(item,hero,stages,'Bought','lab-im-bought-main','next'));
+      next.append(node('div','lab-kicker','Buy next'),row,boughtButton(item,hero,stages,'I bought it','lab-im-bought-main','next'));
       const minor = node('div','lab-im-minor');
       const skip = focusControl(button('Skip for now',() => {
         const order = plan.filter(n => n !== item.name);
@@ -672,7 +689,7 @@
 
     // Phone: the same action, pinned where the thumb is.
     const dock = node('div','lab-im-dock');
-    if (nextName) dock.append(boughtButton(I.get(nextName),hero,stages,'Bought '+nextName,'lab-im-bought-dock','dock'));
+    if (nextName) dock.append(boughtButton(I.get(nextName),hero,stages,'I bought '+nextName,'lab-im-bought-dock','dock'));
 
     root.setAttribute('aria-label','In match');
     root.replaceChildren(modes,view,more,dock);
