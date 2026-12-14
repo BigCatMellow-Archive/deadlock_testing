@@ -57,7 +57,7 @@ with sync_playwright() as p:
             expect(page.locator(".lab-im-enemies .mb-team")).to_be_visible()
             expect(page.locator("#profile")).to_have_attribute("data-lab-tab","builds")
             expect(page.locator(".lab-im-counter")).to_have_count(0)
-            expect(page.locator(".lab-im-planner")).to_be_visible()
+            expect(page.locator(".qb-root .lab-items-switch button", has_text="Build")).to_be_visible()
             main_buy=page.locator(".lab-im-bought-main") if width>=760 else page.locator(".lab-im-bought-dock")
             expect(main_buy).to_be_visible()
             assert main_buy.bounding_box()["height"]>=52
@@ -92,7 +92,7 @@ with sync_playwright() as p:
             expect(page.locator(".lab-im-more-panel .qb-bonuses")).to_be_visible()
             more.locator("> summary").click()
             # The planner is its own page; saving makes the list the hero's Quick Buy.
-            page.locator(".lab-im-planner").click()
+            page.locator(".qb-root .lab-items-switch button", has_text="Build").click()
             page.wait_for_function("location.hash==='#builder/wraith'")
             expect(page.locator("#builder .bp-root")).to_be_visible()
             # Same hero picker as Compare.

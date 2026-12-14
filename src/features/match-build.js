@@ -707,7 +707,10 @@
 
     // The full planner is its own page (#builder). The hero page keeps Quick Buy and counters.
     const modes = node('div','qb-modes lab-im-top');
-    modes.append(node('h3','qb-title','Quick Buy'),
+    // Same Explore | Build | Quick Buy switch as Items and the Build planner (owner decision 2026-12-14).
+    const sw = window.CompanionUX?.itemsSwitch?.('quickbuy');
+    if (sw) modes.append(sw);
+    else modes.append(node('h3','qb-title','Quick Buy'),
       focusControl(button('Plan in Build planner ›',() => go('builder/'+hero.id),'lab-im-link lab-im-planner','Open '+hero.name+' in the Build planner'),'planner-mode'));
     if (!edit) {
       renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach});

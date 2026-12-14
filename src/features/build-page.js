@@ -50,7 +50,6 @@
       artRefresh();
       return;
     }
-    bar.append(button('Open Quick Buy ›', () => go('hero/' + hero.id + '/builds'), 'lab-bp-link', 'Open ' + hero.name + '’s Quick Buy'));
     const parts = [head, bar];
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');

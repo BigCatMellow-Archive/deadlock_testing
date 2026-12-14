@@ -92,10 +92,10 @@ async function outlined(p, sel, tag, what) {
       check(!hit, `${tag} ${r}: no filler text ${hit}`);
     }
     // Approved 2026-12-14: Explore | Build switch on Items and the Build planner.
-    for (const [r, on] of [['items', 'Explore'], ['builder/wraith', 'Build'], ['heroes', 'Explore'], ['compare', 'Compare']]) {
+    for (const [r, on] of [['items', 'Explore'], ['builder/wraith', 'Build'], ['hero/wraith/builds', 'Quick Buy'], ['heroes', 'Explore'], ['compare', 'Compare']]) {
       await open(r);
       const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
-      check(sw && sw.length === 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
+      check(sw && sw.length >= 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
     }
     await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
     check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
