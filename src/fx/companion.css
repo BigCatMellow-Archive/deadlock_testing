@@ -2847,3 +2847,16 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
   .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px}
   .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}}
+/* Items: no floating selection bar (owner decision 2026-12-14). The picked card carries
+   "Details ›" on its turned face and a ✕ in the corner (same ✕ as Quick Buy cards); the bar
+   stays in the page for screen readers only. Planner keeps its panel. */
+.ux-rel-panel.is-inline{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important;bottom:auto!important}
+#itemGrid .ux-shop-tile{position:relative}
+#itemGrid .ux-tile-x{pointer-events:auto;position:absolute;top:-8px;right:-8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:var(--game-active,#e9dfcb);color:var(--game-active-text,#1b1a17);font:800 .85rem/1 system-ui;box-shadow:0 2px 6px #0008;cursor:pointer}
+#itemGrid .ux-tile-details{pointer-events:auto;position:relative;z-index:2;display:block;padding:6px 4px;margin-top:6px;font:800 .72rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* Phone: scroll inside body so the address bar doesn't slide and the bottom bar stays locked (owner request 2026-12-14). */
+@media(max-width:760px){
+  html.lab-inner-scroll{height:100%;overflow:hidden}
+  html.lab-inner-scroll body{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;scroll-padding-top:100px}
+}

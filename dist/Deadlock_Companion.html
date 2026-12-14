@@ -3386,6 +3386,19 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
   .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px}
   .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}}
+/* Items: no floating selection bar (owner decision 2026-12-14). The picked card carries
+   "Details ›" on its turned face and a ✕ in the corner (same ✕ as Quick Buy cards); the bar
+   stays in the page for screen readers only. Planner keeps its panel. */
+.ux-rel-panel.is-inline{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important;bottom:auto!important}
+#itemGrid .ux-shop-tile{position:relative}
+#itemGrid .ux-tile-x{pointer-events:auto;position:absolute;top:-8px;right:-8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+  background:var(--game-active,#e9dfcb);color:var(--game-active-text,#1b1a17);font:800 .85rem/1 system-ui;box-shadow:0 2px 6px #0008;cursor:pointer}
+#itemGrid .ux-tile-details{pointer-events:auto;position:relative;z-index:2;display:block;padding:6px 4px;margin-top:6px;font:800 .72rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* Phone: scroll inside body so the address bar doesn't slide and the bottom bar stays locked (owner request 2026-12-14). */
+@media(max-width:760px){
+  html.lab-inner-scroll{height:100%;overflow:hidden}
+  html.lab-inner-scroll body{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:none;scroll-padding-top:100px}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -9581,7 +9594,7 @@ window.CompanionQuickBuyData = {
     const names = () => cards().map(li=>li.dataset.bpName);
     const find = name => list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`);
     const scroller = (() => {
-      for (let el = list.parentElement; el && el !== document.body; el = el.parentElement) {
+      for (let el = list.parentElement; el && el !== document.documentElement; el = el.parentElement) {
         const style = getComputedStyle(el);
         if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) return el;
       }
@@ -9640,7 +9653,7 @@ window.CompanionQuickBuyData = {
     }
     function autoscroll() {
       if (!drag?.active) return;
-      const page = scroller === document.scrollingElement;
+      const page = scroller === document.scrollingElement || scroller === document.body;
       const top = page ? 0 : scroller.getBoundingClientRect().top;
       const bottom = page ? innerHeight : scroller.getBoundingClientRect().bottom;
       const edge = 70;
@@ -11421,6 +11434,23 @@ window.CompanionQuickBuyData = {
    No external resources, no new storage keys, no changed gameplay data. */
 (() => {
   'use strict';
+  // Phone: the page scrolls inside <body>, not the window, so the browser's address bar stays put
+  // and the bottom bar never jumps (owner request 2026-12-14). window.scrollY / scrollTo / scroll
+  // events keep working for every other script through this small bridge.
+  if(typeof document!=='undefined'&&typeof matchMedia==='function'){const root=document.documentElement,body=()=>document.body,mq=matchMedia('(max-width:760px)');
+    const on=()=>root.classList.contains('lab-inner-scroll')&&!!document.body;
+    const nat=k=>{const d=Object.getOwnPropertyDescriptor(window,k)||Object.getOwnPropertyDescriptor(Window.prototype,k);return d&&d.get?()=>d.get.call(window):()=>0};
+    const sy=nat('scrollY'),sx=nat('scrollX');
+    try{Object.defineProperty(window,'scrollY',{configurable:true,get:()=>on()?body().scrollTop:sy()});
+      Object.defineProperty(window,'pageYOffset',{configurable:true,get:()=>on()?body().scrollTop:sy()});
+      Object.defineProperty(window,'scrollX',{configurable:true,get:()=>on()?body().scrollLeft:sx()})}catch{}
+    const to=window.scrollTo.bind(window),by=window.scrollBy.bind(window);
+    window.scrollTo=(...a)=>on()?body().scrollTo(...a):to(...a);window.scroll=window.scrollTo;
+    window.scrollBy=(...a)=>on()?body().scrollBy(...a):by(...a);
+    const apply=()=>{const y=window.scrollY;root.classList.toggle('lab-inner-scroll',mq.matches);if(document.body)window.scrollTo(0,y)};
+    mq.addEventListener?.('change',apply);root.classList.toggle('lab-inner-scroll',mq.matches);
+    const hook=()=>document.body.addEventListener('scroll',()=>{if(on())document.dispatchEvent(new Event('scroll',{bubbles:true}))},{passive:true});
+    if(document.body)hook();else document.addEventListener('DOMContentLoaded',hook,{once:true})}
   const MODES=['beginner','standard','compact'];
   const cleanExtras=(raw,heroExists,itemExists)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid backup extras');
@@ -12334,7 +12364,7 @@ window.CompanionQuickBuyData = {
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
   function clear(){
     selected='';const g=grid();if(g){g.classList.remove('ux-focus');}
-    for(const t of tiles()){delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
+    for(const t of tiles()){t.querySelector('.ux-tile-x')?.remove();delete t.dataset.rel;t.style.removeProperty('--rel-i');t.setAttribute('aria-pressed','false');t.querySelector('.ux-rel')?.remove();unback(t)}
     lines?.remove();lines=null;panel?.remove();panel=null;document.body.classList.remove('ux-rel-open');
     host=null;opts={};hostWatch?.disconnect();hostWatch=null;
   }
@@ -12392,10 +12422,13 @@ window.CompanionQuickBuyData = {
     for(const t of tiles()){
       const k=kinds.get(t.dataset.itemTip);t.setAttribute('aria-pressed',String(k==='self'));
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
-      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false}
+      if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false;
+        // Items page (owner decision 2026-12-14): no floating bar; the picked card carries Details and a ✕.
+        if(!host){const x=make('span','ux-tile-x','✕');x.setAttribute('aria-hidden','true');t.append(x);
+          t.querySelector('.ux-shop-back')?.append(make('span','ux-tile-details','Details ›'))}}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
-    panel=make('section','ux-rel-panel');panel.setAttribute('aria-label','Connections for '+name);
+    panel=make('section','ux-rel-panel'+(host?'':' is-inline'));panel.setAttribute('aria-label','Connections for '+name);
     const head=make('div','ux-rel-head');
     const title=make('h3','',name);
     const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
@@ -12419,6 +12452,13 @@ window.CompanionQuickBuyData = {
     if(scroll){const t=tiles().find(x=>x.dataset.itemTip===name);t?.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});t?.focus({preventScroll:true})}
     opts.onSelect?.(name);
   }
+  // The picked card's own ✕ and Details (capture, so nothing else treats it as a card tap).
+  document.addEventListener('click',e=>{
+    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t||t.dataset.itemTip!==selected)return;
+    const x=e.target.closest('.ux-tile-x'),d=e.target.closest('.ux-tile-details');if(!x&&!d)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(x){clear();t.focus()}else if(typeof openItem==='function')openItem(selected);
+  },true);
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
     const name=t.dataset.itemTip;if(!name)return;

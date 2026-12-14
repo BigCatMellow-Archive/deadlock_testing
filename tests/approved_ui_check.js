@@ -99,6 +99,17 @@ async function outlined(p, sel, tag, what) {
     }
     await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
     check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
+    // Approved 2026-12-14: picking an item on Items shows Details and ✕ on the card itself, no floating bar.
+    await open('items'); await p.locator('#itemGrid .ux-shop-tile', { hasText: 'Extra Health' }).first().click(); await p.waitForTimeout(800);
+    const sel = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#itemGrid .ux-shop-tile[aria-pressed=true]');
+      return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x') }; });
+    check(!sel.bar && sel.details && sel.x, `${tag} Items selection: no floating bar, Details and ✕ on the card (${JSON.stringify(sel)})`);
+    if (!desk) {
+      // Approved 2026-12-14: phone scrolls inside the page so the bottom bar stays locked.
+      await open('items'); await p.mouse.move(200, 400); for (let i = 0; i < 5; i++) await p.mouse.wheel(0, 500); await p.waitForTimeout(400);
+      const lock = await p.evaluate(() => ({ inner: document.documentElement.classList.contains('lab-inner-scroll'), y: scrollY, doc: document.documentElement.scrollTop, nav: Math.round(document.querySelector('.ux-mobile-nav').getBoundingClientRect().bottom), ih: innerHeight }));
+      check(lock.inner && lock.y > 0 && lock.doc === 0 && lock.nav === lock.ih, `${tag} phone bottom bar locked while scrolling (${JSON.stringify(lock)})`);
+    }
     await open('compare'); check(await p.locator('button', { hasText: 'Swap heroes' }).count() === 0, `${tag} no Swap heroes button on Compare`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {

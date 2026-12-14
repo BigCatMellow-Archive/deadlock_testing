@@ -130,7 +130,7 @@
     const names = () => cards().map(li=>li.dataset.bpName);
     const find = name => list.querySelector(`[data-bp-name="${CSS.escape(name)}"]`);
     const scroller = (() => {
-      for (let el = list.parentElement; el && el !== document.body; el = el.parentElement) {
+      for (let el = list.parentElement; el && el !== document.documentElement; el = el.parentElement) {
         const style = getComputedStyle(el);
         if (/(auto|scroll)/.test(style.overflowY) && el.scrollHeight > el.clientHeight) return el;
       }
@@ -189,7 +189,7 @@
     }
     function autoscroll() {
       if (!drag?.active) return;
-      const page = scroller === document.scrollingElement;
+      const page = scroller === document.scrollingElement || scroller === document.body;
       const top = page ? 0 : scroller.getBoundingClientRect().top;
       const bottom = page ? innerHeight : scroller.getBoundingClientRect().bottom;
       const edge = 70;

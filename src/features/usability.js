@@ -2,6 +2,23 @@
    No external resources, no new storage keys, no changed gameplay data. */
 (() => {
   'use strict';
+  // Phone: the page scrolls inside <body>, not the window, so the browser's address bar stays put
+  // and the bottom bar never jumps (owner request 2026-12-14). window.scrollY / scrollTo / scroll
+  // events keep working for every other script through this small bridge.
+  if(typeof document!=='undefined'&&typeof matchMedia==='function'){const root=document.documentElement,body=()=>document.body,mq=matchMedia('(max-width:760px)');
+    const on=()=>root.classList.contains('lab-inner-scroll')&&!!document.body;
+    const nat=k=>{const d=Object.getOwnPropertyDescriptor(window,k)||Object.getOwnPropertyDescriptor(Window.prototype,k);return d&&d.get?()=>d.get.call(window):()=>0};
+    const sy=nat('scrollY'),sx=nat('scrollX');
+    try{Object.defineProperty(window,'scrollY',{configurable:true,get:()=>on()?body().scrollTop:sy()});
+      Object.defineProperty(window,'pageYOffset',{configurable:true,get:()=>on()?body().scrollTop:sy()});
+      Object.defineProperty(window,'scrollX',{configurable:true,get:()=>on()?body().scrollLeft:sx()})}catch{}
+    const to=window.scrollTo.bind(window),by=window.scrollBy.bind(window);
+    window.scrollTo=(...a)=>on()?body().scrollTo(...a):to(...a);window.scroll=window.scrollTo;
+    window.scrollBy=(...a)=>on()?body().scrollBy(...a):by(...a);
+    const apply=()=>{const y=window.scrollY;root.classList.toggle('lab-inner-scroll',mq.matches);if(document.body)window.scrollTo(0,y)};
+    mq.addEventListener?.('change',apply);root.classList.toggle('lab-inner-scroll',mq.matches);
+    const hook=()=>document.body.addEventListener('scroll',()=>{if(on())document.dispatchEvent(new Event('scroll',{bubbles:true}))},{passive:true});
+    if(document.body)hook();else document.addEventListener('DOMContentLoaded',hook,{once:true})}
   const MODES=['beginner','standard','compact'];
   const cleanExtras=(raw,heroExists,itemExists)=>{
     if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid backup extras');
