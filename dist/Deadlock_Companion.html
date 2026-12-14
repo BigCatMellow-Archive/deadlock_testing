@@ -11909,7 +11909,7 @@ window.CompanionQuickBuyData = {
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
-    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Choose by playstyle, not by an overall score.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
+    byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
   const originalTrial=byId('saveTrial').closest('.panel');originalTrial.classList.add('ux-playtest-original');
@@ -12255,7 +12255,7 @@ window.CompanionQuickBuyData = {
   },opener);
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
   ux.chooseCompare=(id,opener,after)=>{const select=byId(id);if(!select)return;picker('hero',select.value,v=>{after?.(v);setSelect(select,v);syncPickers()},opener,id==='compareA'?'Choose first hero':'Choose second hero')};
-  const swap=button('Swap heroes',()=>{const a=byId('compareA'),b=byId('compareB'),v=a.value;a.value=b.value;b.value=v;compare();syncPickers()},'ux-utility-control');controlGlyph(swap,'M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4','Swap heroes');byId('compareResult').before(swap);
+  // No Swap heroes button on Compare (owner decision 2026-12-14): it only took up space.
   function profileStyle(){
     const sel=byId('profileStyle');if(sel)segments(sel,{hybrid:'Original',weapon:'Weapon',spirit:'Spirit',vitality:'Defensive'});
   }

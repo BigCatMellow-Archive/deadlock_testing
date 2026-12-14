@@ -132,11 +132,7 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash === '#heroes'")
         page.evaluate("go('compare')")
         pair = page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]")
-        swap = page.get_by_role('button', name='Swap heroes', exact=True)
-        assert swap.locator('svg[aria-hidden="true"]').count() == 1
-        swap.locator('svg').click()
-        assert page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]") == pair[::-1]
-        swap.click()
+        assert page.get_by_role('button', name='Swap heroes', exact=True).count() == 0  # owner decision 2026-12-14
         # Sidebar-only chrome: no top header, search starts in flow then pins at zero.
         def check_sidebar(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)

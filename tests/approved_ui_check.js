@@ -85,7 +85,7 @@ async function outlined(p, sel, tag, what) {
       await p.keyboard.press('Escape');
     }
     // Approved 2026-12-14: no filler instructions and no Play music button.
-    const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Pick the opposing heroes to see|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only/;
+    const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Pick the opposing heroes to see|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only|Choose by playstyle/;
     for (const r of ['home', 'hero/wraith/builds', 'builder/wraith', 'team', 'learn', 'compare']) {
       await open(r);
       const hit = await p.evaluate(src => { const re = new RegExp(src); const t = document.querySelector('.page:not([hidden])')?.innerText || ''; return (t.match(re) || [''])[0]; }, FILLER.source);
@@ -99,6 +99,7 @@ async function outlined(p, sel, tag, what) {
     }
     await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
     check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
+    await open('compare'); check(await p.locator('button', { hasText: 'Swap heroes' }).count() === 0, `${tag} no Swap heroes button on Compare`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {
       await open('home');
