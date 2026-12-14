@@ -22,6 +22,10 @@ without breaking any existing feature.
 
 Consistency has been a recurring problem. Before building any UI control, find the one the app already uses for that job and reuse it: the hero picker (`CompanionUX.pickHero` with a `.ux-selection` button, as on Compare and Draft), the team picker (`CompanionUX.pickTeam`), item shop tiles (`CompanionUX.shopTile`), dialogs (`dcConfirm`), segmented controls (`.ux-segments`) and toasts. Only invent a new component when nothing existing fits, and say why in the change notes.
 
+## Don't undo owner decisions (owner rule, 2026-12-14)
+
+Read [docs/testing-lab/owner-decisions.md](docs/testing-lab/owner-decisions.md) before changing any UI. A "consistency pass" or cleanup must keep every listed decision. Where two places differ, bring the older one up to the newer approved look, not the reverse. Add a row whenever James asks for a change.
+
 ## Overarching UI acceptance criterion (owner-approved)
 
 **If the player has to stop paying attention to the game to understand the companion, the interface has failed.**
