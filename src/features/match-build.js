@@ -123,6 +123,7 @@
     let plannedBonuses = false;
   let query = '';
   const notNow = {};
+  const needFor = {};
   const snapshot = window.CompanionQuickBuyData;
   const category = {Orange:'Weapon', Green:'Vitality', Purple:'Spirit'};
   const prices = [0, 800, 1600, 3200, 6400];
@@ -447,13 +448,13 @@
   function counterCard(live, hero, stages, plan, rerender) {
     const item = I.get(live.answer);
     const card = node('section','lab-im-counter');
-    card.setAttribute('aria-label','Counter: buy '+item.name+' against '+live.name.toLowerCase());
+    card.setAttribute('aria-label',(live.need ? 'You need '+live.name.toLowerCase()+': buy ' : 'Counter: buy ')+item.name+(live.need ? '' : ' against '+live.name.toLowerCase()));
     const who = node('div','lab-im-who');
     live.from.forEach(id => who.append(window.CompanionThreats.face(id,'lab-im-face')));
     const head = node('div','lab-im-counter-head');
-    const glyph = window.CompanionThreats.icon?.(live.id);
+    const glyph = live.need ? window.CompanionNativeUI?.icon(live.glyph,'native-filter-glyph') : window.CompanionThreats.icon?.(live.id);
     if (glyph) glyph.classList.add('lab-im-glyph');
-    head.append(node('span','lab-kicker','Counter'),...(glyph?[glyph]:[]),node('b','lab-im-threat',live.name),who);
+    head.append(node('span','lab-kicker',live.need ? 'You need' : 'Counter'),...(glyph?[glyph]:[]),node('b','lab-im-threat',live.name),who);
     card.append(head);
     const row = node('div','lab-im-row');
     const label = node('div','lab-im-label');
@@ -465,14 +466,44 @@
     const actions = node('div','lab-im-counter-actions');
     actions.append(
       focusControl(button('Buy '+item.name+' next',() => {moveToFront(hero,plan,item.name);rerender('next')},'lab-im-swap','Make '+item.name+' your next purchase'),'swap'),
-      focusControl(button('Not now',() => {(notNow[hero.id] ||= new Set()).add(live.id);rerender('next')},'lab-im-notnow','Hide the '+live.name.toLowerCase()+' counter for this match'),'notnow'));
+      focusControl(button('Not now',() => {if (live.need) delete needFor[hero.id]; else (notNow[hero.id] ||= new Set()).add(live.id);rerender('next')},'lab-im-notnow','Hide the '+live.name.toLowerCase()+' counter for this match'),'notnow'));
     card.append(actions);
     return card;
   }
+  // "Filter by need" in Quick Buy: the Items page's need buttons, answered with one item.
+  // Needs that match a counter threat reuse its answer list; the rest use the Items filter.
+  const NEED_THREAT = {antiheal:'heal', mobility:'dive', cleanse:'stun'};
+  const NEED_WHY = {defense:'Take less damage', control:'Slow or stop enemies', survival:'More health to stay alive'};
+  function needAnswer(need, owned, plan) {
+    const T = window.CompanionThreats, ux = window.CompanionUX;
+    const [id,label,glyph] = need;
+    let threatId = NEED_THREAT[id];
+    if (id === 'defense') {
+      const rows = T?.analyseTeam?.() || [];
+      threatId = rows.find(r => r.id === 'gun' || r.id === 'spirit')?.id || 'gun';
+    }
+    const threat = T?.THREATS?.find(t => t.id === threatId);
+    let answer = threat?.items.find(name => !owned.has(name) && I.has(name));
+    if (!answer && ux?.shopMatches) {
+      const rank = name => { const i = plan.indexOf(name); return i < 0 ? 1e3 : i; };
+      answer = items.filter(item => !item.limited && item.tier < 5 && !owned.has(item.name) && ux.shopMatches(item,{purpose:id}))
+        .sort((a,b) => rank(a.name)-rank(b.name) || a.tier-b.tier || a.name.localeCompare(b.name))[0]?.name;
+    }
+    if (!answer) return null;
+    const team = T?.team || [];
+    const from = threat ? team.filter(h => T.heroThreats(H.get(h)).includes(threat.id)) : [];
+    return {id:'need-'+id, need:id, glyph, name:label, why:threat?.why || NEED_WHY[id] || label, answer, from};
+  }
+
   function renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach}) {
     const rerender = key => render(key);
     const threats = window.CompanionThreats;
-    const live = threats?.live?.(owned,notNow[hero.id]);
+    const chosen = needFor[hero.id];
+    if (chosen && owned.has(chosen.item)) delete needFor[hero.id];
+    const needDef = needFor[hero.id] && window.CompanionUX?.needs?.find(n => n[0] === needFor[hero.id].id);
+    const needLive = needDef ? needAnswer(needDef,owned,plan) : null;
+    if (needFor[hero.id] && needLive) needFor[hero.id].item = needLive.answer;
+    const live = needLive || threats?.live?.(owned,notNow[hero.id]);
     const nextName = pending[0];
     const view = node('div','lab-im');
 
@@ -480,6 +511,23 @@
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
     if (threats?.enemyPicker) enemies.append(threats.enemyPicker(() => render()));
     view.append(enemies);
+    const ux = window.CompanionUX;
+    if (ux?.needs && ux.needButton) {
+      const needs = node('div','lab-needs lab-im-needs');
+      needs.setAttribute('role','group');
+      needs.setAttribute('aria-label','What do you need?');
+      needs.append(node('span','lab-kicker','Filter by need'));
+      for (const [id,label,glyph] of ux.needs) {
+        const b = ux.needButton(id,label,glyph,() => {
+          if (needFor[hero.id]?.id === id) delete needFor[hero.id]; else needFor[hero.id] = {id,item:''};
+          render('need-'+id);
+        });
+        focusControl(b,'need-'+id);
+        b.setAttribute('aria-pressed',String(needFor[hero.id]?.id === id));
+        needs.append(b);
+      }
+      view.append(needs);
+    }
 
     const main = node('div','lab-im-main');
     const next = node('section','lab-im-next');
@@ -594,6 +642,7 @@
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
       delete bought[hero.id];
       delete notNow[hero.id];
+      delete needFor[hero.id];
       write(OWNED,bought);
       threats?.clear();
       render('add');
@@ -798,5 +847,7 @@
     new MutationObserver(mount).observe(target,{childList:true,subtree:true});
     window.addEventListener('hashchange',mount);
     mount();
+    // usability.js (shared need buttons, shop tiles) loads after this file: redraw once it is ready.
+    window.addEventListener('load',() => { if (root?.isConnected) render(); },{once:true});
   }
 })();

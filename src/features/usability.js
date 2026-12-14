@@ -114,6 +114,15 @@
     return d;
   }
   const ux={};
+  // Shared "Filter by need" buttons: the Items page and Quick Buy use the same list and control.
+  ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']];
+  ux.shopMatches=shopMatches;
+  ux.needButton=(id,label,glyph,action)=>{
+    const b=button(label,action,'lab-need');
+    b.dataset.purpose=id;
+    const icon=window.CompanionNativeUI?.icon(glyph,'native-filter-glyph');if(icon)b.prepend(icon);
+    return b;
+  };
   ux.exportData=()=>backupEnvelope(state,{matchBuild:window.companionMatchData?.backup()||{},quickBuy:window.companionMatchData?.backupQueue?.()||{},buildPlanner:window.CompanionBuildPlanner?.backup?.()||{},artwork:artOn,learning:window.companionLearning?.get()||'standard'});
   const knownItem=ref=>Boolean(findItem(ref));
   ux.validateBackup=raw=>backupCore(raw,validated,h=>H.has(h),knownItem);
@@ -336,13 +345,11 @@
   const needsBar=el('div','lab-needs');needsBar.setAttribute('role','group');needsBar.setAttribute('aria-label','Find items by need');
   needsBar.append(el('span','lab-kicker','Filter by need'));
   const needButtons=[];
-  for(const [id,label,glyph] of [['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']]){
-    const b=button(label,()=>{
+  for(const [id,label,glyph] of ux.needs){
+    const b=ux.needButton(id,label,glyph,()=>{
       itemPurpose=itemPurpose===id?'':id;
       renderItems();
-    },'lab-need');
-    b.dataset.purpose=id;
-    const icon=window.CompanionNativeUI?.icon(glyph,'native-filter-glyph');if(icon)b.prepend(icon);
+    });
     needButtons.push(b);needsBar.append(b);
   }
   itemFilter.closest('.stickyfilters').after(needsBar);

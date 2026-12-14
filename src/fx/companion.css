@@ -2622,3 +2622,6 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 #builder .lab-bp-saved{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 14px;border-inline-start:3px solid var(--green);background:var(--lab-quiet);font-weight:700}
 #profile .qb-root .lab-im-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 #profile .qb-root .lab-im-top .qb-title{margin:0}
+/* Quick Buy reuses the Items page "Filter by need" row. */
+#profile .qb-root .lab-im-needs{grid-column:1/-1;margin:-8px 0 0;border-top:0;padding-top:0}
+#profile .qb-root .lab-im-glyph .native-ui-glyph,#profile .qb-root .lab-im-glyph.native-ui-glyph{width:1.4em;height:1.4em}
