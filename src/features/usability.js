@@ -530,7 +530,12 @@
     const abilityResults=heroes.flatMap(h=>h.abilities.filter(a=>matches(q,a.name+' '+a.effect)).map(a=>({name:a.name,reason:h.name+' — '+a.effect,art:heroArt(h),go:'hero/'+h.id+'/abilities'})));
     const guideResults=chapters.filter(c=>matches(q,c.textContent)).map(c=>({name:c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim(),reason:'Matching guide chapter',go:'learn/'+c.id}));
     const termResults=(window.companionLearning?.search(q)||[]).map(t=>({name:t.name,reason:t.description,term:t.name}));
-    const groups=[['Heroes',heroResults],['Items',itemResults],['Abilities',abilityResults],['Guide',guideResults],['Glossary',termResults]];
+    // Name matches first: exact, then starts-with, then a word starting with it, then name contains it.
+    const nameScore=n=>{const a=String(n).toLowerCase(),t=q.toLowerCase();return a===t?4:a.startsWith(t)?3:a.split(/[^a-z0-9']+/).some(w=>w.startsWith(t))?2:a.includes(t)?1:0};
+    const rank=list=>list.map((r,i)=>[r,i,nameScore(r.name)]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]);
+    const groups=[['Heroes',rank(heroResults)],['Items',rank(itemResults)],['Abilities',rank(abilityResults)],['Guide',guideResults],['Glossary',termResults]]
+      // The group holding the best name match leads (typing "healb" puts Items above Heroes); ties keep the usual order.
+      .map((g,i)=>[g,i,g[1].length?nameScore(g[1][0].name):0]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]);
     for(const [name,results] of groups){
       if(!results.length)continue;
       const section=el('section','ux-search-group');section.append(el('h3','',name+' · '+results.length));
@@ -581,6 +586,14 @@
   byId('recent').after(continueReading);
   function syncReading(){const c=byId(currentLesson()||'');continueReading.hidden=!c;if(c)continueReading.textContent='Continue reading: '+(c.querySelector('summary>span:last-child')?.textContent.trim()||c.querySelector('summary').textContent.trim())}
   ux.syncReading=syncReading;
+  // One tap back to the build you were using (same control as "Continue reading").
+  const resumeHome=button('',()=>go('hero/'+state.recent[0]+'/builds'),'ux-continue lab-resume'),resumeHeroes=button('',()=>go('hero/'+state.recent[0]+'/builds'),'ux-continue lab-resume');
+  function syncResume(){
+    // Home's banner is built by a later script, so place the buttons lazily.
+    if(!resumeHome.isConnected)document.querySelector('#home .lab-dispatch')?.after(resumeHome);
+    if(!resumeHeroes.isConnected)document.querySelector('#heroes .page-title')?.after(resumeHeroes);
+    const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;for(const b of [resumeHome,resumeHeroes]){b.hidden=!h;if(h){b.textContent='Back to '+h.name+'’s Quick Buy';b.setAttribute('aria-label','Back to '+h.name+'’s Quick Buy')}}}
+  ux.syncResume=syncResume;
   window.CompanionUX=ux;
   // Retire the manual draft form from the enhanced UI. Keep the source-owned
   // core markup dormant so the standalone fallback and shared scoring stay intact.
@@ -749,8 +762,8 @@
     const b=e.target.closest('[data-ux-quick]');if(b){const h=H.get(b.dataset.uxQuick);if(h)quick(h,b)}
     queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome()})
   });
-  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading()})});
+  window.addEventListener('hashchange',()=>{queueMicrotask(()=>{syncPickers();if(!byId('home').hidden)updateHome();if(!byId('heroes').hidden)ux.syncRosterMode();syncMobile();syncReading();syncResume()})});
   // Redraw only the active route once, after installing the hooks.
   if(location.hash==='#weapons'){route()}else if(!byId('heroes').hidden)renderHeroes();else if(!byId('items').hidden)renderItems();else if(!byId('compare').hidden)compare();else if(!byId('home').hidden){home();updateHome()}
-  if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();artRefresh()
+  if(!byId('heroes').hidden)ux.syncRosterMode();profileStyle();syncMobile();syncReading();syncResume();artRefresh()
 })();
