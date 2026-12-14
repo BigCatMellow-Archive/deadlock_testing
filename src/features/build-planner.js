@@ -365,7 +365,7 @@
     layout.append(order,aside);
     const workbench=node('div','lab-planner-workbench');
     workbench.append(layout,browser);
-    const guide=node('p','lab-planner-guide','Planning mode · apply your draft to update Quick Buy. Your current match purchases stay separate.');
+    const guide=node('p','lab-planner-guide','Planning mode · apply your draft to update In match. Your current match purchases stay separate.');
     box.append(heading,guide,counter,workbench,status);
 
     let answers = new Map();
@@ -564,7 +564,7 @@
       const start = node('select','bp-start');
       start.setAttribute('aria-label','Start build from');
       start.add(new Option('Start from…',''));
-      start.add(new Option('Quick Buy queue','queue'));
+      start.add(new Option('In match queue','queue'));
       start.add(new Option(hero.name+' guide build','guide'));
       for (const [key,label] of styles) start.add(new Option(label,'style:'+key));
       const builds = savedBuilds(hero.id);
@@ -622,7 +622,7 @@
     }
     function drawOrder() {
       const actions = node('div','bp-actions');
-      const use = command('Use in Quick Buy',()=>{
+      const use = command('Use in match',()=>{
         drafts.delete(hero.id);
         persist(hero.id,{draft:undefined});
         links?.clear();

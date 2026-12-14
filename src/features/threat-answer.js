@@ -193,6 +193,14 @@
   root.CompanionThreats = {
     THREATS, heroThreats, section, enemyPicker,
     analyseTeam: () => analyse(team, id => H.get(id), new Set()),
+    // In match: at most one live counter. A threat is handled once any of its answers is
+    // bought (no nagging for the second answer) or the player chose "Not now".
+    live(owned, skip = new Set()) {
+      if (!team.length) return null;
+      const handled = t => t.items.some(n => owned.has(n)) || skip.has(t.id);
+      return analyse(team, id => H.get(id), new Set(), pin).find(r => !handled(r)) || null;
+    },
+    face,
     icon(id) {
       const span = el('span','mb-also-glyph');
       span.innerHTML = glyph(id,22);

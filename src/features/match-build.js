@@ -123,6 +123,7 @@
   let planning = false;
   let plannedBonuses = false;
   let query = '';
+  const notNow = {};
   const snapshot = window.CompanionQuickBuyData;
   const category = {Orange:'Weapon', Green:'Vitality', Purple:'Spirit'};
   const prices = [0, 800, 1600, 3200, 6400];
@@ -170,6 +171,7 @@
     const options = [...root.querySelectorAll('[data-qb-focus]')];
     const available = el => !el.disabled && el.getClientRects().length > 0;
     (options.find(el => el.dataset.qbFocus === key && available(el)) ||
+      options.find(el => el.dataset.qbFocus === 'next' && available(el)) ||
       options.find(el => el.dataset.qbFocus === 'add' && available(el)))?.focus({preventScroll:true});
   }
 
@@ -384,6 +386,213 @@
     return section;
   }
 
+  /* In match: one decision at a time (docs/testing-lab/experiments/2026-12-14-in-match.md).
+     Buy next is the biggest thing on screen with one labelled action; a counter appears only
+     while a threat is unhandled; everything for study lives in Plan build or under More. */
+  const priceText = item => item.tier === 5 ? 'Legendary' : (prices[item.tier]?.toLocaleString() || '');
+  const shortEffect = item => String(item.effect || '').replace(/;.*$/,'').replace(/\.$/,'');
+  function upgradesOwned(item, owned) {
+    return (item.components || []).map(id => findItem(id)?.name).filter(name => name && owned.has(name));
+  }
+  function moveToFront(hero, plan, name) {
+    plans[hero.id] = [name,...plan.filter(n => n !== name)];
+    write(QUEUE,plans);
+  }
+  function soul(text) {
+    const s = node('span','lab-im-price');
+    s.append(node('i','lab-im-soul'),document.createTextNode(text));
+    s.firstChild.setAttribute('aria-hidden','true');
+    return s;
+  }
+  function bigArt(item, cls) {
+    const b = node('button','lab-im-art '+cls);
+    b.type = 'button';
+    b.dataset.item = item.name;
+    b.dataset.tipHover = 'off';
+    b.dataset.color = item.color;
+    b.setAttribute('aria-label',item.name+'. Show details');
+    b.innerHTML = itemArt(item);
+    return b;
+  }
+  function boughtButton(item, hero, stages, text, cls, focus) {
+    const b = focusControl(button('',() => mark(item.name,hero,stages,'',focus),'lab-im-bought '+cls,'Mark bought: '+item.name),focus);
+    b.dataset.matchName = item.name;
+    b.dataset.tipOwn = '';
+    b.setAttribute('aria-pressed','false');
+    b.append(node('b','lab-im-check','✓'),document.createTextNode(' '+text));
+    b.firstChild.setAttribute('aria-hidden','true');
+    return b;
+  }
+  function counterCard(live, hero, stages, plan, rerender) {
+    const item = I.get(live.answer);
+    const card = node('section','lab-im-counter');
+    card.setAttribute('aria-label','Counter: buy '+item.name+' against '+live.name.toLowerCase());
+    const who = node('div','lab-im-who');
+    live.from.forEach(id => who.append(window.CompanionThreats.face(id,'lab-im-face')));
+    const head = node('div','lab-im-counter-head');
+    const glyph = window.CompanionThreats.icon?.(live.id);
+    if (glyph) glyph.classList.add('lab-im-glyph');
+    head.append(node('span','lab-kicker','Counter'),...(glyph?[glyph]:[]),node('b','lab-im-threat',live.name),who);
+    card.append(head);
+    const row = node('div','lab-im-row');
+    const label = node('div','lab-im-label');
+    const name = node('strong','lab-im-name',item.name);
+    label.append(name,soul(priceText(item)),node('span','lab-im-why',live.why));
+    const open = bigArt(item,'lab-im-art-mid');
+    row.append(open,label);
+    card.append(row);
+    const actions = node('div','lab-im-counter-actions');
+    actions.append(
+      focusControl(button('Buy '+item.name+' next',() => {moveToFront(hero,plan,item.name);rerender('next')},'lab-im-swap','Make '+item.name+' your next purchase'),'swap'),
+      focusControl(button('Not now',() => {(notNow[hero.id] ||= new Set()).add(live.id);rerender('next')},'lab-im-notnow','Hide the '+live.name.toLowerCase()+' counter for this match'),'notnow'));
+    card.append(actions);
+    return card;
+  }
+  function renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach}) {
+    const rerender = key => render(key);
+    const threats = window.CompanionThreats;
+    const live = threats?.live?.(owned,notNow[hero.id]);
+    const nextName = pending[0];
+    const view = node('div','lab-im');
+
+    const enemies = node('div','lab-im-enemies');
+    enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
+    if (threats?.enemyPicker) enemies.append(threats.enemyPicker(() => render()));
+    view.append(enemies);
+
+    const main = node('div','lab-im-main');
+    const next = node('section','lab-im-next');
+    next.setAttribute('aria-label','Buy next');
+    if (nextName) {
+      const item = I.get(nextName);
+      const counters = live && live.answer === item.name ? live : null;
+      const row = node('div','lab-im-row');
+      row.dataset.itemId = item.id;
+      row.dataset.buyMode = 'next';
+      const label = node('div','lab-im-label');
+      const parts = upgradesOwned(item,owned);
+      const why = counters ? counters.why : parts.length ? 'Upgrades '+parts.join(' + ') : shortEffect(item);
+      label.append(node('strong','lab-im-name',item.name),soul(priceText(item)),node('span','lab-im-why',why));
+      if (counters) {
+        const who = node('span','lab-im-for');
+        who.append(node('span','',counters.name+':'));
+        counters.from.forEach(id => who.append(threats.face(id,'lab-im-face')));
+        label.append(who);
+      }
+      row.append(bigArt(item,'lab-im-art-big'),label);
+      next.append(node('div','lab-kicker','Buy next'),row,boughtButton(item,hero,stages,'Bought','lab-im-bought-main','next'));
+      const minor = node('div','lab-im-minor');
+      const skip = focusControl(button('Skip for now',() => {
+        const order = plan.filter(n => n !== item.name);
+        const after = pending[1] ? order.indexOf(pending[1])+1 : order.length;
+        order.splice(after,0,item.name);
+        plans[hero.id] = order;write(QUEUE,plans);render('next');
+      },'lab-im-link','Skip '+item.name+' for now'),'skip');
+      skip.disabled = pending.length < 2;
+      const details = button('Details ›',() => {},'lab-im-link','Details: '+item.name);
+      details.dataset.item = item.name;
+      details.dataset.tipHover = 'off';
+      minor.append(skip,details);
+      next.append(minor);
+    } else {
+      next.append(node('div','lab-kicker','Buy next'),
+        node('p','lab-im-empty',marked.length ? 'Build complete. Plan more, or add an item below.' : 'No items queued.'));
+      const plan2 = focusControl(button('Plan build',() => {planning=true;render('planner-mode')},'lab-im-swap'),'add');
+      next.append(plan2);
+    }
+    main.append(next);
+
+    const rest = pending.slice(1);
+    const then = node('section','lab-im-then');
+    then.setAttribute('aria-label','Then');
+    const thenHead = node('div','lab-im-head');
+    thenHead.append(node('span','lab-kicker','Then'),node('span','lab-im-hint','Tap one if you bought it'));
+    then.append(thenHead);
+    const chain = node('ol','lab-im-chain');
+    rest.slice(0,3).forEach(name => {
+      const item = I.get(name);
+      const li = node('li','lab-im-step');
+      const tile = focusControl(button('',() => mark(name,hero,stages,'','then-'+item.id),'lab-im-tile','Mark bought: '+name),'then-'+item.id);
+      tile.dataset.color = item.color;
+      const art = node('span','lab-im-tile-art');
+      art.innerHTML = itemArt(item);
+      if (upgradesOwned(item,owned).length) art.append(node('span','lab-im-upgrade','Upgrade'));
+      tile.append(art,node('span','lab-im-tile-name',name),node('span','lab-im-tile-price',priceText(item)));
+      li.append(tile);
+      chain.append(li);
+    });
+    if (rest.length > 3) chain.append(node('li','lab-im-more','+'+(rest.length-3)+' more'));
+    const edit2 = focusControl(button('Edit order',() => {edit=true;render('edit')},'lab-im-link'),'edit');
+    if (rest.length) { then.append(chain); } else then.append(node('p','lab-im-hint','Nothing else queued.'));
+    then.append(edit2);
+    main.append(then);
+    view.append(main);
+
+    const side = node('div','lab-im-side');
+    if (live && live.answer !== nextName) side.append(counterCard(live,hero,stages,plan,rerender));
+    const shelf = node('section','lab-im-shelf');
+    shelf.setAttribute('aria-label','Bought');
+    const shelfHead = node('div','lab-im-head');
+    const spent = marked.reduce((sum,name) => sum + (prices[I.get(name)?.tier] || 0),0);
+    shelfHead.append(node('span','lab-kicker','Bought · '+marked.length+(spent ? ' · '+spent.toLocaleString() : '')));
+    if (marked.length) {
+      const last = marked[marked.length-1];
+      shelfHead.append(focusControl(button('Undo last',() => mark(last,hero,stages,'','next'),'lab-im-link lab-undo-buy','Undo purchase of '+last),'undo-last'));
+    }
+    shelf.append(shelfHead);
+    if (marked.length) {
+      const row = node('div','lab-im-owned');
+      marked.forEach(name => {
+        const item = I.get(name);
+        if (!item) return;
+        const b = focusControl(button('',() => mark(name,hero,stages,'','next'),'lab-im-owned-item','Undo purchase of '+name),'own-'+item.id);
+        b.innerHTML = itemArt(item)+'<span class="lab-im-owned-check" aria-hidden="true">✓</span>';
+        b.append(node('span','lab-im-owned-name',name));
+        b.title = name+' · tap to undo';
+        row.append(b);
+      });
+      shelf.append(row,node('span','lab-im-hint','Tap an item to undo'));
+    } else shelf.append(node('p','lab-im-hint','Nothing marked yet.'));
+    side.append(shelf);
+    view.append(side);
+
+    // Study material, closed by default.
+    const more = panel('lab-im-more-panel','More: add an item, bonuses, reset',openPanels);
+    const add = panel('qb-add','Add an item',openPanels);
+    const search = node('input','qb-search');
+    search.type = 'search';
+    search.placeholder = 'Search by item name';
+    search.setAttribute('aria-label','Search Quick Buy items');
+    search.value = query;
+    const results = node('div','qb-results');
+    search.addEventListener('input',() => {query=search.value;paintResults(results,hero,stages,plan,owned)});
+    add.append(search,results);
+    const bonusIds = unique(marked.map(name => I.get(name)?.id).filter(Boolean));
+    const reset = focusControl(command('Reset match',async () => {
+      const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
+      if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
+      delete bought[hero.id];
+      delete notNow[hero.id];
+      write(OWNED,bought);
+      threats?.clear();
+      render('add');
+    }),'reset');
+    reset.dataset.matchReset = '';
+    reset.disabled = !marked.length && !threats?.team?.length;
+    const footer = node('div','qb-footer');
+    footer.append(reset);
+    more.append(add,renderBonus(bonusIds,marked.length,openPanels),footer);
+    if (approach) { const hidden = node('div'); hidden.hidden = true; hidden.append(approach); more.append(hidden); }
+
+    // Phone: the same action, pinned where the thumb is.
+    const dock = node('div','lab-im-dock');
+    if (nextName) dock.append(boughtButton(I.get(nextName),hero,stages,'Bought '+nextName,'lab-im-bought-dock','dock'));
+
+    root.setAttribute('aria-label','In match');
+    root.replaceChildren(modes,view,more,dock);
+    if (add.open) paintResults(results,hero,stages,plan,owned);
+  }
+
   function render(focus) {
     if (!root?.isConnected || !currentHero || profileTab !== 'builds') return;
     const hero = currentHero;
@@ -398,7 +607,7 @@
     const modes = node('div','ux-segments qb-modes');
     modes.setAttribute('role','group');
     modes.setAttribute('aria-label','Build workspace');
-    for (const [label,value,key] of [['Quick Buy',false,'quick-buy-mode'],['Build Planner',true,'planner-mode']]) {
+    for (const [label,value,key] of [['In match',false,'quick-buy-mode'],['Plan build',true,'planner-mode']]) {
       const control = focusControl(button(label,()=>{
         if (planning===value) return;
         planning=value;
@@ -434,6 +643,12 @@
       return;
     }
 
+    if (!edit) {
+      renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach});
+      artRefresh();
+      focusAfter(focus);
+      return;
+    }
     const layout = node('div','qb-layout');
     layout.classList.toggle('lab-match-editing',edit);
     const queue = node('section','qb-card qb-shop');
@@ -445,7 +660,7 @@
       render('edit');
     },'',edit ? 'Done editing queue' : ''),'edit');
     toggleEdit.setAttribute('aria-pressed',String(edit));
-    head.append(node('h3','qb-title','Quick Buy'),toggleEdit);
+    head.append(node('h3','qb-title','Edit order'),toggleEdit);
     queue.append(head);
     if (edit) {
       const controls = node('div','qb-edit-controls');
@@ -544,6 +759,7 @@
       const ok = window.dcConfirm ? await window.dcConfirm({title:'Reset match?',body:'Clear bought items and the enemy team? Your Quick Buy queue will be kept.',ok:'Reset match',danger:true}) : confirm('Clear bought items and the enemy team?');
       if (!ok || !root?.isConnected || currentHero.id !== hero.id) return;
       delete bought[hero.id];
+      delete notNow[hero.id];
       write(OWNED,bought);
       window.CompanionThreats?.clear();
       render('add');
