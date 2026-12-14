@@ -2828,3 +2828,15 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}
   .ux-mobile-nav .lab-more svg{width:34px;height:34px}
 }
+/* Removed hints leave no gap (owner request 2026-12-14): an empty selection row collapses. */
+.lab-picker-selection:empty{display:none!important}
+/* Phone bar: six tabs (Home, Heroes, Items, Build, Team, More) across the full width. */
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:25px;margin-left:-10px}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:32px}
+}
+@media(max-width:760px){
+  .ux-mobile-nav a>.ux-nav-glyph{width:40px!important;height:40px!important}
+  .ux-mobile-nav a>.ux-nav-glyph .native-ui-glyph{width:34px!important;height:34px!important;margin:3px}
+}

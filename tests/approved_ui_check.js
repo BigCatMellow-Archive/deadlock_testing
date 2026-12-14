@@ -85,7 +85,7 @@ async function outlined(p, sel, tag, what) {
       await p.keyboard.press('Escape');
     }
     // Approved 2026-12-14: no filler instructions and no Play music button.
-    const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only/;
+    const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Pick the opposing heroes to see|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only/;
     for (const r of ['home', 'hero/wraith/builds', 'builder/wraith', 'team', 'learn', 'compare']) {
       await open(r);
       const hit = await p.evaluate(src => { const re = new RegExp(src); const t = document.querySelector('.page:not([hidden])')?.innerText || ''; return (t.match(re) || [''])[0]; }, FILLER.source);
@@ -99,7 +99,7 @@ async function outlined(p, sel, tag, what) {
       check(fill.ratio > 0.95, `${tag} phone bar tabs fill the width (${Math.round(fill.ratio * 100)}%)`);
       check(fill.art >= 38, `${tag} phone bar icons are large (${Math.round(fill.art)}px)`);
       const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden])')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
-      check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Team, More (${bar.join(',')})`);
+      check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Build', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Build, Team, More (${bar.join(',')})`);
       await p.locator('.ux-mobile-nav .lab-more').click();
       check(await p.locator('dialog[open] .ux-selection', { hasText: 'Search' }).count() === 1, `${tag} Search is in More`);
       await p.keyboard.press('Escape');

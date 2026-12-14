@@ -44,9 +44,9 @@ with sync_playwright() as p:
             page.locator("#labItemActive .lab-filter-chip").click()
             expect(need).to_have_attribute("aria-pressed","false")
             if width<760:
-                # Phone bar is Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search is in More.
+                # Phone bar is Home, Heroes, Items, Build, Team, More (owner decision 2026-12-14); Search is in More.
                 labels=page.locator(".ux-mobile-nav > :not([hidden])").evaluate_all("els=>els.map(e=>e.textContent.replace(/[^A-Za-z]/g,''))")
-                assert labels==["Home","Heroes","Items","Team","More"], labels
+                assert labels==["Home","Heroes","Items","Build","Team","More"], labels
                 page.locator(".ux-mobile-nav .lab-more").click()
                 page.locator("dialog[open] .ux-selection", has_text="Search").click()
                 expect(page.locator("#globalDialog")).to_be_visible()

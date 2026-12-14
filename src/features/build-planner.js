@@ -533,9 +533,7 @@
     function drawCounters(rows) {
       counter.replaceChildren(node('h3','qb-title','Enemy counters'),threats.enemyPicker(draw));
       if (!rows.length) {
-        counter.append(node('p','qb-note',threats.team.length
-          ? 'The selected heroes have no threats covered by the current counter guide.'
-          : 'Pick the opposing heroes to see what your build needs to answer.'));
+        if (threats.team.length) counter.append(node('p','qb-note','The selected heroes have no threats covered by the current counter guide.'));
         return;
       }
       const list = node('div','bp-threats');
