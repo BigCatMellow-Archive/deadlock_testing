@@ -2687,7 +2687,7 @@ html.art-disabled #learn .hb-case-item-art{display:none}
   :is(#profile,#builder) .qb-root .mb-threat{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--lab-rule);padding-top:14px}
 }
 @media(max-width:760px){
-  .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding-inline:2px}
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding-inline:2px}
   .ux-mobile-nav a,.ux-mobile-nav button{font-size:.66rem;min-height:48px;gap:2px}
   .ux-mobile-nav .lab-mobile-search svg{width:21px;height:21px}
   .ux-mobile-nav .lab-mobile-search span{font-size:inherit;line-height:inherit} /* label matches the other tabs */
@@ -3347,6 +3347,26 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 /* More sheet: Quick Buy row's hero art lines its label up with the other rows. */
 .ux-dialog .ux-selection>.lab-nav-qb-art{width:30px!important;height:30px!important;min-width:30px;margin:0!important;flex:none}
 .ux-dialog .ux-selection>.lab-nav-qb-art img{width:100%;height:100%;object-fit:contain}
+/* No filler instructions (owner decision 2026-12-14): the screen should explain itself.
+   The planner's drag hint stays for screen readers (aria-describedby) but isn't shown. */
+#builder .bp-mode-help{display:none!important}
+#builder .bp-drag-hint{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qb-source{text-align:right;font-size:.75rem;opacity:.7}
+/* Phone bar (owner request 2026-12-14): five equal tabs across the full width; icons scaled up
+   (about 1.4x) to fill each tab, each keeping its own proportions. */
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:62px;font-size:.72rem;gap:3px}
+  .ux-mobile-nav .has-art>.ux-nav-art{height:40px!important;width:100%}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:66px!important;justify-content:center}
+  .ux-mobile-nav .lab-more svg{margin-block:3px}
+  .ux-mobile-nav .ux-nav-art img{height:40px;max-width:100%}
+  .ux-mobile-nav [data-nav=items] .ux-nav-art img{height:36px}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px;max-width:none}
+  .ux-mobile-nav .ux-nav-art.is-group img:first-child{margin-left:0}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}
+  .ux-mobile-nav .lab-more svg{width:34px;height:34px}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -7705,8 +7725,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       views.append(control);
     }
     heading.append(views);
-    const hint=el('p','lab-team-brief','Choose both teams to identify gaps, useful heroes and situational item counters.');
-    const head=[heading,hint];
+    const head=[heading];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -7728,7 +7747,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
       plus.addEventListener('click', () => openBans(plus));
       banList.append(plus);
     }
-    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Banned heroes won\u2019t be suggested.'));
+
     else {
       const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
       clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
@@ -7783,8 +7802,8 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Choose allies above to reveal team gaps and suggested picks.'));
-    else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
+
+    if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
@@ -7814,8 +7833,7 @@ document.addEventListener('toggle',()=>artRefresh(),true);const artObserver=new 
     const ranked = T?.ranked ? T.ranked(owned, skip) : [];
     const firstLive = ranked.find(r => !r.handled);
     const rows = ranked.slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer, handled: r.handled, now: r === firstLive }));
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Choose enemies above to reveal counters.'));
-    else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
+    if (enemy.length && !rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
@@ -10160,7 +10178,6 @@ window.CompanionQuickBuyData = {
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
-      if (!builds.length) library.append(node('p','qb-note','Spare copies for other matchups. They don’t change Quick Buy until you load one and Save as Quick Buy.'));
       const list = node('ul','bp-build-list');
       builds.forEach((build,index)=>{
         const li = node('li','bp-build');
@@ -10695,12 +10712,9 @@ window.CompanionQuickBuyData = {
       details.append(special);
       section.append(details);
     }
-    if (!list.children.length && !special.children.length) {
-      section.append(node('p','qb-note',ids.length ? 'No supported passive bonuses for these items.' :
-        draft ? 'Add an item to see its bonuses.' : 'Mark a purchase to see its bonuses.'));
-    }
+    if (!list.children.length && !special.children.length && ids.length) section.append(node('p','qb-note','No supported passive bonuses for these items.'));
     if (stats.uncovered) section.append(node('p','qb-note',stats.uncovered + (stats.uncovered===1 ? ' item has' : ' items have') + ' no bonus data in this snapshot.'));
-    const note = node('p','qb-note','Item bonuses only. Excludes procs, imbues, and investment bonuses. ');
+    const note = node('p','qb-note qb-source');
     const source = node('a','','Stat data');
     source.href = snapshot.source;
     source.target = '_blank';
@@ -10889,7 +10903,7 @@ window.CompanionQuickBuyData = {
     const then = node('section','lab-im-then');
     then.setAttribute('aria-label','Then');
     const thenHead = node('div','lab-im-head');
-    thenHead.append(node('span','lab-kicker','Then'),node('span','lab-im-hint','Tap one if you bought it'));
+    thenHead.append(node('span','lab-kicker','Then'));
     then.append(thenHead);
     const chain = node('ol','lab-im-chain');
     rest.slice(0,3).forEach(name => {
@@ -10936,7 +10950,7 @@ window.CompanionQuickBuyData = {
         row.append(b);
       });
       shelf.append(row,node('span','lab-im-hint','Tap an item to undo'));
-    } else shelf.append(node('p','lab-im-hint','Nothing marked yet.'));
+    }
     side.append(shelf);
     const shelfFoot = node('div','qb-footer lab-im-shelf-foot');
     shelf.append(shelfFoot);
@@ -11228,8 +11242,7 @@ window.CompanionQuickBuyData = {
     const id = location.hash.slice(1).split('/')[1];
     const hero = H.has(id) ? H.get(id) : null;
     const head = node('header', 'lab-bp-head');
-    head.append(node('h1', '', 'Build planner'),
-      node('p', 'lab-bp-lede', 'Pick a hero and build your list. Save it, and it becomes that hero’s Quick Buy.'));
+    head.append(node('h1', '', 'Build planner'));
     const bar = node('div', 'lab-bp-bar');
     bar.append(heroChoice(hero));
     if (!hero) {
@@ -12165,7 +12178,7 @@ window.CompanionQuickBuyData = {
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       picks.replaceChildren();
       if(picked.length)for(const id of picked){const h=H.get(id);const selected=el('span','lab-picker-chosen',h.name);picks.append(selected)}
-      else picks.append(el('span','muted','Tap heroes to select them'));
+
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
         b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);
@@ -12473,7 +12486,7 @@ window.CompanionQuickBuyData = {
         const even = () => { if (im.naturalWidth && im.naturalHeight) im.style.setProperty('--plate-isr', String(1 / Math.sqrt(im.naturalWidth / im.naturalHeight))); };
         if (im.complete) even(); else im.addEventListener('load', even, { once: true });
         b.append(im); } else b.append(text);
-      b.append(make('span', 'ux-cmp-name-hint', 'Change hero'));
+
       b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
       return b;
     });
@@ -12932,7 +12945,8 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"data:audio/mpeg;base64,//OAxAA
   }
   function mountMusic() {
     const banner = document.querySelector('#home .hero-banner');
-    if (!banner || homeMusic || !data().ambience) return;
+    // No Play music button on Home (owner decision 2026-12-14); ambience stays in Settings.
+    if (true || !banner || homeMusic || !data().ambience) return;
     homeMusic = document.createElement('button');
     homeMusic.type = 'button';
     homeMusic.className = 'dc-home-music';
@@ -13682,7 +13696,7 @@ window.DeadlockHandbookSources={
       const done=reading.completed.includes(lesson.id);
       const mark=btn(done?'Completed · undo':'Mark complete',()=>{reading.completed=done?reading.completed.filter(x=>x!==lesson.id):[...reading.completed,lesson.id];reading.last=lesson.id;save();show(lesson.id,false);pager.querySelector('.hb-complete button')?.focus({preventScroll:true})},done?'':'primary');
       mark.setAttribute('aria-pressed',String(done));controls.append(mark);
-      controls.append(make('p','lab-learning-note','Completion tracks reviewed lessons, not mastery.'));
+
       if(lesson.group==='Fundamentals'&&lesson.id!=='fundamentals-practice'){
         controls.append(btn('Practice what you learned',()=>selectLesson('fundamentals-practice')));
       }

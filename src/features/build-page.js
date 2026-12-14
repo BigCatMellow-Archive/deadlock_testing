@@ -42,8 +42,7 @@
     const id = location.hash.slice(1).split('/')[1];
     const hero = H.has(id) ? H.get(id) : null;
     const head = node('header', 'lab-bp-head');
-    head.append(node('h1', '', 'Build planner'),
-      node('p', 'lab-bp-lede', 'Pick a hero and build your list. Save it, and it becomes that hero’s Quick Buy.'));
+    head.append(node('h1', '', 'Build planner'));
     const bar = node('div', 'lab-bp-bar');
     bar.append(heroChoice(hero));
     if (!hero) {

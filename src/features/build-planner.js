@@ -746,7 +746,6 @@
         library.querySelector('.bp-save-name')?.focus();
       });
       library.append(form);
-      if (!builds.length) library.append(node('p','qb-note','Spare copies for other matchups. They don’t change Quick Buy until you load one and Save as Quick Buy.'));
       const list = node('ul','bp-build-list');
       builds.forEach((build,index)=>{
         const li = node('li','bp-build');

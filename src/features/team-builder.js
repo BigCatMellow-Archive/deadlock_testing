@@ -179,8 +179,7 @@
       views.append(control);
     }
     heading.append(views);
-    const hint=el('p','lab-team-brief','Choose both teams to identify gaps, useful heroes and situational item counters.');
-    const head=[heading,hint];
+    const head=[heading];
     // Bans: tap + to mark the heroes banned this match.
     const banRow = el('section', 'tb-bans'); banRow.setAttribute('aria-label', 'Banned heroes');
     const banHead = el('h2', 'tb-side-head');
@@ -202,7 +201,7 @@
       plus.addEventListener('click', () => openBans(plus));
       banList.append(plus);
     }
-    if (!bans.length) banList.append(el('span', 'tb-ban-hint', 'Banned heroes won\u2019t be suggested.'));
+
     else {
       const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
       clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
@@ -257,8 +256,8 @@
     const needs = el('section', 'tb-card'); needs.append(el('h3', '', 'Your team needs'));
     const taken = new Set([...mine, ...enemy, ...bans]);
     const g = gaps(mine.map(id => H.get(id)), heroes, taken);
-    if (!mine.length) needs.append(el('p', 'tb-hint', 'Choose allies above to reveal team gaps and suggested picks.'));
-    else if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
+
+    if (mine.length >= SIZE && !g.length) needs.append(el('p', 'tb-hint', 'Team full. No obvious gaps.'));
     for (const x of g) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', x.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
@@ -288,8 +287,7 @@
     const ranked = T?.ranked ? T.ranked(owned, skip) : [];
     const firstLive = ranked.find(r => !r.handled);
     const rows = ranked.slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer, handled: r.handled, now: r === firstLive }));
-    if (!enemy.length) against.append(el('p', 'tb-hint', 'Choose enemies above to reveal counters.'));
-    else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
+    if (enemy.length && !rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
       const line = el('div', 'tb-line'); line.style.setProperty('--c', r.t.color);
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');

@@ -776,7 +776,7 @@
       count.textContent=picked.length+' / '+max+(full?' · team full':'');
       picks.replaceChildren();
       if(picked.length)for(const id of picked){const h=H.get(id);const selected=el('span','lab-picker-chosen',h.name);picks.append(selected)}
-      else picks.append(el('span','muted','Tap heroes to select them'));
+
       for(const b of grid.querySelectorAll('.ux-team-pick')){
         const on=picked.includes(b.dataset.hero);
         b.setAttribute('aria-pressed',String(on));b.disabled=(!on&&full)||busy.has(b.dataset.hero);

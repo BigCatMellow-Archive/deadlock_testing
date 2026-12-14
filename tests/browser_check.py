@@ -908,7 +908,7 @@ with sync_playwright() as p:
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
         assert page.locator(".lab-queue-tail .qb-more").count() == 1
         assert not page.locator(".lab-queue-tail .qb-more").evaluate("e=>e.open")
-        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") >= 0
+        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") < 0
         # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
         page.evaluate("go('hero/wraith/counters')")
         page.wait_for_function("profileTab==='builds'")

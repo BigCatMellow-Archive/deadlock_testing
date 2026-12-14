@@ -84,8 +84,20 @@ async function outlined(p, sel, tag, what) {
       if (!desk) check(r.w > 0.95, `${tag} ${route} one plate per row on phone`);
       await p.keyboard.press('Escape');
     }
+    // Approved 2026-12-14: no filler instructions and no Play music button.
+    const FILLER = /Tap heroes to select them|Tap one if you bought it|Nothing marked yet|Mark a purchase to see|Choose both teams to identify|Choose allies above|Choose enemies above|Banned heroes won|Pick a hero and build your list|Spare copies for other matchups|Completion tracks reviewed|Item bonuses only/;
+    for (const r of ['home', 'hero/wraith/builds', 'builder/wraith', 'team', 'learn', 'compare']) {
+      await open(r);
+      const hit = await p.evaluate(src => { const re = new RegExp(src); const t = document.querySelector('.page:not([hidden])')?.innerText || ''; return (t.match(re) || [''])[0]; }, FILLER.source);
+      check(!hit, `${tag} ${r}: no filler text ${hit}`);
+    }
+    await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {
       await open('home');
+      const fill = await p.evaluate(() => { const n = document.querySelector('.ux-mobile-nav'), k = [...n.children].filter(e => !e.hidden); const w = k.reduce((a, e) => a + e.getBoundingClientRect().width, 0);
+        return { ratio: w / n.clientWidth, art: Math.min(...[...n.querySelectorAll('.ux-nav-art')].map(a => a.getBoundingClientRect().height)) }; });
+      check(fill.ratio > 0.95, `${tag} phone bar tabs fill the width (${Math.round(fill.ratio * 100)}%)`);
+      check(fill.art >= 38, `${tag} phone bar icons are large (${Math.round(fill.art)}px)`);
       const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden])')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
       check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Team, More (${bar.join(',')})`);
       await p.locator('.ux-mobile-nav .lab-more').click();

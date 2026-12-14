@@ -412,12 +412,9 @@
       details.append(special);
       section.append(details);
     }
-    if (!list.children.length && !special.children.length) {
-      section.append(node('p','qb-note',ids.length ? 'No supported passive bonuses for these items.' :
-        draft ? 'Add an item to see its bonuses.' : 'Mark a purchase to see its bonuses.'));
-    }
+    if (!list.children.length && !special.children.length && ids.length) section.append(node('p','qb-note','No supported passive bonuses for these items.'));
     if (stats.uncovered) section.append(node('p','qb-note',stats.uncovered + (stats.uncovered===1 ? ' item has' : ' items have') + ' no bonus data in this snapshot.'));
-    const note = node('p','qb-note','Item bonuses only. Excludes procs, imbues, and investment bonuses. ');
+    const note = node('p','qb-note qb-source');
     const source = node('a','','Stat data');
     source.href = snapshot.source;
     source.target = '_blank';
@@ -606,7 +603,7 @@
     const then = node('section','lab-im-then');
     then.setAttribute('aria-label','Then');
     const thenHead = node('div','lab-im-head');
-    thenHead.append(node('span','lab-kicker','Then'),node('span','lab-im-hint','Tap one if you bought it'));
+    thenHead.append(node('span','lab-kicker','Then'));
     then.append(thenHead);
     const chain = node('ol','lab-im-chain');
     rest.slice(0,3).forEach(name => {
@@ -653,7 +650,7 @@
         row.append(b);
       });
       shelf.append(row,node('span','lab-im-hint','Tap an item to undo'));
-    } else shelf.append(node('p','lab-im-hint','Nothing marked yet.'));
+    }
     side.append(shelf);
     const shelfFoot = node('div','qb-footer lab-im-shelf-foot');
     shelf.append(shelfFoot);

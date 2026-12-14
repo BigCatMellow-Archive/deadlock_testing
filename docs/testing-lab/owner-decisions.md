@@ -6,6 +6,9 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-14 | Whole app | No filler instruction lines ("Tap heroes to select them", "Choose allies above…", etc.). The screen explains itself | (this change) |
+| 2026-12-14 | Home | No Play music button (ambience stays in Settings) | (this change) |
+| 2026-12-14 | Phone bottom bar | Five tabs fill the full width; icons about 1.4x larger, each keeping its proportions | (this change) |
 | 2026-12-14 | Hero choosers | Bigger name plates (desktop 3 per row, phone one full-width plate per row). No search box: 44 heroes don't need one | 2d40f61 |
 | 2026-12-14 | Phone bottom bar | Exactly Home, Heroes, Items, Team, More. Search, Quick Buy and the other tools live in More | 2d40f61 |
 | 2026-12-14 | Hero pickers (all) | Choosing a hero shows name-plate banners on Compare, Build planner, Team builder and Log playtest. A hero mentioned inline (team suggestions, enemy faces) is an outlined minimap icon | b6ae418 |

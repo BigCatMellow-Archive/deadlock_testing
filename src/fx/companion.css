@@ -2148,7 +2148,7 @@ html.art-disabled #learn .hb-case-item-art{display:none}
   :is(#profile,#builder) .qb-root .mb-threat{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid var(--lab-rule);padding-top:14px}
 }
 @media(max-width:760px){
-  .ux-mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding-inline:2px}
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;padding-inline:2px}
   .ux-mobile-nav a,.ux-mobile-nav button{font-size:.66rem;min-height:48px;gap:2px}
   .ux-mobile-nav .lab-mobile-search svg{width:21px;height:21px}
   .ux-mobile-nav .lab-mobile-search span{font-size:inherit;line-height:inherit} /* label matches the other tabs */
@@ -2808,3 +2808,23 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 /* More sheet: Quick Buy row's hero art lines its label up with the other rows. */
 .ux-dialog .ux-selection>.lab-nav-qb-art{width:30px!important;height:30px!important;min-width:30px;margin:0!important;flex:none}
 .ux-dialog .ux-selection>.lab-nav-qb-art img{width:100%;height:100%;object-fit:contain}
+/* No filler instructions (owner decision 2026-12-14): the screen should explain itself.
+   The planner's drag hint stays for screen readers (aria-describedby) but isn't shown. */
+#builder .bp-mode-help{display:none!important}
+#builder .bp-drag-hint{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qb-source{text-align:right;font-size:.75rem;opacity:.7}
+/* Phone bar (owner request 2026-12-14): five equal tabs across the full width; icons scaled up
+   (about 1.4x) to fill each tab, each keeping its own proportions. */
+@media(max-width:760px){
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:62px;font-size:.72rem;gap:3px}
+  .ux-mobile-nav .has-art>.ux-nav-art{height:40px!important;width:100%}
+  .ux-mobile-nav a,.ux-mobile-nav button{min-height:66px!important;justify-content:center}
+  .ux-mobile-nav .lab-more svg{margin-block:3px}
+  .ux-mobile-nav .ux-nav-art img{height:40px;max-width:100%}
+  .ux-mobile-nav [data-nav=items] .ux-nav-art img{height:36px}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px;max-width:none}
+  .ux-mobile-nav .ux-nav-art.is-group img:first-child{margin-left:0}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}
+  .ux-mobile-nav .lab-more svg{width:34px;height:34px}
+}
