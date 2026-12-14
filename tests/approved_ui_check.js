@@ -111,6 +111,15 @@ async function outlined(p, sel, tag, what) {
       check(lock.inner && lock.y > 0 && lock.doc === 0 && lock.nav === lock.ih, `${tag} phone bottom bar locked while scrolling (${JSON.stringify(lock)})`);
     }
     await open('compare'); check(await p.locator('button', { hasText: 'Swap heroes' }).count() === 0, `${tag} no Swap heroes button on Compare`);
+    if (desk) {
+      await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
+      await open('builder/wraith');
+      const before = await p.locator('#builder .bp-order-list > li').count();
+      const t = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first(); const nm = await t.getAttribute('data-item-tip');
+      await t.click({ button: 'right' }); await p.waitForTimeout(600);
+      const after = await p.locator('#builder .bp-order-list > li').count();
+      check(after === before + 1, `${tag} right-click adds ${nm} to the build (${before} -> ${after})`);
+    }
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {
       await open('home');

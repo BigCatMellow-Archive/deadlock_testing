@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-14 | Build planner | Right-click an item adds it to the build (like buying in the game's shop) | (this change) |
 | 2026-12-14 | Name plates | Face positions tuned per hero (HEADS in hero-intro.js) so every face sits centred on small and large banners. Retune with the contact-sheet method, never by reverting | 5ad4218 |
 | 2026-12-14 | Items selection | No floating Details / Show / ✕ bar. The picked card shows its effect, "Details ›" and a corner ✕ | dba69c5 |
 | 2026-12-14 | Phone scrolling | Page scrolls inside body so the address bar stays and the bottom bar is locked (no jumping) | dba69c5 |

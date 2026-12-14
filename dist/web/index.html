@@ -9919,6 +9919,13 @@ window.CompanionQuickBuyData = {
           tile.querySelector('.ux-shop-mat').append(badge);
         }
       }
+      // Right-click adds to the build, like buying in the game's shop (owner request 2026-12-14).
+      tile.addEventListener('contextmenu',e=>{
+        e.preventDefault();
+        if (saved.order.includes(item.name)) { announce(item.name+' is already in the build.'); return; }
+        toggleItem(item.name);
+        connect(item.name,{flip:false,animate:false});
+      });
       tile.addEventListener('click',()=>{
         if (saved.building) {
           toggleItem(item.name);
