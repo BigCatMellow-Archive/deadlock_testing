@@ -3208,6 +3208,18 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 :is(html.light,body.light) .fx-toast .fx-toast-act{color:#6e4f14}
 :is(#profile,#builder) .qb-root .lab-im-done{margin:6px 0 4px;font:800 1.6rem/1.1 var(--game-head);color:var(--green)}
 :is(#profile,#builder) .mb-team-meta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* Quick Buy "Filter by need" (owner request 2026-12-14): equal boxes that fill the row, no ragged gaps. */
+:is(#profile,#builder) .qb-root .lab-im-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
+:is(#profile,#builder) .qb-root .lab-im-needs>.lab-kicker{align-self:center;margin:0 6px 0 0}
+:is(#profile,#builder) .qb-root .lab-im-needs .lab-need{width:100%;min-width:0;justify-content:center;text-align:center;white-space:normal;line-height:1.15}
+@media(max-width:1050px){
+  :is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(#profile,#builder) .qb-root .lab-im-needs>.lab-kicker{grid-column:1/-1;margin:0}
+}
+@media(max-width:480px){
+  :is(#profile,#builder) .qb-root .lab-im-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#profile,#builder) .qb-root .lab-im-needs .lab-need{justify-content:flex-start;text-align:left;min-height:48px}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
