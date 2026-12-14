@@ -3322,6 +3322,20 @@ html.art-disabled .ux-mobile-nav .lab-mobile-search .lab-dock-glyph{display:none
 #builder .bp-link-item{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
 #builder .bp-link-item .item-art{width:30px;height:30px;min-width:30px;margin:0}
 html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{display:none}
+/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14): one even row of caps boxes, bigger icon above the label. */
+#items .lab-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
+#items .lab-needs>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
+#items .lab-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+#items .lab-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+@media(max-width:1050px){
+  #items .lab-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0}
+}
+@media(max-width:480px){
+  #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #items .lab-needs .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
