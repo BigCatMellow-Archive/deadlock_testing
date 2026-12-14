@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-14 | Items / Build / Quick Buy | One switch, Explore / Build / Quick Buy, at the top of all three (Quick Buy opens the hero in view or your last hero). Replaces "Open Quick Buy" and "Plan in Build planner" links | (this change) |
+| 2026-12-14 | Items / Build / Quick Buy | One switch, Explore / Build / Quick Buy, at the top of all three (Quick Buy opens the hero in view or your last hero). Replaces "Open Quick Buy" and "Plan in Build planner" links | 8714129 |
 | 2026-12-14 | Quick Buy | No nav entry of its own (sidebar or More). Reached from the Build planner ("Open Quick Buy"), the hero page tab and Home's "Back to … Quick Buy" | d2066fc |
 | 2026-12-14 | Build planner | Right-click an item adds it to the build (like buying in the game's shop) | aa6cdbd |
 | 2026-12-14 | Name plates | Face positions tuned per hero (HEADS in hero-intro.js) so every face sits centred on small and large banners. Retune with the contact-sheet method, never by reverting | 5ad4218 |
