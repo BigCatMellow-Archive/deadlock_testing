@@ -24,9 +24,26 @@
 
   // Same hero picker as Compare and Draft (CompanionUX.pickHero + .ux-selection button).
   // Reuse established app components; do not invent a new picker here.
+  // Name plate (owner request): the hero's game background art behind, the outlined cutout head,
+  // and the official name logo in place of plain text. Uses the hero splash's layers; plain if missing.
+  function plate(b, hero) {
+    const L = window.CompanionHeroIntro?.layers;
+    if (typeof L !== 'function') return;
+    L(hero.id).then(a => {
+      if (!a || !b.isConnected) return;
+      b.classList.add('lab-bp-plate');
+      if (a.scene) b.style.setProperty('--plate-scene', 'url("' + a.scene + '")');
+      if (a.mark) {
+        const n = b.querySelector('.lab-bp-name'), i = document.createElement('img');
+        i.className = 'lab-bp-mark'; i.alt = ''; i.src = a.mark; i.setAttribute('aria-hidden', 'true');
+        n?.classList.add("lab-bp-name-hid"); n?.after(i);
+      }
+    }).catch(() => {});
+  }
   function heroChoice(hero) {
     const b = button('', () => window.CompanionUX?.pickHero(hero?.id || '', b, id => { if (id) go('builder/' + id); }, 'Choose hero'), 'ux-selection lab-bp-choice');
-    b.innerHTML = hero ? heroArt(hero) + '<span>' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';
+    b.innerHTML = hero ? heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';
+    if (hero) plate(b, hero);
     b.setAttribute('aria-label', hero ? hero.name + ', change hero' : 'Choose hero');
     return b;
   }

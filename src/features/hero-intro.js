@@ -369,6 +369,8 @@
   root.CompanionHeroIntro = {
     TIMING, HEROES, enabled, set, settingsRow, dismiss: () => dismiss('api'),
     preload: id => preload(norm(heroById(id)?.name)),
+    // The splash layers for other pages (e.g. the Build planner's name plate): {figure, scene, mark} or null.
+    layers: id => { const n = norm(heroById(id)?.name), p = preload(n); return p ? p.then(() => { const e = art.get(n); return e && e.url ? { figure: e.url, scene: e.scene, mark: e.mark } : null; }) : Promise.resolve(null); },
     ready: id => ready(norm(heroById(id)?.name)),
     get active() { return active ? active.id : null; },
     get last() { return last; }

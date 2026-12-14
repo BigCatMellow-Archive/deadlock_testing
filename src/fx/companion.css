@@ -2699,3 +2699,16 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 #globalResults .ux-search-result>span:last-child{grid-column:2}
 #globalResults .ux-search-result>span:only-child{grid-column:1/-1}
 #globalResults .ux-search-result small{margin-top:3px;line-height:1.3}
+
+/* Build planner hero name plate (owner request 2026-12-14): the hero's game background art,
+   the outlined cutout head and the official name logo, inside the same .ux-selection picker. */
+#builder .lab-bp-choice.lab-bp-plate{position:relative;isolation:isolate;overflow:hidden;min-height:96px;padding:10px 20px 10px 14px;gap:18px;justify-content:flex-start;
+  background:#111 var(--plate-scene,none) center 35%/cover no-repeat!important;border-color:#0008}
+#builder .lab-bp-plate::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000a 0%,#0005 45%,#0000 80%);pointer-events:none}
+#builder .lab-bp-plate .hero-art{width:76px!important;height:76px!important;min-width:76px;flex:0 0 76px;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible}
+#builder .lab-bp-plate .hero-art img{object-fit:contain!important;filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
+#builder .lab-bp-plate .hero-art:has(img.ready) .art-fallback{display:none}
+#builder .lab-bp-plate .lab-bp-mark{height:44px;width:auto;max-width:min(60%,340px);object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 4px #000c)}
+#builder .lab-bp-name-hid{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#builder .lab-bp-plate:hover,#builder .lab-bp-plate:focus-visible{border-color:var(--accent)}
+@media(max-width:760px){#builder .lab-bp-choice.lab-bp-plate{min-height:80px}#builder .lab-bp-plate .hero-art{width:62px!important;height:62px!important;min-width:62px;flex-basis:62px}#builder .lab-bp-plate .lab-bp-mark{height:34px}}
