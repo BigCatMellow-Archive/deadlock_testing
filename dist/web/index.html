@@ -3192,6 +3192,21 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
   #profile:not([data-lab-tab="builds"]) .profile-head.proto-profile:not(.zip-dossier-header)>.star{font-size:clamp(1.4rem,calc(var(--hs-art) * .095),3.4rem)}
 }
 
+/* Quick Buy hero icons (owner request 2026-12-14): the minimap cutout itself, a black outline,
+   no ring or disc behind it. The "+" add button keeps its dashed ring because it is a control. */
+:is(#profile,#builder) .mb-slot.is-on,
+:is(#profile,#builder) .qb-root .lab-im-face{border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
+:is(#profile,#builder) .mb-slot.is-on .mb-slot-face,
+:is(#profile,#builder) .qb-root .lab-im-face .mb-face,
+:is(#profile,#builder) .qb-root .lab-im-face{border-radius:0;overflow:visible}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) img{object-fit:contain!important;object-position:center!important;
+  filter:drop-shadow(1.5px 0 0 #000) drop-shadow(-1.5px 0 0 #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 -1.5px 0 #000)}
+:is(#profile,#builder) .mb-slot.is-on:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) .hero-art{background:none!important;box-shadow:none!important;border:0!important}
+:is(#profile,#builder) :is(.mb-slot.is-on,.qb-root .lab-im-face) .hero-art:has(img.ready) .art-fallback{display:none}
+/* Light theme: toast action (Undo) needs a darker brass to stay readable on cream. */
+:is(html.light,body.light) .fx-toast .fx-toast-act{color:#6e4f14}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
