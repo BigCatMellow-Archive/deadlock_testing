@@ -571,7 +571,7 @@
   searchDialog.addEventListener('cancel',e=>{if(searchInput.value){e.preventDefault();searchInput.value='';ux.search();searchInput.focus()}});
   // A compact mobile navigation bar retains every desktop route via More (Compare, Playtests, Learn).
   const mobileNav=el('nav','ux-mobile-nav');mobileNav.setAttribute('aria-label','Mobile navigation');
-  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['builder','Build','▤'],['team','Team','⚔']]){
+  for(const [id,label,icon] of [['home','Home','⌂'],['heroes','Heroes','◈'],['items','Items','▦'],['team','Team','⚔']]){
     const a=el('a');a.href='#'+id;a.dataset.nav=id;const i=el('span','',icon);i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(label));mobileNav.append(a)
   }
   let searchReturn=null;
@@ -590,7 +590,20 @@
       for(const [id,b] of tools){const g=window.CompanionNativeUI?.navigationIcon(id);if(g)b.prepend(g);body.append(b)}}footer.append(button('Done',()=>d.close()))
   },more));
   more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  // Items and the Build planner share one place (owner decision 2026-12-14): an Explore | Build
+  // switch (the app's .ux-segments control) at the top of both pages; the phone bar keeps Items.
+  function itemsSwitch(on){
+    const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label','Items');
+    for(const [id,label] of [['items','Explore'],['builder','Build']]){
+      const b=button(label,()=>{if(id==='items')go('items');else{const h=state.recent?.[0];go(h&&H.has(h)?'builder/'+h:'builder')}});
+      b.setAttribute('aria-pressed',String(id===on));row.append(b)}
+    return row}
+  function syncItemsSwitch(){
+    for(const id of ['items','builder']){const pg=byId(id);if(!pg||pg.querySelector('.lab-items-switch'))continue;
+      const t=pg.querySelector('h1');if(!t)continue;(t.closest('.page-title,header')||t).after(itemsSwitch(id))}}
+  ux.syncItemsSwitch=syncItemsSwitch;
+  {const bp=byId('builder');if(bp)new MutationObserver(()=>syncItemsSwitch()).observe(bp,{childList:true,subtree:true})}
+  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='builder'?'items':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;

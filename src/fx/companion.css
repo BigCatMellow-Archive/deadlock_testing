@@ -2840,3 +2840,10 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   .ux-mobile-nav a>.ux-nav-glyph{width:40px!important;height:40px!important}
   .ux-mobile-nav a>.ux-nav-glyph .native-ui-glyph{width:34px!important;height:34px!important;margin:3px}
 }
+/* Explore | Build switch on Items and the Build planner (owner decision 2026-12-14). */
+.lab-items-switch{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px;max-width:520px}
+.lab-items-switch button{min-height:48px;font:800 .9rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:760px){.lab-items-switch{max-width:none}
+  .ux-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .ux-mobile-nav .ux-nav-art.is-group img{height:30px;margin-left:-11px}
+  .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}}

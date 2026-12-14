@@ -91,6 +91,14 @@ async function outlined(p, sel, tag, what) {
       const hit = await p.evaluate(src => { const re = new RegExp(src); const t = document.querySelector('.page:not([hidden])')?.innerText || ''; return (t.match(re) || [''])[0]; }, FILLER.source);
       check(!hit, `${tag} ${r}: no filler text ${hit}`);
     }
+    // Approved 2026-12-14: Explore | Build switch on Items and the Build planner.
+    for (const [r, on] of [['items', 'Explore'], ['builder/wraith', 'Build']]) {
+      await open(r);
+      const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
+      check(sw && sw.length === 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore | Build switch, ${on} on (${sw})`);
+    }
+    await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
+    check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
     if (!desk) {
       await open('home');
@@ -99,7 +107,7 @@ async function outlined(p, sel, tag, what) {
       check(fill.ratio > 0.95, `${tag} phone bar tabs fill the width (${Math.round(fill.ratio * 100)}%)`);
       check(fill.art >= 38, `${tag} phone bar icons are large (${Math.round(fill.art)}px)`);
       const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden])')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
-      check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Build', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Build, Team, More (${bar.join(',')})`);
+      check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Team, More (${bar.join(',')})`);
       await p.locator('.ux-mobile-nav .lab-more').click();
       check(await p.locator('dialog[open] .ux-selection', { hasText: 'Search' }).count() === 1, `${tag} Search is in More`);
       await p.keyboard.press('Escape');
