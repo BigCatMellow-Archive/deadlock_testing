@@ -2,8 +2,15 @@
 
 James has approved each item below. Before changing any UI, check this list. Don't revert an entry unless James asks. Add a line whenever he asks for a change. Newest first.
 
+Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.py`). It reads computed styles in the web build and fails if a look drifts back or appears in only one place. When James approves a new look, add a row here and a check there.
+
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-14 | Hero pickers (all) | Choosing a hero shows name-plate banners on Compare, Build planner, Team builder and Log playtest. A hero mentioned inline (team suggestions, enemy faces) is an outlined minimap icon | b6ae418 |
+| 2026-12-14 | Items + counters | Planner and Quick Buy use all 156 shop items; one counter ranking drives Quick Buy and Team builder | b6ae418 |
+| 2026-12-14 | Quick Buy enemy icons | Minimap cutout with black outline, no ring | earlier round |
+| 2026-12-14 | Wording | Hero "Builds" buttons and tab say "Quick Buy" | b6ae418 |
+| 2026-12-14 | Desktop Quick Buy | No auto-scroll to Buy next | (decision) |
 | 2026-12-14 | Filter by need (Items + Quick Buy) | One shared look on both pages: a caps grid that fills the row, with the icon centred above the label | 2ed9cfb, eab83c1 |
 | 2026-12-14 | Hero page › Builds | Full hero banner, the same as the other tabs | 58381d6 |
 | 2026-12-14 | Build planner | Hero name plate: game background, outlined cutout head, larger name logo, splash close-up on the right | e464305, b09ea46, da660f0 |

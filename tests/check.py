@@ -309,5 +309,11 @@ if tb.is_file() and node:
     r = subprocess.run([node, str(ROOT / "tests" / "team-builder.test.js")], capture_output=True, text=True)
     check(r.returncode == 0, "team builder model tests " + (r.stdout + r.stderr).strip()[:300])
 
+# Owner-approved looks (docs/testing-lab/owner-decisions.md) must not drift back. Browser check; skipped without playwright.
+if node:
+    r = subprocess.run([node, str(ROOT / "tests" / "approved_ui_check.js")], capture_output=True, text=True, timeout=600)
+    out = (r.stdout + r.stderr).strip()
+    check(r.returncode == 0, "approved looks intact " + ("" if r.returncode == 0 else "\n".join(l for l in out.splitlines() if l.startswith("FAIL"))[:600]))
+
 print(f"\n{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)

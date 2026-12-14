@@ -1,0 +1,89 @@
+// Approved-look lock (owner rule 2026-12-14): once James approves how a component looks,
+// it must look that way everywhere it appears and must not drift back.
+// Each check reads computed styles in the real web build, so a later CSS override fails here.
+// Run: node tests/approved_ui_check.js   (needs playwright + chromium; builds dist/web first via tests/build.py)
+const http = require('http'), fs = require('fs'), path = require('path');
+let chromium;
+try { ({ chromium } = require('playwright')); } catch { console.log('SKIP approved UI: playwright not installed'); process.exit(0); }
+
+const WEB = path.join(__dirname, '..', 'dist', 'web');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const file = path.join(WEB, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
+  if (!file.startsWith(WEB) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+
+const fails = [];
+const check = (ok, label) => { console.log((ok ? 'PASS ' : 'FAIL ') + label); if (!ok) fails.push(label); };
+const SEED = `if(!sessionStorage.getItem('approved-seeded')){sessionStorage.setItem('approved-seeded','1');
+localStorage.setItem('deadlock-enemy-team-v1',JSON.stringify({team:['haze','infernus','abrams','seven','mcginnis','ivy'],pin:''}));}`;
+
+// Approved 2026-12-14: Filter by need = caps, icon stacked above label, even boxes.
+async function needGrid(p, scope, tag, oneRow) {
+  const r = await p.evaluate(sel => [...document.querySelectorAll(sel)].filter(b => b.offsetParent).map(b => {
+    const s = getComputedStyle(b), g = b.querySelector('.native-filter-glyph'), box = b.getBoundingClientRect();
+    return { tt: s.textTransform, fd: s.flexDirection, gw: g ? g.getBoundingClientRect().width : 0, w: Math.round(box.width), top: Math.round(box.top) };
+  }), scope + ' .lab-need');
+  check(r.length >= 6, `${tag} need buttons present (${r.length})`);
+  check(r.every(x => x.tt === 'uppercase'), `${tag} need labels in caps`);
+  check(r.every(x => x.fd === 'column'), `${tag} need icon above label`);
+  check(r.every(x => x.gw >= 26), `${tag} need icons large (>=26px)`);
+  check(r.length && Math.max(...r.map(x => x.w)) - Math.min(...r.map(x => x.w)) <= 2, `${tag} need boxes equal width`);
+  if (oneRow) check(new Set(r.map(x => x.top)).size === 1, `${tag} need boxes fill one row`);
+}
+
+// Approved 2026-12-14: choosing a hero shows name-plate banners (scene + head close-up + name logo).
+async function plates(p, tag, what) {
+  await p.waitForSelector('dialog[open] .lab-plate', { timeout: 8000 }).catch(() => {});
+  const r = await p.evaluate(() => { const t = [...document.querySelectorAll('dialog[open] button.lab-plate')];
+    return { n: t.length, closeup: t.filter(b => b.querySelector('.lab-plate-closeup')).length, mark: t.filter(b => b.querySelector('.lab-plate-mark')).length }; });
+  check(r.n >= 30, `${tag} ${what}: hero choices are name plates (${r.n})`);
+  check(r.n && r.closeup === r.n && r.mark === r.n, `${tag} ${what}: every plate has head close-up and name logo`);
+  await p.keyboard.press('Escape');
+}
+
+// Approved 2026-12-14: heroes mentioned inline = minimap cutout, black outline, no ring.
+async function outlined(p, sel, tag, what) {
+  const r = await p.evaluate(s => [...document.querySelectorAll(s)].filter(i => i.offsetParent).map(i => ({
+    f: getComputedStyle(i).filter, ring: getComputedStyle(i.closest('.mb-slot,.lab-im-face,.tb-face') || i).borderTopWidth })), sel);
+  check(r.length > 0, `${tag} ${what}: hero icons present (${r.length})`);
+  check(r.length && r.every(x => /drop-shadow/.test(x.f)), `${tag} ${what}: icons have the black outline`);
+  check(r.length && r.every(x => parseFloat(x.ring) === 0), `${tag} ${what}: no ring around icons`);
+}
+
+(async () => {
+  await new Promise(r => server.listen(0, r));
+  const U = `http://localhost:${server.address().port}/`;
+  const browser = await chromium.launch();
+  for (const [w, h] of [[1440, 900], [390, 844]]) {
+    const tag = `[${w}]`, desk = w > 1050;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    await ctx.addInitScript(SEED);
+    await ctx.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+    const p = await ctx.newPage(), errs = [];
+    p.on('pageerror', e => errs.push(e.message));
+    const open = async hash => { await p.goto(U + '#' + hash); await p.waitForTimeout(2500); };
+
+    await open('items'); await needGrid(p, '#items', `${tag} Items`, desk);
+    await open('hero/wraith/builds'); await needGrid(p, '.qb-root', `${tag} Quick Buy`, desk);
+    await outlined(p, '.qb-root .lab-im-face img, .mb-slot.is-on img', tag, 'Quick Buy enemies');
+    check(await p.locator('[data-tab="builds"]').first().innerText().then(t => /quick buy/i.test(t)).catch(() => false), `${tag} hero tab says Quick Buy`);
+
+    await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
+    await open('builder'); await p.locator('.lab-bp-choice').first().click(); await plates(p, tag, 'Build planner');
+    await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
+    await open('team'); await outlined(p, '#team .tb-face.is-mini img', tag, 'Team inline faces');
+
+    await open('builder/wraith');
+    const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-catalog .ux-shop-tile').length);
+    check(tiles >= 156, `${tag} Build planner shows all 156 shop items (${tiles})`);
+
+    check(errs.length === 0, `${tag} no page errors ${errs.slice(0, 2).join(' | ')}`);
+    await ctx.close();
+  }
+  await browser.close(); server.close();
+  console.log(fails.length ? `${fails.length} approved-look check(s) failed` : 'approved looks intact');
+  process.exit(fails.length ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });
