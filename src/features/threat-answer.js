@@ -22,11 +22,14 @@
   const STORE = 'deadlock-enemy-team-v1';
   // Which threats a hero brings, from their tags and build mix ([weapon, vitality, spirit] %).
   function heroThreats(h) {
+    if (!h) return [];
     const tags = h?.tags || [], [weapon = 0, , spirit = 0] = h?.ratio || [];
     const out = [];
     if (tags.includes('Healing')) out.push('heal');
-    if (weapon >= 35 || (tags.includes('Gunplay') && weapon >= 25)) out.push('gun');
-    if (spirit >= 45) out.push('spirit');
+    // Main damage type: whichever share is larger (both when even). Every hero deals damage,
+    // so every hero counts once toward Gunfire or Spirit; hybrids no longer count twice.
+    if (weapon >= spirit) out.push('gun');
+    if (spirit >= weapon) out.push('spirit');
     if (tags.includes('Control')) out.push('stun');
     if (tags.includes('Assassin')) out.push('dive');
     return out;
@@ -199,9 +202,14 @@
     // In match: at most one live counter. A threat is handled once any of its answers is
     // bought (no nagging for the second answer) or the player chose "Not now".
     live(owned, skip = new Set()) {
-      if (!team.length) return null;
-      const handled = t => t.items.some(n => owned.has(n)) || skip.has(t.id);
-      return analyse(team, id => H.get(id), new Set(), pin).find(r => !handled(r)) || null;
+      return this.ranked(owned, skip).find(r => !r.handled) || null;
+    },
+    // One ranking for every page (Team, Quick Buy, Build planner): same order, same answer,
+    // and the same idea of "handled" (an answer bought, or "Not now" in this match).
+    ranked(owned = new Set(), skip = new Set()) {
+      if (!team.length) return [];
+      return analyse(team, id => H.get(id), new Set(), pin)
+        .map(r => ({ ...r, handled: r.items.some(n => owned.has(n)) || skip.has(r.id), answer: r.items.find(n => !owned.has(n)) || r.answer }));
     },
     face,
     icon(id) {

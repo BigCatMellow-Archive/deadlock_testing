@@ -26,27 +26,8 @@
   // Reuse established app components; do not invent a new picker here.
   // Name plate (owner request): the hero's game background art behind, the outlined cutout head,
   // and the official name logo in place of plain text. Uses the hero splash's layers; plain if missing.
-  function plate(b, hero) {
-    const L = window.CompanionHeroIntro?.layers;
-    if (typeof L !== 'function') return;
-    L(hero.id).then(a => {
-      if (!a || !b.isConnected) return;
-      b.classList.add('lab-bp-plate');
-      if (a.scene) b.style.setProperty('--plate-scene', 'url("' + a.scene + '")');
-      if (a.figure && a.head) {
-        const f = document.createElement('span'), i = document.createElement('img');
-        f.className = 'lab-bp-closeup'; f.setAttribute('aria-hidden', 'true');
-        i.alt = ''; i.src = a.figure; i.decoding = 'async';
-        f.style.setProperty('--hx', a.head[0]); f.style.setProperty('--hy', a.head[1]); f.style.setProperty('--hs', a.head[2]);
-        f.append(i); b.append(f); b.classList.add('has-head');
-      }
-      if (a.mark) {
-        const n = b.querySelector('.lab-bp-name'), i = document.createElement('img');
-        i.className = 'lab-bp-mark'; i.alt = ''; i.src = a.mark; i.setAttribute('aria-hidden', 'true');
-        n?.classList.add("lab-bp-name-hid"); n?.after(i);
-      }
-    }).catch(() => {});
-  }
+  // Name plate: the shared hero plate (CompanionUX.heroPlate), as on every hero picker.
+  const plate = (b, hero) => window.CompanionUX?.heroPlate?.(b, hero.id);
   function heroChoice(hero) {
     const b = button('', () => window.CompanionUX?.pickHero(hero?.id || '', b, id => { if (id) go('builder/' + id); }, 'Choose hero'), 'ux-selection lab-bp-choice');
     b.innerHTML = hero ? heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';

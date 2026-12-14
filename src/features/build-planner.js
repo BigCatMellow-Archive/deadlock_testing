@@ -86,7 +86,8 @@
   const styles = [['weapon','Weapon alternative'],['spirit','Spirit alternative'],['vitality','Defensive alternative']];
   const drafts = new Map();
   const categories = {Orange:'Weapon',Green:'Vitality',Purple:'Spirit'};
-  const catalog = () => items.filter(item => item.tier >= 1 && item.tier <= 4 && !item.limited);
+  // Every standard-shop item (tiers 1-4). `limited` only means the effect text is unverified, not that it can't be bought.
+  const catalog = () => items.filter(item => item.tier >= 1 && item.tier <= 4);
   const resolve = ref => (typeof findItem === 'function' ? findItem(ref) : undefined) || I.get(ref);
   const souls = n => n.toLocaleString() + ' souls';
 
@@ -545,12 +546,20 @@
         name.append(threats.icon(row.id),document.createTextNode(row.name));
         const chosen = row.items.find(item=>saved.order.includes(item));
         threat.dataset.covered = String(Boolean(chosen));
-        threat.append(name,node('p','qb-note',row.from.map(id=>H.get(id).name).join(', ')),
+        // Who brings it: outlined minimap heads, like Quick Buy and Team (names stay for screen readers).
+        const who = node('p','qb-note bp-threat-who');
+        who.setAttribute('aria-label',row.from.map(id=>H.get(id).name).join(', '));
+        row.from.forEach(id=>{const f=threats.face?.(id,'mb-face bp-face');if(f){f.title=H.get(id).name;who.append(f)}});
+        if (!who.children.length) who.textContent = row.from.map(id=>H.get(id).name).join(', ');
+        threat.append(name,who,
           node('p','',row.why),node('p','qb-note bp-threat-state',chosen ? chosen+' in build' : 'Needs an answer'));
         const options = node('div','bp-links');
         for (const item of row.items) {
-          const show = node('button','bp-link',item);
+          const show = node('button','bp-link bp-link-item',item);
           show.type = 'button';
+          // Item answers carry the item's game art, like every other item button.
+          const it = typeof findItem === 'function' ? findItem(item) : null;
+          if (it && typeof itemArt === 'function') { show.textContent = ''; show.insertAdjacentHTML('beforeend', itemArt(it)); show.append(node('span','',item)); }
           show.addEventListener('click',()=>{
             if (!shopTile(item)) { saved.goal='counters'; saved.search=''; search.value=''; drawShop(); }
             connect(item,{scroll:true,flip:false});

@@ -54,7 +54,7 @@
       stage ? 'Part of your '+stage.label.toLowerCase()+' item shortlist.' : 'Next in your selected build.';
     const valid = name => {
       const other = lookup(name);
-      return other && other.name !== item.name && !other.limited && (other.tier < 5 || item.tier === 5);
+      return other && other.name !== item.name && (other.tier < 5 || item.tier === 5);
     };
     const state = name => marked.has(name) ? 'Bought' : plan.includes(name) ? 'Queued' : 'Optional';
     const candidates = ['from','into','works','similar'].map(kind => {
@@ -148,6 +148,7 @@
       if (root?.isConnected) render();
     },
     bought: hero => (bought[hero.id] || []).slice(),
+    skipped: hero => new Set(notNow[hero.id] || []),
     // Search and other pages: make an item this hero's next buy (front of the queue).
     buyNext(hero, name) {
       if (!I.has(name)) return false;
@@ -375,7 +376,7 @@
 
   function renderBonus(ids, total, openPanels, draft = false) {
     const section = node('section','qb-card qb-bonuses');
-    const title = node('h3','qb-title',draft?'Draft bonuses':'Item bonuses');
+    const title = node('h3','qb-title',draft?'Planned bonuses':'Item bonuses');
     if (draft) section.append(title);
     else {
       const control = focusControl(command(plannedBonuses ? 'Show bought' : 'Include queue', () => {
@@ -510,7 +511,7 @@
     let answer = threat?.items.find(name => !owned.has(name) && I.has(name));
     if (!answer && ux?.shopMatches) {
       const rank = name => { const i = plan.indexOf(name); return i < 0 ? 1e3 : i; };
-      answer = items.filter(item => !item.limited && item.tier < 5 && !owned.has(item.name) && ux.shopMatches(item,{purpose:id}))
+      answer = items.filter(item => item.tier < 5 && !owned.has(item.name) && ux.shopMatches(item,{purpose:id}))
         .sort((a,b) => rank(a.name)-rank(b.name) || a.tier-b.tier || a.name.localeCompare(b.name))[0]?.name;
     }
     if (!answer) return null;

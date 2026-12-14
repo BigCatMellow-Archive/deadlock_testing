@@ -70,7 +70,7 @@
     ['defense','Resistances / defense',/\b(?:resistance(?! shred)|defense|parry)\b/i],
     ['mobility','Mobility / stamina',/\b(?:mobility|stamina|escape|stealth)\b/i],
     ['control','Crowd control',/\b(?:crowd control|slow|silence|disarm|stun|fire rate reduction|spirit power reduction)\b/i],
-    ['antiheal','Anti-heal',/\banti heal\b/i],
+    ['antiheal','Stop healing',/\banti heal\b/i],
     ['shred','Resistance shred',/\b(?:resistance shred|armor piercer)\b/i],
     ['cleanse','Cleanse / debuff defense',/\b(?:cleanse|dispel|debuff resistance|crowd control immunity)\b/i],
     ['melee','Melee',/\bmelee\b/i],
@@ -186,7 +186,7 @@
         grid.replaceChildren();
         for(const x of list.filter(x=>kind!=='item'||((!category||x.color===category)&&(!tier||x.tier===Number(tier))))){const value=kind==='hero'?x.id:x.name,b=button('',()=>{d.close();choose(value)},'ux-pick');b.setAttribute('aria-pressed',String(value===selected));
           b.dataset.kind=kind;if(kind==='item'){b.dataset.color=x.color;b.dataset.itemTip=x.name;}
-          if(kind==='hero'){b.classList.add('ux-team-pick');b.dataset.hero=x.id;b.innerHTML=heroArt(x)+'<span>'+esc(x.name)+'</span>'+(favs.has(x.id)?'<span class="ux-team-star" aria-hidden="true">★</span>':'');b.setAttribute('aria-label',x.name+', '+x.weaponClass+(favs.has(x.id)?', favorite':''))}
+          if(kind==='hero'){b.classList.add('ux-team-pick');b.dataset.hero=x.id;b.innerHTML=heroArt(x)+'<span>'+esc(x.name)+'</span>'+(favs.has(x.id)?'<span class="ux-team-star" aria-hidden="true">★</span>':'');b.setAttribute('aria-label',x.name+', '+x.weaponClass+(favs.has(x.id)?', favorite':''));ux.heroPlate(b,x.id)}
           else b.innerHTML=itemArt(x)+'<span><strong>'+esc(x.name)+'</strong><small>'+esc(cats[colors.indexOf(x.color)]+' · '+(x.tier===5?'Brawl':'Tier '+x.tier))+'</small></span>';grid.append(b)}
         if(!grid.children.length)grid.append(el('p','muted','No matches.'));artRefresh()
       }
@@ -237,13 +237,13 @@
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
     const portrait='<span class="hero-art ux-card-portrait"><span class="art-fallback" aria-hidden="true">'+esc(h.name[0])+'</span><img data-art="'+(roster?'roster:':'')+artKey('hero',h.name)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
-    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+' builds">Builds</button></div></article>';
+    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+'’s Quick Buy">Quick Buy</button></div></article>';
   };
   function quick(h,opener){
     modal('quick',h.name,(body,footer)=>{
       const info=el('div','ux-quick-head');info.innerHTML=heroArt(h,true)+'<div><h3>'+esc(h.role)+'</h3><p class="muted">'+esc(h.weapon)+' · '+h.mag+' rounds</p></div>';body.append(info);
       const rest=el('div');rest.innerHTML=feelCard(h)+bar(h.ratio)+'<h3>Combat loop</h3><p>'+esc(h.loop)+'</p><h3>Abilities</h3>'+abilities(h);body.append(rest);
-      footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Builds</button>';
+      footer.innerHTML='<button data-go="hero/'+esc(h.id)+'">Full profile</button><button data-go="hero/'+esc(h.id)+'/builds" class="primary">Quick Buy</button>';
       const actions=el('div','ux-quick-actions');actions.innerHTML='<button data-compare="'+esc(h.id)+'">Compare</button><button data-track="'+esc(h.id)+'">Log playtest</button>';body.append(actions);
     },opener)
   }
@@ -361,6 +361,8 @@
   const clearItems=byId('clearItems'),originalClearItems=clearItems.onclick;
   clearItems.onclick=()=>{itemPurpose='';originalClearItems()};
   const itemResults=(filters,q=byId('itemSearch').value.trim())=>items.filter(i=>shopMatches(i,filters)&&matches(q,itemText(i)));
+  const FILTER_ICONS={weapon:'learn-bullet',spirit:'learn-spirit',cooldown:'learn-cooldown',range:'learn-duration',healing:'learn-heal',lifesteal:'learn-lifesteal',survival:'learn-health',defense:'learn-bullet-resist',mobility:'learn-stamina',control:'learn-stun',shred:'shred',cleanse:'learn-cleanse',melee:'learn-melee'};
+  const CATEGORY_ICONS={Orange:'learn-bullet',Green:'learn-health',Purple:'learn-spirit'};
   const itemColorOptions=[['','All categories'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']];
   const itemTierOptions=[['','All tiers'],['1','Tier 1'],['2','Tier 2'],['3','Tier 3'],['4','Tier 4'],['5','Brawl legendary']];
   function openItemFilters(){
@@ -378,10 +380,10 @@
         for(const [v,title] of entries){
           const b=button(title,()=>{set(v);syncFilters()});
           b.dataset.value=v;
-          if(label==='Build purpose'){
-            const glyph=window.CompanionNativeUI?.icon(v,'native-filter-glyph');
-            if(glyph)b.prepend(glyph);
-          }
+          // Every choice with a matching game icon gets one, so no row is half iconed.
+          const key=label==='Build purpose'?(FILTER_ICONS[v]||v):label==='Category'?CATEGORY_ICONS[v]:'';
+          const glyph=key&&window.CompanionNativeUI?.icon(key,'native-filter-glyph');
+          if(glyph)b.prepend(glyph);
           g.append(b);
         }
         const refresh=()=>[...g.children].forEach(b=>{
@@ -487,7 +489,7 @@
     const num=(h,k)=>{const v=Number(h[k]);return Number.isFinite(v)&&v>0?v:null};
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Builds</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Builds</button>');
+      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
     byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><div class="lab-compare-intro"><strong>How they play</strong><span>Choose by playstyle, not by an overall score.</span></div><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.
@@ -497,7 +499,7 @@
     modal('playtest','Log playtest',(body,footer,d)=>{
       let selected=byId('trackHero').value,ratings=Array(5).fill(null);
       const selectedButton=button('',()=>picker('hero',selected,v=>{selected=v;drawHero()},selectedButton),'ux-selection');
-      const drawHero=()=>{const h=H.get(selected);selectedButton.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>';artRefresh()};body.append(selectedButton);drawHero();
+      const drawHero=()=>{const h=H.get(selected);delete selectedButton.dataset.plate;selectedButton.classList.remove('lab-plate','has-mark');selectedButton.innerHTML=heroArt(h)+'<span>'+esc(h.name)+'</span>';ux.heroPlate(selectedButton,h.id);artRefresh()};body.append(selectedButton);drawHero();
       const save=button('Save playtest',()=>{
         if(ratings.some(v=>v===null))return;
         byId('trackHero').value=selected;ratings.forEach((v,i)=>{byId('r'+i).value=v;byId('o'+i).textContent=v});byId('notes').value=notes.value;byId('saveTrial').click();d.close()
@@ -576,11 +578,14 @@
   const mobileSearch=button('Search',()=>{searchReturn=mobileSearch;byId('globalButton').click()},'lab-mobile-search');
   mobileSearch.setAttribute('aria-label','Search');
   controlGlyph(mobileSearch,'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0','Search');
+  // The game's own search glyph, like the sidebar's search button; the line glyph stays as the fallback.
+  {const g=window.CompanionNativeUI?.icon('tool-search','ux-tool-glyph lab-dock-glyph');if(g){mobileSearch.querySelector('svg')?.classList.add('ux-tool-fallback');mobileSearch.prepend(g)}}
   mobileNav.append(mobileSearch);
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['team','Team builder'],['builder','Build planner'],['compare','Compare heroes'],['tracker','Playtests'],['learn','Learn Deadlock']]){
+    for(const [id,label] of [['team','Team builder'],['builder','Build planner'],['compare','Compare'],['tracker','Playtests'],['learn','Learn']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
-      const glyph=window.CompanionNativeUI?.navigationIcon(id);
+      // Same picture as this page's sidebar entry: a game glyph, or the sidebar's game art.
+      const glyph=window.CompanionNativeUI?.navigationIcon(id)||byId('nav').querySelector('a[data-nav="'+id+'"] .ux-nav-art')?.cloneNode(true);
       if(glyph)entry.prepend(glyph);
       body.append(entry);
     }
@@ -629,6 +634,25 @@
     artRefresh();
   }
   ux.syncQuickBuy=syncQuickBuy;
+  // Hero name plate (owner choice): wherever you choose a hero or see the one you picked, the button
+  // becomes the hero's game background, name logo and a close-up of their head. Everything else in
+  // the button (star, order, Suggested, rating) stays; the name stays for screen readers.
+  ux.heroPlate=(b,id)=>{
+    const L=window.CompanionHeroIntro?.layers;if(!b||!id||typeof L!=='function')return;
+    L(id).then(a=>{
+      if(!a||!b.isConnected||b.dataset.plate===id)return;
+      b.dataset.plate=id;b.classList.add('lab-plate');
+      if(a.scene)b.style.setProperty('--plate-scene','url("'+a.scene+'")');
+      b.querySelectorAll(':scope>.lab-plate-closeup,:scope>.lab-plate-mark').forEach(x=>x.remove());
+      if(a.figure&&a.head){const f=el('span','lab-plate-closeup'),i=el('img');f.setAttribute('aria-hidden','true');i.alt='';i.src=a.figure;i.decoding='async';
+        f.style.setProperty('--hx',a.head[0]);f.style.setProperty('--hy',a.head[1]);f.style.setProperty('--hs',a.head[2]);f.append(i);b.append(f)}
+      const name=[...b.children].find(x=>x.tagName==='SPAN'&&x.textContent.trim()===H.get(id)?.name);
+      name?.classList.add('lab-plate-name');
+      if(a.mark){const i=el('img','lab-plate-mark');i.alt='';i.src=a.mark;i.setAttribute('aria-hidden','true');b.classList.add('has-mark');(name||b.firstChild)?.after?.(i)||b.prepend(i)}
+    }).catch(()=>{});
+  };
+  // One name for the in-match build everywhere: the hero tab reads "Quick Buy" like the nav and the card.
+  {const pc=byId('profileContent');if(pc){const name=()=>{const t=pc.querySelector('[data-tab="builds"]');if(t&&t.textContent!=='Quick Buy')t.textContent='Quick Buy'};new MutationObserver(name).observe(pc,{childList:true});name()}}
   // Watch for the late sidebar regroup so Quick Buy never ends up above Browse.
   new MutationObserver(()=>{const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}).observe(byId('nav'),{childList:true});
   // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
@@ -787,6 +811,7 @@
         },'ux-team-pick');
         b.dataset.hero=h.id;b.dataset.name=h.name;b.innerHTML=teamIcon(h)+'<span>'+esc(h.name)+'</span>'+(out.has(h.id)?'<small class="ux-team-busy">Banned</small>':busy.has(h.id)?'<small class="ux-team-busy">Other team</small>':'');
         if(favs.has(h.id)){const st=el('span','ux-team-star');st.textContent='★';st.setAttribute('aria-hidden','true');b.append(st)}
+        ux.heroPlate(b,h.id);
         const f=feel?feel(h.id):null;
         if(f){const m=el('span','ux-team-feel'+(f.score>=7?' is-good':f.score<5?' is-bad':''));m.setAttribute('aria-hidden','true');m.style.setProperty('--v',String(f.score/10));m.textContent=f.score.toFixed(1);b.append(m);b.dataset.feel='you rated '+f.score.toFixed(1)+' out of 10 lately'}
         grid.append(b);

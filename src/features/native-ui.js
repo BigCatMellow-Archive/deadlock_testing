@@ -22,6 +22,7 @@
   "fire": "property-icons/fire_rate.svg",
   "ammo": "property-icons/ammo.svg",
   "antiheal": "property-icons/debuff_healing_reduction.svg",
+  "shred": "property-icons/armor_debuff_bullet_reduction.svg",
   "m1": "input-glyphs/mouse1.svg",
   "action": "buttons/btn_background.svg",
   "nav-arrow-east": "nav-icons/arrow-east.svg",

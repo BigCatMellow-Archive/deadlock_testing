@@ -132,6 +132,8 @@
       const name=el('span','tb-compact-name',h.name);
       const roleLabel=el('small','tb-compact-role',r);
       b.append(portrait,name,roleLabel);
+      // Same hero name plate as every other picker (owner choice); the role stays as a small label.
+      root.CompanionUX?.heroPlate?.(b, id);
       return b;
     }
     const pic = el('span', 'tb-pic'); pic.setAttribute('aria-hidden', 'true');
@@ -237,11 +239,13 @@
     board.append(side('Your team', mine, 'mine'), vs, side('Enemy team', enemy, 'enemy'));
     // Notes: your gaps, and what to buy against them.
     const notes = el('div', 'tb-notes');
-    const face = id => { const f = el('span', 'tb-face'); f.innerHTML = teamIcon(H.get(id)); return f; };
+    // Inline mentions use the outlined minimap heads, exactly like Quick Buy's enemy row (owner rule).
+    const mini = (host, id) => { const f = root.CompanionThreats?.face?.(id, 'tb-mini'); if (f) host.append(...f.childNodes); else host.innerHTML = teamIcon(H.get(id)); };
+    const face = id => { const f = el('span', 'tb-face is-mini'); mini(f, id); return f; };
     // A suggested hero's face adds them to your team.
     const add = (id, why) => {
-      const b = el('button', 'tb-face tb-add-face'); b.type = 'button'; b.dataset.hero = id;
-      b.innerHTML = teamIcon(H.get(id)) + '<span class="tb-plus" aria-hidden="true">+</span>';
+      const b = el('button', 'tb-face tb-add-face is-mini'); b.type = 'button'; b.dataset.hero = id;
+      mini(b, id); b.insertAdjacentHTML('beforeend', '<span class="tb-plus" aria-hidden="true">+</span>');
       const full = mine.length >= SIZE;
       b.disabled = full;
       b.title = H.get(id).name + ' · ' + why;
@@ -278,7 +282,12 @@
     }
     const against = el('section', 'tb-card is-enemy'); against.append(el('h3', '', 'Against them'));
     const T = root.CompanionThreats;
-    const rows = T ? T.THREATS.map(t => ({ t, from: enemy.filter(id => T.heroThreats(H.get(id)).includes(t.id)) })).filter(r => r.from.length && r.t.items.length).sort((a, b) => b.from.length - a.from.length).slice(0, 3) : [];
+    // Same ranking Quick Buy uses, with what you've already bought or skipped this match.
+    const qb = root.CompanionQuickBuy, me = (state.recent || []).map(id => H.get(id)).find(Boolean);
+    const owned = new Set(me && qb ? qb.bought(me) : []), skip = me && qb?.skipped ? qb.skipped(me) : new Set();
+    const ranked = T?.ranked ? T.ranked(owned, skip) : [];
+    const firstLive = ranked.find(r => !r.handled);
+    const rows = ranked.slice(0, 3).map(r => ({ t: r, from: r.from, item: r.answer, handled: r.handled, now: r === firstLive }));
     if (!enemy.length) against.append(el('p', 'tb-hint', 'Choose enemies above to reveal counters.'));
     else if (!rows.length) against.append(el('p', 'tb-hint', 'No clear threat from these heroes.'));
     for (const r of rows) {
@@ -286,12 +295,17 @@
       const row = el('div', 'tb-row-line'), faces = el('span', 'tb-faces');
       r.from.forEach(id => faces.append(face(id)));
       row.append(faces, el('span', 'tb-to', '→'));
-      line.append(el('b', '', r.t.name), row);
-      const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.t.items[0]; item.dataset.tipHover = 'off';
-      item.setAttribute('aria-label', r.t.items[0] + ': ' + r.t.why + '. Show details');
+      const title = el('b', '', '');
+      if (T.icon) title.append(T.icon(r.t.id));
+      title.append(document.createTextNode(r.t.name));
+      if (r.now && me) { const tag = el('span', 'tb-now', 'In Quick Buy'); tag.title = 'This is the counter ' + me.name + '’s Quick Buy shows right now'; title.append(tag); }
+      if (r.handled) { line.classList.add('is-handled'); title.append(el('span', 'tb-done', owned.has(r.item) || r.t.items.some(n => owned.has(n)) ? '✓ Bought' : 'Skipped')); }
+      line.append(title, row);
+      const item = el('button', 'tb-item'); item.type = 'button'; item.dataset.item = r.item; item.dataset.tipHover = 'off';
+      item.setAttribute('aria-label', r.item + ': ' + r.t.why + '. Show details');
       item.dataset.counterReason=r.t.why;
-      item.innerHTML = itemArt(I.get(r.t.items[0]));
-      item.append(el('span', '', r.t.items[0]));
+      item.innerHTML = itemArt(I.get(r.item));
+      item.append(el('span', '', r.item));
       row.append(item);
       line.append(el('p','lab-team-reason',r.t.why));
       // Or bring a hero who handles it.

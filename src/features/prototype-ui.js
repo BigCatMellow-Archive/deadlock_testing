@@ -51,7 +51,7 @@
     "yamato": {"Power Slash":[["Mystic Burst","Add damage when a Spirit hit meets the item threshold."],["Extra Spirit","Increase Spirit power; check the ability's scaling."]],"Flying Slash":[["Close Quarters","Follow up the close-range ability with stronger gunfire."],["Extra Stamina","Keep stamina available for entry, repositioning or escape."]],"Crimson Slash":[["Healing Booster","Improve recovery from the ability's healing."],["Spirit Lifesteal","Recover health from eligible Spirit damage."]],"Shadow Transformation":[["Diviner's Kevlar","Gain defenses when using an eligible ultimate."],["Unstoppable","Use protection from many disables before a vulnerable commitment; check timing."]]}
   };
   function abilityItems(hero,ability,lookup){
-    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item&&!x.item.limited);
+    return (abilityPairings[hero]?.[ability]||[]).map(([name,reason])=>({item:lookup(name),reason})).filter(x=>x.item);
   }
   if(typeof module==='object'&&module.exports){module.exports={abilityItems,abilityPairings};return}
   const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;n.dataset.fx='prototype-ui';return n};
