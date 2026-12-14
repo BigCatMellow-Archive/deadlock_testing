@@ -44,11 +44,13 @@ with sync_playwright() as p:
             page.locator("#labItemActive .lab-filter-chip").click()
             expect(need).to_have_attribute("aria-pressed","false")
             if width<760:
-                expect(page.locator(".lab-mobile-search")).to_have_text("Search")
-                page.locator(".lab-mobile-search").click()
+                # Phone bar is Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search is in More.
+                labels=page.locator(".ux-mobile-nav > :not([hidden])").evaluate_all("els=>els.map(e=>e.textContent.replace(/[^A-Za-z]/g,''))")
+                assert labels==["Home","Heroes","Items","Team","More"], labels
+                page.locator(".ux-mobile-nav .lab-more").click()
+                page.locator("dialog[open] .ux-selection", has_text="Search").click()
                 expect(page.locator("#globalDialog")).to_be_visible()
                 page.keyboard.press("Escape")
-                expect(page.locator(".lab-mobile-search")).to_be_focused()
             page.evaluate("go('hero/wraith/builds')")
             # In match: one Buy next, one labelled action, counter only when a threat is live.
             expect(page.locator(".lab-im-next .lab-im-name")).to_be_visible()

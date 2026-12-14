@@ -6,6 +6,8 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-14 | Hero choosers | Bigger name plates (desktop 3 per row, phone one full-width plate per row). No search box: 44 heroes don't need one | (this change) |
+| 2026-12-14 | Phone bottom bar | Exactly Home, Heroes, Items, Team, More. Search, Quick Buy and the other tools live in More | (this change) |
 | 2026-12-14 | Hero pickers (all) | Choosing a hero shows name-plate banners on Compare, Build planner, Team builder and Log playtest. A hero mentioned inline (team suggestions, enemy faces) is an outlined minimap icon | b6ae418 |
 | 2026-12-14 | Items + counters | Planner and Quick Buy use all 156 shop items; one counter ranking drives Quick Buy and Team builder | b6ae418 |
 | 2026-12-14 | Quick Buy enemy icons | Minimap cutout with black outline, no ring | earlier round |

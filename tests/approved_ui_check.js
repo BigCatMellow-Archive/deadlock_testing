@@ -74,6 +74,24 @@ async function outlined(p, sel, tag, what) {
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
     await open('builder'); await p.locator('.lab-bp-choice').first().click(); await plates(p, tag, 'Build planner');
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
+    // Approved 2026-12-14: hero choosers have no search box, and plates are big (desktop >=100px tall, phone one full-width plate per row).
+    for (const [route, opener] of [['compare', '#compare .ux-cmp-name.is-left'], ['team', '#team .tb-strip']]) {
+      await open(route); await p.locator(opener).first().click(); await p.waitForSelector('dialog[open] .lab-plate', { timeout: 8000 }).catch(() => {});
+      const r = await p.evaluate(() => { const d = document.querySelector('dialog[open]'), t = [...d.querySelectorAll('button.lab-plate')].filter(b => b.offsetParent), g = t[0]?.parentElement.getBoundingClientRect();
+        return { search: d.querySelectorAll('input[type=search]').length, h: Math.min(...t.map(b => b.getBoundingClientRect().height)), w: t[0] ? t[0].getBoundingClientRect().width / g.width : 0 }; });
+      check(r.search === 0, `${tag} ${route} hero chooser has no search box`);
+      check(r.h >= (desk ? 100 : 90), `${tag} ${route} name plates are big (${Math.round(r.h)}px)`);
+      if (!desk) check(r.w > 0.95, `${tag} ${route} one plate per row on phone`);
+      await p.keyboard.press('Escape');
+    }
+    if (!desk) {
+      await open('home');
+      const bar = await p.evaluate(() => [...document.querySelectorAll('.ux-mobile-nav > :not([hidden])')].map(e => e.textContent.replace(/[^A-Za-z]/g, '')));
+      check(JSON.stringify(bar) === JSON.stringify(['Home', 'Heroes', 'Items', 'Team', 'More']), `${tag} phone bar is Home, Heroes, Items, Team, More (${bar.join(',')})`);
+      await p.locator('.ux-mobile-nav .lab-more').click();
+      check(await p.locator('dialog[open] .ux-selection', { hasText: 'Search' }).count() === 1, `${tag} Search is in More`);
+      await p.keyboard.press('Escape');
+    }
     await open('team'); await outlined(p, '#team .tb-face.is-mini img', tag, 'Team inline faces');
 
     await open('builder/wraith');

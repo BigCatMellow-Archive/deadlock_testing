@@ -2797,3 +2797,14 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
   #items .lab-needs .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
 }
+/* Bigger chooser name plates (owner request 2026-12-14): desktop 3 per row at a taller plate;
+   phone one plate per row, full width, so the logo and head both read at a glance. No search box. */
+:is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:108px}
+@media(max-width:760px){
+  :is(.ux-hero-picker,.ux-team-grid):has(.lab-plate){grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:96px;padding-right:calc(var(--ph)*1.9)!important}
+  :is(.ux-hero-picker,.ux-team-grid) .lab-plate .lab-plate-closeup{width:calc(var(--ph)*2.1)}
+}
+/* More sheet: Quick Buy row's hero art lines its label up with the other rows. */
+.ux-dialog .ux-selection>.lab-nav-qb-art{width:30px!important;height:30px!important;min-width:30px;margin:0!important;flex:none}
+.ux-dialog .ux-selection>.lab-nav-qb-art img{width:100%;height:100%;object-fit:contain}

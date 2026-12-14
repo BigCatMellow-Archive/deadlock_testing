@@ -175,7 +175,7 @@
     };
     modal('picker',title||('Choose '+kind),(body,footer,d)=>{
       const search=el('input');search.type='search';search.placeholder=kind==='hero'?'Search heroes':'Search items or effects';search.setAttribute('aria-label',search.placeholder);
-      const grid=el('div','ux-picker-grid');let category='',tier='';body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
+      const grid=el('div','ux-picker-grid');let category='',tier='';if(kind!=='hero')body.append(search);if(kind==='item'){grid.classList.add('zip-item-picker');const group=(name,entries,change)=>{const row=el('div','ux-segments');row.setAttribute('role','group');row.setAttribute('aria-label',name);for(const [value,label] of entries){const b=button(label,()=>{change(value);for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));draw()});b.setAttribute('aria-pressed',String(value===''));row.append(b)}body.append(row)};group('Item color',[['','All'],['Orange','Weapon'],['Green','Vitality'],['Purple','Spirit']],v=>category=v);group('Item tier',[['','All'],['1','T1'],['2','T2'],['3','T3'],['4','T4'],['5','Brawl']],v=>tier=v)}body.append(grid);
       // Heroes use the same tiles as the team picker: round portrait, name, a star on favorites,
       // favorites first.
       const favs=new Set(typeof state!=='undefined'&&Array.isArray(state.favorites)?state.favorites:[]);
@@ -575,14 +575,10 @@
     const a=el('a');a.href='#'+id;a.dataset.nav=id;const i=el('span','',icon);i.setAttribute('aria-hidden','true');a.append(i,document.createTextNode(label));mobileNav.append(a)
   }
   let searchReturn=null;
-  const mobileSearch=button('Search',()=>{searchReturn=mobileSearch;byId('globalButton').click()},'lab-mobile-search');
-  mobileSearch.setAttribute('aria-label','Search');
-  controlGlyph(mobileSearch,'M15 15l5 5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0','Search');
-  // The game's own search glyph, like the sidebar's search button; the line glyph stays as the fallback.
-  {const g=window.CompanionNativeUI?.icon('tool-search','ux-tool-glyph lab-dock-glyph');if(g){mobileSearch.querySelector('svg')?.classList.add('ux-tool-fallback');mobileSearch.prepend(g)}}
-  mobileNav.append(mobileSearch);
+  // Phone bar is exactly Home, Heroes, Items, Team, More (owner decision 2026-12-14); Search lives in More.
   const more=button('More',()=>modal('more','More tools',(body,footer,d)=>{
-    for(const [id,label] of [['team','Team builder'],['builder','Build planner'],['compare','Compare'],['tracker','Playtests'],['learn','Learn']]){
+    {const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;if(h){const qb=button(h.name+'’s Quick Buy',()=>{d.close();go('hero/'+h.id+'/builds')},'ux-selection');const g=byId('nav').querySelector('a[data-nav="quickbuy"] .ux-nav-art')?.cloneNode(true);if(g)qb.prepend(g);body.append(qb)}}
+    for(const [id,label] of [['builder','Build planner'],['compare','Compare'],['tracker','Playtests'],['learn','Learn']]){
       const entry=button(label,()=>{d.close();go(id)},'ux-selection');
       // Same picture as this page's sidebar entry: a game glyph, or the sidebar's game art.
       const glyph=window.CompanionNativeUI?.navigationIcon(id)||byId('nav').querySelector('a[data-nav="'+id+'"] .ux-nav-art')?.cloneNode(true);
@@ -594,7 +590,7 @@
       for(const [id,b] of tools){const g=window.CompanionNativeUI?.navigationIcon(id);if(g)b.prepend(g);body.append(b)}}footer.append(button('Done',()=>d.close()))
   },more));
   more.classList.add('lab-more');more.prepend(el('span','','⋯'));mobileNav.append(more);document.body.append(mobileNav);
-  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['team','builder','compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['builder','compare','tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;
@@ -613,7 +609,6 @@
   const qbLinks=[];
   function qbLink(){const a=el('a','has-art lab-nav-qb');a.dataset.nav='quickbuy';const art=el('span','ux-nav-art is-minimap lab-nav-qb-art');art.setAttribute('aria-hidden','true');a.append(art,document.createTextNode('Quick Buy'));qbLinks.push([a,art]);return a}
   byId('nav').querySelector('a[data-nav="builder"]')?.before(qbLink());
-  {const team=mobileNav.querySelector('a[data-nav="team"]');if(team){team.before(qbLink());team.remove()}}
   function syncQuickBuy(){
     const id=state.recent?.[0],h=id&&H.has(id)?H.get(id):null;
     const on=!byId('profile').hidden&&typeof profileTab!=='undefined'&&profileTab==='builds';
@@ -819,7 +814,8 @@
       if(!grid.children.length)grid.append(el('p','muted','No matches.'));
       sync();artRefresh();
     }
-    search.oninput=()=>draw();body.append(search,picks,grid);draw();
+    // No search box: 44 heroes fit on screen as name plates (owner decision 2026-12-14).
+    body.append(picks,grid);draw();
     footer.append(count,button('Clear',()=>{picked=[];sync()}),button('Cancel',()=>d.close()),button('Done',()=>{d.close();callback(picked.slice())},'primary'));
   },opener);
   ux.pickHero=(selected,opener,callback,title,clearLabel)=>picker('hero',selected||'',callback,opener,title||'Choose hero',clearLabel);
