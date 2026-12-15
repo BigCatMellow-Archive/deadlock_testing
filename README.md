@@ -29,6 +29,10 @@ python tests/web_build_check.py   # serves the repo locally and checks the web b
 python tests/hero_intro_check.py   # offline browser check of the hero introduction (playwright)
 ```
 
+## MOBA strategy research
+
+[Research and data](docs/moba-research/README.md) covers Deadlock and other MOBAs. The [first study](docs/moba-research/credit/README.md) tests what competitive scoreboards reveal about teamwork, with source data and an offline analysis.
+
 ## What's where
 
 | Path | What |

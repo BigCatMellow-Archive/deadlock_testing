@@ -2,6 +2,8 @@
 
 **Reference material · 15 December 2026.** This collection supplies mechanisms, competing explanations and sources. It does not advance the [coaching checkpoint](../CHECKPOINT.md). The [coaching method](../COACHING-METHOD.md) governs how much to introduce. The original [lane and rotation study](../MOBA_Mastery.md) remains a separate application.
 
+[MOBA strategy research](../../moba-research/README.md) collects competitive data and tests strategic claims. Start there for [the scoreboard study and its evidence](../../moba-research/credit/README.md).
+
 | Research need | Entry point |
 |---|---|
 | Evaluate a claim without overinterpreting the answer | [Interpretation guide](Interpretation.md) · find the decisive comparison and its limits |
