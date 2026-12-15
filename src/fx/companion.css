@@ -2834,12 +2834,13 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
   .ux-mobile-nav .ux-nav-art.is-group img:nth-child(2){height:37px}}
 /* Items: no floating selection bar (owner decision 2026-12-14). The picked card carries
    "Details ›" on its turned face and a ✕ in the corner (same ✕ as Quick Buy cards); the bar
-   stays in the page for screen readers only. Planner keeps its panel. */
+   stays in the page for screen readers only. Build planner the same since 2026-12-15, plus
+   "+ Add" / "Remove" on the back. */
 .ux-rel-panel.is-inline{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;padding:0!important;border:0!important;bottom:auto!important}
-#itemGrid .ux-shop-tile{position:relative}
-#itemGrid .ux-tile-x{pointer-events:auto;position:absolute;top:-8px;right:-8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
+:is(#itemGrid,.bp-shop) .ux-shop-tile{position:relative}
+:is(#itemGrid,.bp-shop) .ux-tile-x{pointer-events:auto;position:absolute;top:-8px;right:-8px;z-index:3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;
   background:var(--game-active,#e9dfcb);color:var(--game-active-text,#1b1a17);font:800 .85rem/1 system-ui;box-shadow:0 2px 6px #0008;cursor:pointer}
-#itemGrid .ux-tile-details{pointer-events:auto;position:relative;z-index:2;display:block;padding:6px 4px;margin-top:6px;font:800 .72rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+:is(#itemGrid,.bp-shop) :is(.ux-tile-details,.ux-tile-act){pointer-events:auto;position:relative;z-index:2;display:block;padding:6px 4px;margin-top:6px;font:800 .72rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 /* Phone: scroll inside body so the address bar doesn't slide and the bottom bar stays locked (owner request 2026-12-14). */
 @media(max-width:760px){
   html.lab-inner-scroll{height:100%;overflow:hidden}
@@ -2879,3 +2880,8 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#items,.bp-shopview) .ux-shop-cost{font-size:clamp(10px,9.5cqi,12.5px);font-weight:900;margin-top:auto;padding-bottom:4px}
 /* The + is only on the front of a suggested card (owner request 2026-12-15). */
 :is(#profile,#builder) .bp-sug-item:has(>.ux-shop-tile.is-flipped) .bp-sug-add{display:none}
+.bp-shop .ux-tile-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;margin-top:auto}
+.bp-shop .ux-tile-row>*{margin-top:0!important;font-size:.66rem!important}
+.bp-shop .ux-tile-act{display:grid!important;place-items:center;width:26px;height:26px;padding:0!important;font-size:1.05rem!important;border-radius:3px;text-decoration:none!important;background:var(--game-active,#e9dfcb);color:var(--game-active-text,#1b1a17)}
+.bp-shop .ux-tile-act.is-remove{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.bp-shop .ux-tile-row .ux-tile-details{white-space:nowrap;padding-inline:0!important}

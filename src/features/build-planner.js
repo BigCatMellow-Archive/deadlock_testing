@@ -427,6 +427,8 @@
       if (!links || !shopTile(name)) { saved.selected = ''; return false; }
       saved.selected = name;
       links.select(name,scroll,flip,animate,{grid:shop,actions:panelActions,
+        inBuild:picked=>saved.order.includes(picked),
+        toggle:picked=>{ toggleItem(picked); connect(picked,{flip:true,animate:false}); },
         onSelect:picked=>{saved.selected = picked;}});
       return true;
     }

@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-15 | Build planner selection | No selection bar (name / Details / Show / ✕ / Remove), same as Items. The picked card's back shows + (add) or − (remove) and "Details ›"; ✕ in the corner unselects. Bar stays for screen readers only | (pending) |
 | 2026-12-15 | Build planner suggested items | The + shows only on the front of the card, not on the flipped back | ac6dad2 |
 | 2026-12-15 | Card backs (all shop cards) | Effect text starts at the top of the back (the + / ✕ corner may overlap it a little); soul cost larger and bold | c731372 |
 | 2026-12-15 | Build planner suggested items | Same cards as the tier grid (art, tier tag, colour name bar). Tap turns the card to show its effect; + in the top-right corner adds it. No "Pairs with…" text (reason stays in the tooltip) | d35ea0f |

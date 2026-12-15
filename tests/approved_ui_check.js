@@ -107,6 +107,18 @@ async function outlined(p, sel, tag, what) {
     const sel = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#itemGrid .ux-shop-tile[aria-pressed=true]');
       return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x') }; });
     check(!sel.bar && sel.details && sel.x, `${tag} Items selection: no floating bar, Details and ✕ on the card (${JSON.stringify(sel)})`);
+    // Approved 2026-12-15: Build planner the same, no selection bar; the card's back has + / − and Details ›, ✕ in the corner.
+    await open('builder/wraith');
+    { const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); await t.scrollIntoViewIfNeeded(); await t.click(); await p.waitForTimeout(700);
+      const ps = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#builder .bp-shop .ux-shop-tile[aria-pressed=true]');
+        return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x'), act: t?.querySelector('.ux-tile-act')?.textContent }; });
+      check(!ps.bar && ps.details && ps.x && ps.act === '+', `${tag} Build planner selection: no bar, + and Details on the card, ✕ corner (${JSON.stringify(ps)})`);
+      const n0 = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-shop .ux-tile-act').click(); await p.waitForTimeout(600);
+      check(await p.locator('#builder .bp-order-list > li').count() === n0 + 1, `${tag} + on the card's back adds it to the build`);
+      await p.locator('#builder .bp-shop .ux-tile-act').click(); await p.waitForTimeout(600);
+      check(await p.locator('#builder .bp-order-list > li').count() === n0, `${tag} − on the card's back removes it`);
+      await p.locator('#builder .bp-shop .ux-tile-x').click(); await p.waitForTimeout(400);
+      check(await p.locator('#builder .bp-shop .ux-shop-tile[aria-pressed=true]').count() === 0, `${tag} ✕ unselects the planner card`); }
     if (desk) { await p.mouse.click(1430, 450); await p.waitForTimeout(400);
       check(await p.locator('#itemGrid .ux-shop-tile[aria-pressed=true]').count() === 0, `${tag} clicking off a card unselects it (Items)`); }
     if (!desk) {

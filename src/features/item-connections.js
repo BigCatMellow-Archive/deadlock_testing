@@ -120,11 +120,17 @@
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
       if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false;
         // Items page (owner decision 2026-12-14): no floating bar; the picked card carries Details and a ✕.
-        if(!host){const x=make('span','ux-tile-x','✕');x.setAttribute('aria-hidden','true');t.append(x);
-          t.querySelector('.ux-shop-back')?.append(make('span','ux-tile-details','Details ›'))}}
+        // Build planner too (owner request 2026-12-15): no bar there either. The back adds
+        // "+ Add to build" / "Remove" when the host offers a toggle.
+        {const x=make('span','ux-tile-x','✕');x.setAttribute('aria-hidden','true');t.append(x);
+          const back_=t.querySelector('.ux-shop-back');
+          const det=make('span','ux-tile-details','Details ›');
+          if(back_&&options.toggle){const inb=options.inBuild?.(name);const a=make('span','ux-tile-act'+(inb?' is-remove':''),inb?'−':'+');a.setAttribute('aria-hidden','true');a.title=inb?'Remove from build':'Add to build';
+            const row=make('span','ux-tile-row');row.append(a,det);back_.append(row)}
+          else back_?.append(det)}}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
-    panel=make('section','ux-rel-panel'+(host?'':' is-inline'));panel.setAttribute('aria-label','Connections for '+name);
+    panel=make('section','ux-rel-panel is-inline');panel.setAttribute('aria-label','Connections for '+name);
     const head=make('div','ux-rel-head');
     const title=make('h3','',name);
     const details=make('button','ux-rel-details','Details');details.type='button';details.addEventListener('click',()=>{if(typeof openItem==='function')openItem(name)});
@@ -150,10 +156,10 @@
   }
   // The picked card's own ✕ and Details (capture, so nothing else treats it as a card tap).
   document.addEventListener('click',e=>{
-    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t||t.dataset.itemTip!==selected)return;
-    const x=e.target.closest('.ux-tile-x'),d=e.target.closest('.ux-tile-details');if(!x&&!d)return;
+    const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile, .bp-shop .ux-shop-tile');if(!t||t.dataset.itemTip!==selected)return;
+    const x=e.target.closest('.ux-tile-x'),d=e.target.closest('.ux-tile-details'),a=e.target.closest('.ux-tile-act');if(!x&&!d&&!a)return;
     e.preventDefault();e.stopImmediatePropagation();
-    if(x){clear();t.focus()}else if(typeof openItem==='function')openItem(selected);
+    if(x){clear();t.focus()}else if(a)opts.toggle?.(selected);else if(typeof openItem==='function')openItem(selected);
   },true);
   document.addEventListener('click',e=>{
     const t=e.target instanceof Element&&e.target.closest('#itemGrid .ux-shop-tile');if(!t)return;
