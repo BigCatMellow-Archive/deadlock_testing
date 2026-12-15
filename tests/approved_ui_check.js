@@ -120,7 +120,7 @@ async function outlined(p, sel, tag, what) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
       await open('builder/wraith');
       const before = await p.locator('#builder .bp-order-list > li').count();
-      const t = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first(); const nm = await t.getAttribute('data-item-tip');
+      const t = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first(); const nm = await t.getAttribute('data-item-tip');
       await t.click({ button: 'right' }); await p.waitForTimeout(600);
       const after = await p.locator('#builder .bp-order-list > li').count();
       check(after === before + 1, `${tag} right-click adds ${nm} to the build (${before} -> ${after})`);
@@ -128,24 +128,24 @@ async function outlined(p, sel, tag, what) {
       check(blocked.length > 2 && blocked.every(Boolean), `${tag} browser right-click menu never opens on the Build planner (${blocked})`);
       // Firefox can hide contextmenu from pages: right-click must still add, once.
       await p.evaluate(() => window.addEventListener('contextmenu', e => e.stopImmediatePropagation(), true));
-      const t2 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      const t2 = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first();
       await t2.click({ button: 'right' }); await p.waitForTimeout(700);
       const after2 = await p.locator('#builder .bp-order-list > li').count();
       check(after2 === after + 1, `${tag} right-click adds without contextmenu (Firefox) (${after} -> ${after2})`);
-      const t3 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      const t3 = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first();
       const n3 = await t3.getAttribute('data-item-tip');
       await t3.click({ modifiers: ['Control'] }); await p.waitForTimeout(700);
       const after3 = await p.locator('#builder .bp-order-list > li').count();
       check(after3 === after2 + 1, `${tag} Ctrl+click adds to the build (${after2} -> ${after3})`);
-      const t4 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      const t4 = p.locator('#builder .bp-shop .ux-shop-tile:not(.is-in-build)').first();
       await t4.click(); await p.waitForTimeout(500);
       const after4 = await p.locator('#builder .bp-order-list > li').count();
       check(after4 === after3, `${tag} plain click only looks, never adds (${after3} -> ${after4})`);
       check(await p.locator('#builder .bp-builder').isHidden(), `${tag} no Build mode switch with a mouse`);
-      await p.locator(`#builder .bp-catalog .ux-shop-tile[data-item-tip="${n3}"]`).click({ button: 'right' }); await p.waitForTimeout(700);
+      await p.locator(`#builder .bp-shop .ux-shop-tile[data-item-tip="${n3}"]`).click({ button: 'right' }); await p.waitForTimeout(700);
       const after5 = await p.locator('#builder .bp-order-list > li').count();
       check(after5 === after4 - 1, `${tag} right-click on an item in the build removes it (${after4} -> ${after5})`);
-      await p.locator('#builder .bp-catalog .ux-shop-tile').first().click(); await p.waitForTimeout(400);
+      await p.locator('#builder .bp-shop .ux-shop-tile').first().click(); await p.waitForTimeout(400);
       await p.mouse.click(1430, 450); await p.waitForTimeout(400);
       check(await p.locator('#builder .ux-shop-tile.is-flipped, #builder .ux-focus').count() === 0, `${tag} clicking off a card unselects it (Build planner)`);
     }
@@ -197,7 +197,17 @@ async function outlined(p, sel, tag, what) {
     await needGrid(p, '#builder .bp-goals', `${tag} Build planner Shop for`, desk);
     const goals = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-goals .lab-need')].map(b => b.textContent.trim()));
     check(JSON.stringify(goals) === JSON.stringify(['All items', 'Damage', 'Abilities', 'Healing', 'Survival', 'Counters']), `${tag} planner keeps its own categories (${goals})`);
-    const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-catalog .ux-shop-tile').length);
+    // Approved 2026-12-15: suggested items are the same shop cards as the tiers, + in the corner, effect on the back, no extra text.
+    const sug = await p.evaluate(() => { const li = [...document.querySelectorAll('#builder .bp-sug-item')], shopT = document.querySelector('#builder .bp-shop .ux-shop-tile');
+      return { n: li.length, cards: li.every(l => l.querySelector('.ux-shop-tile .ux-shop-mat') && l.querySelector('.bp-sug-add')?.textContent === '+'),
+        text: li.some(l => /Pairs with|Counters /.test(l.innerText)), w: li[0] ? Math.abs(li[0].querySelector('.ux-shop-tile').getBoundingClientRect().width - shopT.getBoundingClientRect().width) : 99,
+        bg: li[0] ? getComputedStyle(li[0].querySelector('.ux-shop-name')).backgroundColor : '' }; });
+    check(sug.n > 0 && sug.cards && !sug.text && sug.w <= 3 && sug.bg !== 'rgba(0, 0, 0, 0)', `${tag} suggested items are tier-style cards with a + (${JSON.stringify(sug)})`);
+    if (sug.n) { await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
+      check(await p.locator('#builder .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
+      const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-sug-add').first().click(); await p.waitForTimeout(500);
+      check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} suggested + adds the item to the build`); }
+    const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-shop .ux-shop-tile').length);
     check(tiles >= 156, `${tag} Build planner shows all 156 shop items (${tiles})`);
 
     check(errs.length === 0, `${tag} no page errors ${errs.slice(0, 2).join(' | ')}`);

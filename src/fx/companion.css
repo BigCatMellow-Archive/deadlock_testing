@@ -2861,3 +2861,16 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 #builder .bp-goals.lab-needs{margin:8px 0 12px;padding:10px 0 12px;border-block:1px solid var(--lab-rule)}
 #builder .bp-goals.lab-needs .lab-need{border:1px solid var(--lab-rule);border-radius:3px;background:var(--surface,transparent);color:var(--fg)}
 #builder .bp-goals.lab-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+/* Build planner suggested items (owner request 2026-12-15): the same cards as the tiers below,
+   + in the top-right corner (mirrors the build's ×), effect on the back. No extra text. */
+:is(#profile,#builder) .bp-sug-list{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;padding:0;list-style:none}
+:is(#profile,#builder) .bp-sug-item{position:relative;width:var(--bp-sug-w,115px);min-width:0}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-sug-add{font-size:1.1rem!important;font-weight:800}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-mat{background:color-mix(in srgb,var(--ux-paint,var(--ux-color,#e9dfcb)) 12%,#171512)}
+:is(#profile,#builder) .bp-suggested{overflow:visible}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Orange"]{--ux-paint:#efa64a;--ux-color:var(--orange)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Green"]{--ux-paint:#82d5a0;--ux-color:var(--green)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Purple"]{--ux-paint:#b495ed;--ux-color:var(--purple)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-name{background:var(--ux-paint)}
+:is(#profile,#builder) .bp-sug-item .ux-shop-back{padding-top:22px!important}

@@ -520,22 +520,42 @@
       suggestions.replaceChildren();
       if (!picks.length) return;
       suggestions.append(node('h4','qb-title bp-suggested-title','Suggested items'));
-      const row = node('div','bp-chips');
+      // Suggested items are shop cards, like the tiers (owner request 2026-12-15): tap to turn the
+      // card over and read what it does, + in the corner adds it. The reason stays in the tooltip.
+      const row = node('ul','bp-sug-list');
       for (const {item,reason} of picks) {
-        const chip = node('button','bp-chip');
-        chip.type = 'button';
-        chip.dataset.color = item.color;
-        chip.setAttribute('aria-label','Add '+item.name+' to build. '+reason);
-        chip.innerHTML = itemArt(item);
-        const text = node('span','bp-chip-text');
-        text.append(node('strong','',item.name),node('small','',reason));
-        chip.append(text,node('span','bp-chip-add','+'));
-        chip.addEventListener('click',()=>{
+        const li = node('li','bp-sug-item');
+        const tile = ux.shopTile(item);
+        tile.removeAttribute('data-item-tip');
+        tile.title = reason;
+        tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
+        tile.addEventListener('click',()=>{
+          const show = !tile.classList.contains('is-flipped');
+          for (const other of row.querySelectorAll('.ux-shop-tile.is-flipped')) if (other!==tile) other.classList.remove('is-flipped');
+          if (show && !tile.querySelector('.ux-shop-back')) {
+            const back = node('span','ux-shop-back');
+            const fx = node('span','ux-shop-effect',item.effect||'');
+            if (fx.textContent.length>56) fx.classList.add('is-long');
+            back.append(fx);
+            if (item.tier<5) back.append(node('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
+            tile.querySelector('.ux-shop-mat').append(back);
+          }
+          tile.classList.toggle('is-flipped',show);
+          tile.setAttribute('aria-pressed',String(show));
+        });
+        const addOne = () => {
           toggleItem(item.name);
           connect(item.name,{flip:false});
-          suggestions.querySelector('.bp-chip')?.focus();
-        });
-        row.append(chip);
+          suggestions.querySelector('.bp-sug-add')?.focus();
+        };
+        tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOne(); });
+        const add = node('button','bp-remove bp-sug-add','+');
+        add.type = 'button';
+        add.title = 'Add '+item.name;
+        add.setAttribute('aria-label','Add '+item.name+' to build');
+        add.addEventListener('click',addOne);
+        li.append(tile,add);
+        row.append(li);
       }
       suggestions.append(row);
     }
