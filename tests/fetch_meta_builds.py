@@ -7,7 +7,7 @@ items to our item IDs and records the build name, last update and match count.
 The app reads the snapshot offline; nothing is fetched at run time.
 
 Usage (needs network access to api.deadlock-api.com):
-    python tests/fetch_meta_builds.py            # top 3 per hero
+    python tests/fetch_meta_builds.py            # top 5 per hero
     python tests/fetch_meta_builds.py --per-hero 2
 Then run python tests/build.py and python tests/check.py (see docs/update-game-data.md).
 """
@@ -48,7 +48,7 @@ def norm(name):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--per-hero", type=int, default=3)
+    parser.add_argument("--per-hero", type=int, default=5)
     args = parser.parse_args()
 
     heroes = json.loads((DATA / "heroes.json").read_text(encoding="utf-8"))
