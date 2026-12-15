@@ -82,13 +82,13 @@
     if (t?.closest('#builder,.bp-root') && !t.closest('input,textarea')) e.preventDefault();
   },true);
 
-  const goals = [
-    ['all','All items',null],
-    ['damage','Damage',/weapon damage|fire rate|bullet damage|headshot|precision|melee|spirit damage|shred/],
-    ['abilities','Abilities',/spirit|cooldown|charges|duration|ability|range/],
-    ['healing','Healing',/healing|regeneration|lifesteal|sustain|recovery/],
-    ['survival','Survival',/health|barrier|defense|armor|resistan|mobility|stamina|cleanse|survival/],
-    ['counters','Counters',null]
+  const goals = [ // [id, label, tag match, in-game icon]
+    ['all','All items',null,'nav-build'],
+    ['damage','Damage',/weapon damage|fire rate|bullet damage|headshot|precision|melee|spirit damage|shred/,'learn-bullet'],
+    ['abilities','Abilities',/spirit|cooldown|charges|duration|ability|range/,'learn-spirit'],
+    ['healing','Healing',/healing|regeneration|lifesteal|sustain|recovery/,'learn-heal'],
+    ['survival','Survival',/health|barrier|defense|armor|resistan|mobility|stamina|cleanse|survival/,'learn-health'],
+    ['counters','Counters',null,'shred']
   ];
   const styles = [['weapon','Weapon alternative'],['spirit','Spirit alternative'],['vitality','Defensive alternative']];
   const drafts = new Map();
@@ -347,7 +347,8 @@
     builder.append(node('span','bp-builder-box'),node('span','bp-builder-text','Build mode'));
     builder.title = 'On: tap items to add or remove them. Off: tap to see what an item does.';
     builder.hidden = mouse;
-    const group = node('div','ux-segments bp-goals');
+    // Same look as Filter by need (Items, Quick Buy); its own categories and behaviour (owner decision 2026-12-15).
+    const group = node('div','lab-needs bp-goals');
     group.setAttribute('role','group');
     group.setAttribute('aria-label','Build goal');
     const search = node('input','bp-search');
@@ -848,10 +849,14 @@
       drawShop();
       announce(saved.building ? 'Build mode on. Tap items to add or remove them.' : 'Build mode off. Tap items to see their connections.');
     });
-    for (const [id,label] of goals) {
+    group.append(node('span','lab-kicker','Shop for'));
+    for (const [id,label,,glyph] of goals) {
       const button = document.createElement('button');
       button.type = 'button';
+      button.className = 'lab-need';
       button.textContent = label;
+      const icon = window.CompanionNativeUI?.icon(glyph,'native-filter-glyph');
+      if (icon) button.prepend(icon);
       button.dataset.goal = id;
       button.addEventListener('click',()=>{saved.goal=id;drawShop()});
       group.append(button);

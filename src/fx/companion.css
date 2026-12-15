@@ -2767,19 +2767,20 @@ html.art-disabled .ux-mobile-nav .lab-mobile-search .lab-dock-glyph{display:none
 #builder .bp-link-item{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}
 #builder .bp-link-item .item-art{width:30px;height:30px;min-width:30px;margin:0}
 html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{display:none}
-/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14): one even row of caps boxes, bigger icon above the label. */
-#items .lab-needs{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
-#items .lab-needs>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
-#items .lab-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+/* Items "Filter by need" matches Quick Buy (owner request 2026-12-14); the Build planner's
+   "Shop for" row uses the same look but keeps its own categories (owner decision 2026-12-15): one even row of caps boxes, bigger icon above the label. */
+:is(#items .lab-needs,#builder .bp-goals.lab-needs){display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:stretch;gap:8px}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs)>.lab-kicker{grid-column:auto;align-self:center;margin:0 6px 0 0}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
   font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
-#items .lab-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+:is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
 @media(max-width:1050px){
-  #items .lab-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #items .lab-needs>.lab-kicker{grid-column:1/-1;margin:0}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs){grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs)>.lab-kicker{grid-column:1/-1;margin:0}
 }
 @media(max-width:480px){
-  #items .lab-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #items .lab-needs .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#items .lab-needs,#builder .bp-goals.lab-needs) .lab-need{min-height:76px;font-size:.8rem;padding:8px 6px}
 }
 /* Bigger chooser name plates (owner request 2026-12-14): desktop 3 per row at a taller plate;
    phone one plate per row, full width, so the logo and head both read at a glance. No search box. */
@@ -2856,3 +2857,7 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 #globalDialog .dialog-head .ux-icon-control{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px;flex:none;border:1px solid transparent;background:transparent;color:var(--fg);box-shadow:none;transform:none}
 @media(hover:hover){#globalDialog .dialog-head .ux-icon-control:hover{background:var(--surface2);border-color:var(--game-frame)}}
 #globalDialog .dialog-head .ux-icon-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Build planner "Shop for" row: same box look as Filter by need, sitting on its own row. */
+#builder .bp-goals.lab-needs{margin:8px 0 12px;padding:10px 0 12px;border-block:1px solid var(--lab-rule)}
+#builder .bp-goals.lab-needs .lab-need{border:1px solid var(--lab-rule);border-radius:3px;background:var(--surface,transparent);color:var(--fg)}
+#builder .bp-goals.lab-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}

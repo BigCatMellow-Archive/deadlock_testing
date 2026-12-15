@@ -193,6 +193,10 @@ async function outlined(p, sel, tag, what) {
     await p.keyboard.press('Escape');
 
     await open('builder/wraith');
+    // Approved 2026-12-15: planner "Shop for" row has the Filter by need look but keeps its own categories.
+    await needGrid(p, '#builder .bp-goals', `${tag} Build planner Shop for`, desk);
+    const goals = await p.evaluate(() => [...document.querySelectorAll('#builder .bp-goals .lab-need')].map(b => b.textContent.trim()));
+    check(JSON.stringify(goals) === JSON.stringify(['All items', 'Damage', 'Abilities', 'Healing', 'Survival', 'Counters']), `${tag} planner keeps its own categories (${goals})`);
     const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-catalog .ux-shop-tile').length);
     check(tiles >= 156, `${tag} Build planner shows all 156 shop items (${tiles})`);
 
