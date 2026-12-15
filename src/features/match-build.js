@@ -517,6 +517,71 @@
     return {id:'need-'+id, need:id, glyph, name:label, why:threat?.why || NEED_WHY[id] || label, answer, from};
   }
 
+  // Quick build sheet (owner request 2026-12-15): pick a style and what to counter, and it builds
+  // and saves a list. Saved builds are listed so you can switch to any of them. Reuses the shared
+  // dialog, the .ux-segments control and the Filter by need buttons.
+  const quickChoice = {};
+  function openQuickBuild(hero, owned, opener) {
+    const P = window.CompanionBuildPlanner, ux = window.CompanionUX, T = window.CompanionThreats;
+    const pick = quickChoice[hero.id] ||= {style:'balanced', needs:[]};
+    ux.modal('quickbuild','Quick build',(body,footer,d) => {
+      const section = (title, ...kids) => { const s = node('section','qb-quick-part'); s.append(node('h3','lab-kicker',title),...kids); body.append(s); return s; };
+      const styles = node('div','ux-segments qb-quick-style');
+      styles.setAttribute('role','group'); styles.setAttribute('aria-label','Play for');
+      for (const [id,label] of P.QUICK_STYLES) {
+        const b = button(label,() => { pick.style = id; for (const x of styles.children) x.setAttribute('aria-pressed',String(x.dataset.value === id)); });
+        b.dataset.value = id; b.setAttribute('aria-pressed',String(pick.style === id)); styles.append(b);
+      }
+      section('Play for',styles);
+      const needs = node('div','lab-needs qb-quick-needs');
+      needs.setAttribute('role','group'); needs.setAttribute('aria-label','Counter');
+      for (const [id,label,glyph] of ux.needs) {
+        const b = ux.needButton(id,label,glyph,() => {
+          pick.needs = pick.needs.includes(id) ? pick.needs.filter(x => x !== id) : [...pick.needs,id];
+          b.setAttribute('aria-pressed',String(pick.needs.includes(id)));
+        });
+        b.setAttribute('aria-pressed',String(pick.needs.includes(id)));
+        needs.append(b);
+      }
+      const counter = section('Counter',needs);
+      const team = T?.team || [];
+      if (team.length) {
+        const vs = node('p','qb-quick-vs');
+        vs.append(node('span','','Enemies'));
+        team.forEach(id => { const f = T.face?.(id,'lab-im-face'); if (f) vs.append(f); });
+        counter.append(vs);
+      }
+      const builds = P.builds(hero.id);
+      if (builds.length) {
+        const list = node('ul','qb-quick-builds');
+        for (const build of builds) {
+          const li = node('li','');
+          const text = node('span','qb-quick-name');
+          text.append(node('strong','',build.name),node('small','',build.items.length+' items'));
+          li.append(text,command('Use',() => use(build.items,build.name),'','Use '+build.name));
+          list.append(li);
+        }
+        section('Your builds',list);
+      }
+      // Switching Quick Buy always offers Undo, so trying a build is safe mid-match.
+      function use(items,name) {
+        const before = window.CompanionQuickBuy.plan(hero);
+        window.CompanionQuickBuy.save(hero,items); d.close();
+        window.dcToast?.({title:'Using '+name,action:{label:'Undo',run:() => window.CompanionQuickBuy.save(hero,before)}});
+      }
+      const make = () => {
+        const {items} = P.quickBuild(hero,{style:pick.style,needs:pick.needs,owned:[...owned]});
+        const name = P.quickName(pick.style,pick.needs,team);
+        P.saveBuild(hero.id,name,items);
+        return {items,name};
+      };
+      footer.append(
+        command('Cancel',() => d.close()),
+        command('Save only',() => { const {name} = make(); d.close(); window.dcToast?.({title:'Saved '+name}); }),
+        command('Save and use',() => { const {items,name} = make(); use(items,name); },'','',true));
+    },opener);
+  }
+
   function renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach}) {
     const rerender = key => render(key);
     const threats = window.CompanionThreats;
@@ -532,6 +597,10 @@
     const enemies = node('div','lab-im-enemies');
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
     if (threats?.enemyPicker) enemies.append(threats.enemyPicker(() => render()));
+    if (window.CompanionBuildPlanner?.quickBuild && window.CompanionUX?.modal) {
+      const quick = focusControl(command('Quick build',() => openQuickBuild(hero,owned,quick),'lab-im-quick','Make a Quick Buy list for this match'),'quick');
+      enemies.append(quick);
+    }
     view.append(enemies);
     const ux = window.CompanionUX;
     if (ux?.needs && ux.needButton) {

@@ -2884,3 +2884,31 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:auto repeat(8,minmax(0,1fr))}
 @media(max-width:1050px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Quick build sheet (owner request 2026-12-15): shared dialog, .ux-segments, Filter by need grid. */
+#ux-quickbuild .qb-quick-part{margin:0 0 16px}
+#ux-quickbuild .qb-quick-part>.lab-kicker{display:block;margin:0 0 8px}
+#ux-quickbuild .qb-quick-style{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#ux-quickbuild .qb-quick-style button{min-height:48px;font:800 .85rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+#ux-quickbuild .qb-quick-needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0}
+#ux-quickbuild .qb-quick-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--lab-rule);border-radius:3px}
+#ux-quickbuild .qb-quick-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+#ux-quickbuild .qb-quick-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .qb-quick-vs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0;font:750 .78rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:34px;height:34px}
+#ux-quickbuild .qb-quick-builds{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#ux-quickbuild .qb-quick-builds li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--lab-rule)}
+#ux-quickbuild .qb-quick-name{display:grid;flex:1;min-width:0}
+#ux-quickbuild .qb-quick-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ux-quickbuild .qb-quick-name small{color:var(--muted)}
+@media(max-width:560px){#ux-quickbuild .qb-quick-style,#ux-quickbuild .qb-quick-needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{margin-inline-start:auto}
+/* Enemies in the sheet: the same outlined minimap heads as Quick Buy's enemy row (owner rule). */
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:36px;height:36px;display:inline-grid;place-items:center;border:0;background:none;overflow:visible}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art{width:100%;height:100%;min-height:0;margin:0;border:0!important;background:none!important;box-shadow:none!important}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art:has(img.ready) .art-fallback{display:none}
+#ux-quickbuild .qb-quick-vs .lab-im-face img{width:100%;height:100%;object-fit:contain!important;filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000)}
+#ux-quickbuild [data-qb-primary]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .ux-dialog-footer .qb-command{min-height:44px}
+@media(max-width:560px){#ux-quickbuild .ux-dialog-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ux-quickbuild .ux-dialog-footer [data-qb-primary]{grid-column:1/-1;order:-1}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{min-height:44px;padding-inline:14px}

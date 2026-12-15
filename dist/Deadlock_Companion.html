@@ -3423,6 +3423,34 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:auto repeat(8,minmax(0,1fr))}
 @media(max-width:1050px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){:is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Quick build sheet (owner request 2026-12-15): shared dialog, .ux-segments, Filter by need grid. */
+#ux-quickbuild .qb-quick-part{margin:0 0 16px}
+#ux-quickbuild .qb-quick-part>.lab-kicker{display:block;margin:0 0 8px}
+#ux-quickbuild .qb-quick-style{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#ux-quickbuild .qb-quick-style button{min-height:48px;font:800 .85rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase}
+#ux-quickbuild .qb-quick-needs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0}
+#ux-quickbuild .qb-quick-needs .lab-need{width:100%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-height:72px;padding:8px 6px;text-align:center;white-space:normal;
+  font:750 .78rem/1.1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--lab-rule);border-radius:3px}
+#ux-quickbuild .qb-quick-needs .lab-need .native-filter-glyph{width:28px;height:28px;flex:none}
+#ux-quickbuild .qb-quick-needs .lab-need[aria-pressed=true]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .qb-quick-vs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0 0;font:750 .78rem/1 var(--game-head,system-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:34px;height:34px}
+#ux-quickbuild .qb-quick-builds{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+#ux-quickbuild .qb-quick-builds li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--lab-rule)}
+#ux-quickbuild .qb-quick-name{display:grid;flex:1;min-width:0}
+#ux-quickbuild .qb-quick-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ux-quickbuild .qb-quick-name small{color:var(--muted)}
+@media(max-width:560px){#ux-quickbuild .qb-quick-style,#ux-quickbuild .qb-quick-needs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{margin-inline-start:auto}
+/* Enemies in the sheet: the same outlined minimap heads as Quick Buy's enemy row (owner rule). */
+#ux-quickbuild .qb-quick-vs .lab-im-face{width:36px;height:36px;display:inline-grid;place-items:center;border:0;background:none;overflow:visible}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art{width:100%;height:100%;min-height:0;margin:0;border:0!important;background:none!important;box-shadow:none!important}
+#ux-quickbuild .qb-quick-vs .lab-im-face .hero-art:has(img.ready) .art-fallback{display:none}
+#ux-quickbuild .qb-quick-vs .lab-im-face img{width:100%;height:100%;object-fit:contain!important;filter:drop-shadow(1.2px 0 0 #000) drop-shadow(-1.2px 0 0 #000) drop-shadow(0 1.2px 0 #000) drop-shadow(0 -1.2px 0 #000)}
+#ux-quickbuild [data-qb-primary]{background:var(--game-active);color:var(--game-active-text);border-color:var(--game-active)}
+#ux-quickbuild .ux-dialog-footer .qb-command{min-height:44px}
+@media(max-width:560px){#ux-quickbuild .ux-dialog-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ux-quickbuild .ux-dialog-footer [data-qb-primary]{grid-column:1/-1;order:-1}}
+:is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{min-height:44px;padding-inline:14px}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -10435,7 +10463,54 @@ window.CompanionQuickBuyData = {
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
     drafts.clear();
   }
-  window.CompanionBuildPlanner = {render, backup, restore};
+  // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
+  // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
+  // chosen needs and the enemy team's top threats, keeps what's bought, and orders by tier.
+  // Every quick build is saved as a named build, so the current Quick Buy is never lost.
+  const QUICK_STYLES = [['balanced','Balanced',null],['weapon','Damage','Orange'],['spirit','Abilities','Purple'],['vitality','Survival','Green']];
+  const QUICK_SIZE = 14;
+  function quickBuild(hero, {style = 'balanced', needs = [], owned = []} = {}) {
+    const ux = window.CompanionUX, T = window.CompanionThreats;
+    const have = new Set(owned.filter(name => I.has(name)));
+    const guide = unique(hero.stages.flatMap(stage => stage.items)).filter(name => I.has(name));
+    const color = QUICK_STYLES.find(([id]) => id === style)?.[2] || null;
+    const alt = color && typeof altBuild === 'function' ? altBuild(hero, style).flatMap(stage => stage.items).filter(name => I.has(name)) : [];
+    const known = new Set([...guide, ...alt]);
+    const picks = new Map(); // name -> priority (lower sorts first inside a tier)
+    const add = (name, pri) => { if (name && I.has(name) && !picks.has(name)) picks.set(name, pri); };
+    owned.forEach(name => add(name, 0));
+    const counters = [];
+    // A need's item leans to the chosen style's colour, or the hero's main colour when balanced.
+    const ratio = typeof buildRatio === 'function' ? buildRatio(hero, color ? style : 'hybrid') : hero.ratio || [1,1,1];
+    const lean = color || ['Orange','Green','Purple'][ratio.indexOf(Math.max(...ratio))];
+    for (const id of needs) {
+      const match = catalog().filter(item => !have.has(item.name) && ux?.shopMatches?.(item, {purpose: id}))
+        .sort((a, b) => Number(known.has(b.name)) - Number(known.has(a.name)) || Number(b.color === lean) - Number(a.color === lean) || Number(a.tier > 3) - Number(b.tier > 3) || a.tier - b.tier || a.name.localeCompare(b.name))[0];
+      if (match) { add(match.name, 1); counters.push(match.name); }
+    }
+    for (const row of (T?.ranked?.(have) || []).filter(r => !r.handled).slice(0, 2)) { add(row.answer, 1); counters.push(row.answer); }
+    const fill = color
+      ? [...guide.filter(name => I.get(name).color === color), ...alt.filter(name => I.get(name).color === color), ...guide, ...alt]
+      : guide;
+    for (const name of fill) { if (picks.size >= Math.max(QUICK_SIZE, have.size + counters.length)) break; add(name, I.get(name).color === color ? 2 : 3); }
+    const tier = name => I.get(name)?.tier || 9;
+    const items = [...picks.keys()].sort((a, b) => tier(a) - tier(b) || picks.get(a) - picks.get(b));
+    return {items, counters: unique(counters)};
+  }
+  function quickName(style, needs, enemies) {
+    const parts = [QUICK_STYLES.find(([id]) => id === style)?.[1] || 'Balanced'];
+    const needLabels = needs.map(id => window.CompanionUX?.needs?.find(n => n[0] === id)?.[1]).filter(Boolean);
+    if (needLabels.length) parts.push(needLabels.join(', '));
+    if (enemies.length) parts.push('vs ' + enemies.map(id => H.get(id)?.name).filter(Boolean).join(', '));
+    const name = 'Quick: ' + parts.join(' · ');
+    return name.length > 40 ? name.slice(0, 39) + '…' : name;
+  }
+  function saveBuild(heroId, label, list) {
+    const builds = savedBuilds(heroId);
+    const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
+    persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+  }
+  window.CompanionBuildPlanner = {render, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, QUICK_STYLES};
 })();
 
 </script>
@@ -10959,6 +11034,71 @@ window.CompanionQuickBuyData = {
     return {id:'need-'+id, need:id, glyph, name:label, why:threat?.why || NEED_WHY[id] || label, answer, from};
   }
 
+  // Quick build sheet (owner request 2026-12-15): pick a style and what to counter, and it builds
+  // and saves a list. Saved builds are listed so you can switch to any of them. Reuses the shared
+  // dialog, the .ux-segments control and the Filter by need buttons.
+  const quickChoice = {};
+  function openQuickBuild(hero, owned, opener) {
+    const P = window.CompanionBuildPlanner, ux = window.CompanionUX, T = window.CompanionThreats;
+    const pick = quickChoice[hero.id] ||= {style:'balanced', needs:[]};
+    ux.modal('quickbuild','Quick build',(body,footer,d) => {
+      const section = (title, ...kids) => { const s = node('section','qb-quick-part'); s.append(node('h3','lab-kicker',title),...kids); body.append(s); return s; };
+      const styles = node('div','ux-segments qb-quick-style');
+      styles.setAttribute('role','group'); styles.setAttribute('aria-label','Play for');
+      for (const [id,label] of P.QUICK_STYLES) {
+        const b = button(label,() => { pick.style = id; for (const x of styles.children) x.setAttribute('aria-pressed',String(x.dataset.value === id)); });
+        b.dataset.value = id; b.setAttribute('aria-pressed',String(pick.style === id)); styles.append(b);
+      }
+      section('Play for',styles);
+      const needs = node('div','lab-needs qb-quick-needs');
+      needs.setAttribute('role','group'); needs.setAttribute('aria-label','Counter');
+      for (const [id,label,glyph] of ux.needs) {
+        const b = ux.needButton(id,label,glyph,() => {
+          pick.needs = pick.needs.includes(id) ? pick.needs.filter(x => x !== id) : [...pick.needs,id];
+          b.setAttribute('aria-pressed',String(pick.needs.includes(id)));
+        });
+        b.setAttribute('aria-pressed',String(pick.needs.includes(id)));
+        needs.append(b);
+      }
+      const counter = section('Counter',needs);
+      const team = T?.team || [];
+      if (team.length) {
+        const vs = node('p','qb-quick-vs');
+        vs.append(node('span','','Enemies'));
+        team.forEach(id => { const f = T.face?.(id,'lab-im-face'); if (f) vs.append(f); });
+        counter.append(vs);
+      }
+      const builds = P.builds(hero.id);
+      if (builds.length) {
+        const list = node('ul','qb-quick-builds');
+        for (const build of builds) {
+          const li = node('li','');
+          const text = node('span','qb-quick-name');
+          text.append(node('strong','',build.name),node('small','',build.items.length+' items'));
+          li.append(text,command('Use',() => use(build.items,build.name),'','Use '+build.name));
+          list.append(li);
+        }
+        section('Your builds',list);
+      }
+      // Switching Quick Buy always offers Undo, so trying a build is safe mid-match.
+      function use(items,name) {
+        const before = window.CompanionQuickBuy.plan(hero);
+        window.CompanionQuickBuy.save(hero,items); d.close();
+        window.dcToast?.({title:'Using '+name,action:{label:'Undo',run:() => window.CompanionQuickBuy.save(hero,before)}});
+      }
+      const make = () => {
+        const {items} = P.quickBuild(hero,{style:pick.style,needs:pick.needs,owned:[...owned]});
+        const name = P.quickName(pick.style,pick.needs,team);
+        P.saveBuild(hero.id,name,items);
+        return {items,name};
+      };
+      footer.append(
+        command('Cancel',() => d.close()),
+        command('Save only',() => { const {name} = make(); d.close(); window.dcToast?.({title:'Saved '+name}); }),
+        command('Save and use',() => { const {items,name} = make(); use(items,name); },'','',true));
+    },opener);
+  }
+
   function renderMatch({hero,stages,plan,marked,owned,pending,openPanels,modes,approach}) {
     const rerender = key => render(key);
     const threats = window.CompanionThreats;
@@ -10974,6 +11114,10 @@ window.CompanionQuickBuyData = {
     const enemies = node('div','lab-im-enemies');
     enemies.append(node('span','lab-kicker lab-im-enemy-label','Enemies'));
     if (threats?.enemyPicker) enemies.append(threats.enemyPicker(() => render()));
+    if (window.CompanionBuildPlanner?.quickBuild && window.CompanionUX?.modal) {
+      const quick = focusControl(command('Quick build',() => openQuickBuild(hero,owned,quick),'lab-im-quick','Make a Quick Buy list for this match'),'quick');
+      enemies.append(quick);
+    }
     view.append(enemies);
     const ux = window.CompanionUX;
     if (ux?.needs && ux.needButton) {
@@ -11682,6 +11826,7 @@ window.CompanionQuickBuyData = {
   // Shared "Filter by need" buttons: the Items page and Quick Buy use the same list and control.
   ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health'],['damage','More damage','fire'],['shred','Kill tanks','shred']];
   ux.shopMatches=shopMatches;
+  ux.modal=modal; // shared dialog (same head, ✕ and footer as every other sheet)
   ux.needButton=(id,label,glyph,action)=>{
     const b=button(label,action,'lab-need');
     b.dataset.purpose=id;

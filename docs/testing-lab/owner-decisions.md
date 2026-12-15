@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-15 | Quick Buy: Quick build | "Quick build" button by Enemies opens the shared dialog: Play for (Balanced/Damage/Abilities/Survival segments), Counter (Filter by need buttons, multi-pick) with outlined enemy heads, Your builds list. Every quick build is saved as a named build (also in Build planner "Start from…"); Save and use replaces Quick Buy with Undo. Meta presets wait on the deadlock-api host | (pending) |
 | 2026-12-15 | Filter by need (Items + Quick Buy) | Eight needs: adds More damage (gun + spirit damage, fire rate) and Kill tanks (resistance shred). One row on desktop, 4 per row on tablets, 2 on phones | bf106b0 |
 | 2026-12-15 | Build planner selection | No selection bar (name / Details / Show / ✕ / Remove), same as Items. The picked card's back shows "Details ›" only (no +, owner correction 2026-12-15); ✕ in the corner unselects. Bar stays for screen readers only | 96e7e55 |
 | 2026-12-15 | Build planner suggested items | The + shows only on the front of the card, not on the flipped back | ac6dad2 |

@@ -203,6 +203,31 @@ async function outlined(p, sel, tag, what) {
     if (sd) check(!sd.hint && sd.x, `${tag} search has no hint line and a ✕ close (${JSON.stringify(sd)})`);
     await p.keyboard.press('Escape');
 
+    // Approved 2026-12-15: Quick build in Quick Buy — shared dialog, Play for segments, Counter need grid,
+    // outlined enemy heads; every result is saved as a named build; Save and use offers Undo.
+    await open('hero/wraith/builds');
+    const qbBtn = p.locator('#profile .lab-im-quick');
+    check(await qbBtn.count() === 1, `${tag} Quick Buy has a Quick build button`);
+    if (await qbBtn.count()) {
+      await qbBtn.click(); await p.waitForSelector('#ux-quickbuild[open]', { timeout: 5000 }).catch(() => {});
+      const qs = await p.evaluate(() => { const d = document.getElementById('ux-quickbuild');
+        return { open: !!d?.open, seg: d?.querySelectorAll('.ux-segments button').length || 0, faces: d?.querySelectorAll('.qb-quick-vs img').length || 0 }; });
+      check(qs.open && qs.seg === 4, `${tag} Quick build uses the shared dialog with Play for segments (${JSON.stringify(qs)})`);
+      check(qs.faces > 0, `${tag} Quick build shows enemy heads`);
+      if (qs.faces) await outlined(p, '#ux-quickbuild .qb-quick-vs img', tag, 'Quick build enemy faces');
+      await needGrid(p, '#ux-quickbuild .qb-quick-needs', `${tag} Quick build Counter`, false);
+      await p.locator('#ux-quickbuild .lab-need', { hasText: 'Kill tanks' }).click();
+      const prev = await p.evaluate(() => JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith'))));
+      await p.locator('#ux-quickbuild button', { hasText: 'Save and use' }).click(); await p.waitForTimeout(500);
+      const after = await p.evaluate(() => { const b = window.CompanionBuildPlanner.builds('wraith')[0];
+        return { name: b?.name || '', same: JSON.stringify(b?.items) === JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith'))) }; });
+      check(/^Quick: .*Kill tanks/.test(after.name) && after.same, `${tag} Save and use saves a named build and sets Quick Buy (${JSON.stringify(after)})`);
+      const undo = p.locator('.dc-toast button, [class*=toast] button', { hasText: 'Undo' }).first();
+      if (await undo.count()) { await undo.click(); await p.waitForTimeout(400);
+        check(await p.evaluate(() => JSON.stringify(window.CompanionQuickBuy.plan(heroes.find(h => h.id === 'wraith')))) === prev, `${tag} Undo restores the previous Quick Buy`); }
+      else check(false, `${tag} Save and use offers Undo`);
+    }
+
     await open('builder/wraith');
     // Approved 2026-12-15: planner "Shop for" row has the Filter by need look but keeps its own categories.
     await needGrid(p, '#builder .bp-goals', `${tag} Build planner Shop for`, desk);

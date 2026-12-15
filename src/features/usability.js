@@ -136,6 +136,7 @@
   // Shared "Filter by need" buttons: the Items page and Quick Buy use the same list and control.
   ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health'],['damage','More damage','fire'],['shred','Kill tanks','shred']];
   ux.shopMatches=shopMatches;
+  ux.modal=modal; // shared dialog (same head, ✕ and footer as every other sheet)
   ux.needButton=(id,label,glyph,action)=>{
     const b=button(label,action,'lab-need');
     b.dataset.purpose=id;

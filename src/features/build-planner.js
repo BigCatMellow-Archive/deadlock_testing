@@ -913,5 +913,52 @@
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
     drafts.clear();
   }
-  window.CompanionBuildPlanner = {render, backup, restore};
+  // ---- Quick build (owner request 2026-12-15): Quick Buy's one-sheet build maker.
+  // Starts from the hero's guide build, leans it toward the chosen style, slots in items for the
+  // chosen needs and the enemy team's top threats, keeps what's bought, and orders by tier.
+  // Every quick build is saved as a named build, so the current Quick Buy is never lost.
+  const QUICK_STYLES = [['balanced','Balanced',null],['weapon','Damage','Orange'],['spirit','Abilities','Purple'],['vitality','Survival','Green']];
+  const QUICK_SIZE = 14;
+  function quickBuild(hero, {style = 'balanced', needs = [], owned = []} = {}) {
+    const ux = window.CompanionUX, T = window.CompanionThreats;
+    const have = new Set(owned.filter(name => I.has(name)));
+    const guide = unique(hero.stages.flatMap(stage => stage.items)).filter(name => I.has(name));
+    const color = QUICK_STYLES.find(([id]) => id === style)?.[2] || null;
+    const alt = color && typeof altBuild === 'function' ? altBuild(hero, style).flatMap(stage => stage.items).filter(name => I.has(name)) : [];
+    const known = new Set([...guide, ...alt]);
+    const picks = new Map(); // name -> priority (lower sorts first inside a tier)
+    const add = (name, pri) => { if (name && I.has(name) && !picks.has(name)) picks.set(name, pri); };
+    owned.forEach(name => add(name, 0));
+    const counters = [];
+    // A need's item leans to the chosen style's colour, or the hero's main colour when balanced.
+    const ratio = typeof buildRatio === 'function' ? buildRatio(hero, color ? style : 'hybrid') : hero.ratio || [1,1,1];
+    const lean = color || ['Orange','Green','Purple'][ratio.indexOf(Math.max(...ratio))];
+    for (const id of needs) {
+      const match = catalog().filter(item => !have.has(item.name) && ux?.shopMatches?.(item, {purpose: id}))
+        .sort((a, b) => Number(known.has(b.name)) - Number(known.has(a.name)) || Number(b.color === lean) - Number(a.color === lean) || Number(a.tier > 3) - Number(b.tier > 3) || a.tier - b.tier || a.name.localeCompare(b.name))[0];
+      if (match) { add(match.name, 1); counters.push(match.name); }
+    }
+    for (const row of (T?.ranked?.(have) || []).filter(r => !r.handled).slice(0, 2)) { add(row.answer, 1); counters.push(row.answer); }
+    const fill = color
+      ? [...guide.filter(name => I.get(name).color === color), ...alt.filter(name => I.get(name).color === color), ...guide, ...alt]
+      : guide;
+    for (const name of fill) { if (picks.size >= Math.max(QUICK_SIZE, have.size + counters.length)) break; add(name, I.get(name).color === color ? 2 : 3); }
+    const tier = name => I.get(name)?.tier || 9;
+    const items = [...picks.keys()].sort((a, b) => tier(a) - tier(b) || picks.get(a) - picks.get(b));
+    return {items, counters: unique(counters)};
+  }
+  function quickName(style, needs, enemies) {
+    const parts = [QUICK_STYLES.find(([id]) => id === style)?.[1] || 'Balanced'];
+    const needLabels = needs.map(id => window.CompanionUX?.needs?.find(n => n[0] === id)?.[1]).filter(Boolean);
+    if (needLabels.length) parts.push(needLabels.join(', '));
+    if (enemies.length) parts.push('vs ' + enemies.map(id => H.get(id)?.name).filter(Boolean).join(', '));
+    const name = 'Quick: ' + parts.join(' · ');
+    return name.length > 40 ? name.slice(0, 39) + '…' : name;
+  }
+  function saveBuild(heroId, label, list) {
+    const builds = savedBuilds(heroId);
+    const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
+    persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
+  }
+  window.CompanionBuildPlanner = {render, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, QUICK_STYLES};
 })();
