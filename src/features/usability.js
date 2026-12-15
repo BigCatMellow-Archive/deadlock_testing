@@ -126,7 +126,7 @@
     d.append(head,body,footer);
     d.onclose=()=>{if(opener?.isConnected&&!opener.closest('[hidden]'))opener.focus({preventScroll:true})};
     build(body,footer,d);
-    const hint=el('span','ux-escape-hint');hint.setAttribute('aria-hidden','true');hint.append(el('kbd','','ESC'),el('span','','Back'));footer.prepend(hint);
+    
     d.showModal();(body.querySelector('input[type="search"]')||close).focus({preventScroll:true});artRefresh();
     return d;
   }
@@ -166,12 +166,12 @@
       body.append(el('h3','','Artwork and offline use'));
       const art=el('div','ux-setting-actions');art.append(button('Reload artwork',()=>byId('artRetry').click()),button('Save offline copy',()=>byId('artPack').click()));body.append(art);
       const artStatus=el('p','muted small',byId('artStatus').textContent);body.append(artStatus);
-      body.append(el('h3','','Your saved data'),el('p','muted small','Backup includes favorites, playtests, theme, match ownership, artwork and explanations. Older backups remain supported.'));
+      body.append(el('h3','','Your saved data'));
       const data=el('div','ux-setting-actions');data.append(button('Export backup',()=>byId('exportData').click()),button('Import backup',()=>byId('importData').click()));body.append(data);
-      const status=el('p','muted small',byId('storageStatus').textContent);status.setAttribute('role','status');body.append(status);
-      const obs=new MutationObserver(()=>{artStatus.textContent=byId('artStatus').textContent;status.textContent=byId('storageStatus').textContent});
+      const status=el('p','muted small',byId('storageStatus').textContent);status.setAttribute('role','status');const okStatus=()=>{status.hidden=/^Saved locally/.test(status.textContent)};okStatus();body.append(status);
+      const obs=new MutationObserver(()=>{artStatus.textContent=byId('artStatus').textContent;status.textContent=byId('storageStatus').textContent;okStatus()});
       [byId('artStatus'),byId('storageStatus')].forEach(n=>obs.observe(n,{childList:true,subtree:true,characterData:true}));d.addEventListener('close',()=>obs.disconnect(),{once:true});
-      body.append(el('p','muted small','Unofficial personal-use fan companion. Reference snapshot: December 7, 2026. Motion follows your system preference.'));
+      body.append(el('p','muted small','Unofficial personal-use fan companion. Reference snapshot: December 7, 2026.'));
       const sources=el('div','ux-setting-actions');for(const [name,url] of [['Valve / Steam','https://store.steampowered.com/app/1422450/Deadlock/'],['Deadlock API','https://deadlock-api.com/'],['Deadlock Open Assets','https://0xthiagoamaral.github.io/deadlock-open-assets/']]){const a=el('a','',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';sources.append(a)}body.append(sources);
       footer.append(button('Done',()=>d.close(),'primary'));
     },opener)
@@ -412,7 +412,7 @@
       }
       const syncColor=group('Category',itemColorOptions,()=>color,v=>color=v);
       const syncTier=group('Tier',itemTierOptions,()=>tier,v=>tier=v,tierAvailable);
-      body.append(el('p','muted small','Dimmed options have no matching items in the selected category and tier. Changing an upper filter clears incompatible choices below it.'));
+      
       const syncPurpose=group('Build purpose',shopPurposeOptions.map(([id,label])=>[id,label]),()=>purpose,v=>purpose=v,purposeAvailable);
       function syncFilters(){
         if(!tierAvailable(tier))tier='';
@@ -538,7 +538,6 @@
     if(lastQuery!==q){lastQuery=q;expanded=new Set()}
     searchRoot.replaceChildren();
     if(!raw){
-      searchRoot.append(el('p','muted','Search heroes, items, abilities, guide chapters or glossary terms.'));
       if(state.recentSearches?.length){
         const recent=el('div','ux-chip-row');recent.append(el('strong','','Recent searches'));
         for(const term of state.recentSearches)recent.append(button(term,()=>{searchInput.value=term;ux.search();searchInput.focus()}));
@@ -695,7 +694,7 @@
   // A toast belongs to the page it came from.
   let toastPage=location.hash.split('/').slice(0,2).join('/');
   window.addEventListener('hashchange',()=>{const p=location.hash.split('/').slice(0,2).join('/');if(p!==toastPage)document.querySelectorAll('.fx-toasts > *').forEach(t=>t.remove());toastPage=p});
-  {const tr=byId('tracker'),h1=tr?.querySelector(':scope > h1'),eb=tr?.querySelector(':scope > .eyebrow');if(h1&&h1.textContent.trim()==='Find your favorite'){h1.textContent='Playtests';if(eb)eb.textContent='Find your favorite hero'}}
+  {const tr=byId('tracker'),h1=tr?.querySelector(':scope > h1'),eb=tr?.querySelector(':scope > .eyebrow');if(h1&&h1.textContent.trim()==='Find your favorite'){const mark=h1.querySelector('[data-fx="scene-title"]');h1.textContent='Playtests';if(mark)h1.prepend(mark);if(eb)eb.textContent='Find your favorite hero'}}
   window.CompanionUX=ux;
   // Retire the manual draft form from the enhanced UI. Keep the source-owned
   // core markup dormant so the standalone fallback and shared scoring stay intact.

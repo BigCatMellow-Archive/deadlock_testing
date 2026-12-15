@@ -317,6 +317,8 @@
       }
       against.append(line);
     }
+    // An empty card is just a heading with nothing under it; show each once it has something to say.
+    needs.hidden = needs.children.length < 2; against.hidden = against.children.length < 2;
     notes.append(needs, against);
     p.append(...head, board, notes, banRow);
     if (typeof artRefresh === 'function') artRefresh();

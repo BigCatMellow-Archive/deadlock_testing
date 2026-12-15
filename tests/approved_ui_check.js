@@ -96,7 +96,10 @@ async function outlined(p, sel, tag, what) {
       await open(r);
       const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
       check(sw && sw.length >= 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
+      // Approved 2026-12-15: the three-way switch is the same width everywhere (hero tab included).
+      if (/items|builder|builds/.test(r)) { const sw3 = await p.evaluate(() => Math.round(document.querySelector('.page:not([hidden]) .lab-items-switch').getBoundingClientRect().width)); (globalThis.SW3 ||= {})[tag + r] = sw3; }
     }
+    { const v = Object.entries(globalThis.SW3 || {}).filter(([k]) => k.startsWith(tag)).map(x => x[1]); check(v.length === 3 && Math.max(...v) - Math.min(...v) <= (desk ? 2 : 30) /* phone: fills its panel */, `${tag} Explore/Build/Quick Buy switch same width on all three (${v})`); }
     await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
     check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
     // Approved 2026-12-14: picking an item on Items shows Details and ✕ on the card itself, no floating bar.
@@ -161,6 +164,31 @@ async function outlined(p, sel, tag, what) {
       await p.keyboard.press('Escape');
     }
     await open('team'); await outlined(p, '#team .tb-face.is-mini img', tag, 'Team inline faces');
+
+    // Approved 2026-12-15: hero header is one component — same size portrait, name and banner on every hero tab.
+    const head = async r => { await open(r); return p.evaluate(() => { const h = document.querySelector('#profile .profile-head'), a = h?.querySelector(':scope > .hero-art.large');
+      return { h: Math.round(h?.getBoundingClientRect().height || 0), art: Math.round(a?.getBoundingClientRect().width || 0) }; }); };
+    const ha = await head('hero/wraith/abilities'), hb = await head('hero/wraith/builds');
+    check(ha.art > 0 && Math.abs(ha.art - hb.art) <= 2 && Math.abs(ha.h - hb.h) <= 4, `${tag} hero header matches on Abilities and Quick Buy (${JSON.stringify([ha, hb])})`);
+    // Approved 2026-12-15: every page title has the same font, weight and emblem.
+    const titles = [];
+    for (const r of ['heroes', 'items', 'compare', 'team', 'builder', 'tracker', 'learn']) {
+      await open(r);
+      titles.push(await p.evaluate(r => { const h = document.querySelector('.page:not([hidden]) h1'), s = getComputedStyle(h);
+        return { r, f: s.fontFamily.split(',')[0], w: s.fontWeight, fs: s.fontSize, mark: !!h.querySelector('[data-fx="scene-title"]') }; }, r));
+    }
+    const t0 = titles[0];
+    check(titles.every(t => t.f === t0.f && t.w === t0.w && t.fs === t0.fs), `${tag} page titles share one style (${titles.filter(t => t.f !== t0.f || t.w !== t0.w || t.fs !== t0.fs).map(t => t.r)})`);
+    check(titles.every(t => t.mark), `${tag} every page title has its emblem (${titles.filter(t => !t.mark).map(t => t.r)})`);
+    // Approved 2026-12-15: no usage hints in dialogs (no Esc/Back chip, no search/filter/gun-label explanations).
+    await open('items'); await p.locator('#items button', { hasText: 'Filters' }).first().click(); await p.waitForTimeout(500);
+    check(await p.locator('dialog[open] .ux-escape-hint').count() === 0, `${tag} dialogs have no Esc/Back chip`);
+    check(!/Dimmed options/.test(await p.locator('dialog[open]').innerText()), `${tag} item filters have no explanation line`);
+    await p.keyboard.press('Escape');
+    await open('home'); await p.evaluate(() => document.getElementById('globalButton')?.click() || window.CompanionUX?.openSearch?.()); await p.waitForTimeout(500);
+    const sd = await p.evaluate(() => { const d = document.getElementById('globalDialog'); return d?.open ? { hint: /Search heroes, items, abilities/.test(d.innerText), x: !!d.querySelector('.dialog-head .ux-icon-control svg') } : null; });
+    if (sd) check(!sd.hint && sd.x, `${tag} search has no hint line and a ✕ close (${JSON.stringify(sd)})`);
+    await p.keyboard.press('Escape');
 
     await open('builder/wraith');
     const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-catalog .ux-shop-tile').length);

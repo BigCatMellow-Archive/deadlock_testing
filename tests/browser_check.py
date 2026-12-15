@@ -990,7 +990,7 @@ with sync_playwright() as p:
             raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
-        assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        assert page.locator("#ux-settings .ux-escape-hint").count() == 0  # no Esc/Back chip (owner decision 2026-12-15)
         motion = page.get_by_role("switch", name="Reduce motion")
         motion.click()
         assert page.evaluate("CompanionUX.exportData().core.reduceMotion === true")

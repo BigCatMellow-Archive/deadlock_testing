@@ -64,8 +64,8 @@
   const emptyActions={
     homeHeroes:['Browse heroes',()=>go('heroes')],
     heroGrid:['Clear filters',()=>{clearFilters();window.CompanionUX?.syncRosterMode()}],
-    weaponGroups:['Clear filters',()=>clearFilters()],
-    history:['+ Log playtest',()=>{const log=document.querySelector('.ux-log');if(log)log.click();else byId('trackHero')?.focus()}]
+    weaponGroups:['Clear filters',()=>clearFilters()]
+    // Playtests: no second "+ Log playtest" in the empty box; the page's own button sits right above it.
   };
   function decorateEmpty(){
     document.querySelectorAll('.empty').forEach(e=>{
