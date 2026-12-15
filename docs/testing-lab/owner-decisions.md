@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Card backs (all shop cards) | Effect text starts at the top of the back (the + / ✕ corner may overlap it a little); soul cost larger and bold | (pending) |
+| 2026-12-15 | Card backs (all shop cards) | Effect text starts at the top of the back (the + / ✕ corner may overlap it a little); soul cost larger and bold | c731372 |
 | 2026-12-15 | Build planner suggested items | Same cards as the tier grid (art, tier tag, colour name bar). Tap turns the card to show its effect; + in the top-right corner adds it. No "Pairs with…" text (reason stays in the tooltip) | d35ea0f |
 | 2026-12-15 | Build planner shop | "Shop for" row (All items, Damage, Abilities, Healing, Survival, Counters) uses the Filter by need look (caps boxes, game icon above label) but keeps its own categories and behaviour. Different job from Filter by need, so the content stays different | ebbbf5f |
 | 2026-12-15 | Team builder | Cinematic is the default view (Compact still one tap away) | d5c31dd |
