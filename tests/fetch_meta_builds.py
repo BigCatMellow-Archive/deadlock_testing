@@ -73,6 +73,37 @@ def clean_name(raw, hero_name):
     return (name or hero_name + " build")[:60], " · ".join(dict.fromkeys(tags))
 
 
+COST = {1: 800, 2: 1600, 3: 3200, 4: 6400}
+LEAN = {"Orange": "Gun", "Green": "Tank", "Purple": "Spirit"}
+
+
+def sensible_names(builds, items):
+    """Player titles are often jokes or handles, so name each build by what it is: its lean
+    (souls per colour in the first 12 items, before situational picks) and a signature item
+    (its first tier 3-4 item not already naming another build of the same hero)."""
+    by_id = {i["id"]: i for i in items}
+    used = {}
+    for build in builds:
+        souls = {}
+        for key in build["items"][:12]:
+            item = by_id[key]
+            souls[item["color"]] = souls.get(item["color"], 0) + COST.get(item["tier"], 0)
+        total = sum(souls.values()) or 1
+        top = sorted(souls.items(), key=lambda kv: -kv[1])
+        if top[0][1] / total >= .5:
+            lean = LEAN.get(top[0][0], "Hybrid")
+        else:
+            pair = sorted({LEAN.get(c, "") for c, _ in top[:2]}, key=["Gun", "Spirit", "Tank"].index)
+            lean = pair[0] + "-" + pair[1].lower()
+        taken = used.setdefault(build["hero"], set())
+        big = [by_id[k]["name"] for k in build["items"] if by_id[k]["tier"] >= 3]
+        signature = next((n for n in big if n not in taken), big[0] if big else None)
+        if signature:
+            taken.add(signature)
+        build["name"] = lean + " build" + (" · " + signature if signature else "")
+    return builds
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-hero", type=int, default=5)
@@ -131,6 +162,7 @@ def main():
         builds.extend(kept)
         print(f"{hero['name']}: {len(kept)} build(s)")
 
+    sensible_names(builds, items)
     snapshot = {
         "source": "Deadlock in-game published builds, via api.deadlock-api.com",
         "fetchedOn": date.today().isoformat(),

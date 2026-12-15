@@ -134,15 +134,15 @@ async function outlined(p, sel, tag, what) {
       check(lock.inner && lock.y > 0 && lock.doc === 0 && lock.nav === lock.ih, `${tag} phone bottom bar locked while scrolling (${JSON.stringify(lock)})`);
     }
     await open('compare'); check(await p.locator('button', { hasText: 'Swap heroes' }).count() === 0, `${tag} no Swap heroes button on Compare`);
-    // Approved 2026-12-15: each Compare name has a down arrow; the left scene sits behind its hero on wide screens.
+    // Approved 2026-12-15: each Compare name has a down arrow; the left side (scene + hero) is mirrored to fill its half; big name plates.
     await p.waitForTimeout(1500);
-    { const r = await p.evaluate(() => { const st = document.querySelector('#compare .ux-cmp-stage'), bg = st?.querySelector('.ux-cmp-bg.is-left'), fig = st?.querySelector('.ux-cmp-fig.is-left img');
-        const carets = document.querySelectorAll('#compare .ux-cmp-name .ux-cmp-caret').length;
-        if (!st || !bg || !fig) return { carets };
-        const s = st.getBoundingClientRect(), b = bg.getBoundingClientRect(), f = fig.getBoundingClientRect();
-        return { carets, off: Math.round(Math.abs((b.left + .82 * b.width) - (f.left + f.width / 2)) / s.width * 100) }; });
+    { const r = await p.evaluate(() => { const q = s => document.querySelector(s), sc = e => e ? getComputedStyle(e).scale : '';
+        const plate = q('#compare .ux-cmp-plate');
+        return { carets: document.querySelectorAll('#compare .ux-cmp-name .ux-cmp-caret').length, bg: sc(q('#compare .ux-cmp-bg.is-left img')), fig: sc(q('#compare .ux-cmp-fig.is-left img')),
+          plate: plate ? Math.round(parseFloat(getComputedStyle(plate).getPropertyValue('--plate-base'))) || Math.round(plate.getBoundingClientRect().width) : 0 }; });
       check(r.carets === 2, `${tag} Compare names have a down arrow (${r.carets})`);
-      if (desk && r.off !== undefined) check(r.off <= 12, `${tag} Compare left scene sits behind its hero (${r.off}% off)`); }
+      if (r.bg) check(r.bg === '-1 1' && r.fig === '-1 1', `${tag} Compare left scene and hero are mirrored (${r.bg} / ${r.fig})`);
+      check(r.plate >= (desk ? 96 : 70), `${tag} Compare name plates are large (${r.plate})`); }
     // Approved 2026-12-15: Compare abilities sit in one row per pair, so both sides line up.
     const abTops = await p.evaluate(() => [...document.querySelectorAll('#compare tr.ux-cmp-ability')].map(r => [...r.querySelectorAll('td .ability h3')].map(h => Math.round(h.getBoundingClientRect().top))));
     check(abTops.length >= 4 && abTops.every(t => t.length < 2 || Math.abs(t[0] - t[1]) <= 2), `${tag} Compare abilities line up in pairs (${JSON.stringify(abTops)})`);

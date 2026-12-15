@@ -2940,3 +2940,11 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #compare .ux-cmp-name{flex-direction:row;justify-content:center;gap:10px}
 #compare .ux-cmp-caret{flex:none;width:12px;height:12px;border-right:3px solid var(--zip-brass,#bca477);border-bottom:3px solid var(--zip-brass,#bca477);transform:translateY(-3px) rotate(45deg)}
 #compare .ux-cmp-name:hover .ux-cmp-caret{border-color:#f2ede2}
+/* Compare face-off (owner request 2026-12-15): the left side is mirrored so it fills its half like the
+   right one — scene art and hero both flipped, the hero facing the VS. Bigger name plates. */
+#compare .ux-cmp-bg.is-left img{scale:-1 1}
+#compare .ux-cmp-fig.is-left img{scale:-1 1}
+#compare .ux-cmp-plate{--plate-base:clamp(96px,13vw,170px)}
+@media(max-width:520px){#compare .ux-cmp-plate{--plate-base:84px}}
+#compare .ux-cmp-caret{width:clamp(10px,1.1vw,18px);height:clamp(10px,1.1vw,18px);border-width:0 clamp(2px,.25vw,4px) clamp(2px,.25vw,4px) 0}
+@media(max-width:520px){#compare .ux-cmp-plate{--plate-base:70px}#compare .ux-cmp-name{gap:6px;padding-inline:4px}}
