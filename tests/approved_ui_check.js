@@ -121,6 +121,8 @@ async function outlined(p, sel, tag, what) {
       await t.click({ button: 'right' }); await p.waitForTimeout(600);
       const after = await p.locator('#builder .bp-order-list > li').count();
       check(after === before + 1, `${tag} right-click adds ${nm} to the build (${before} -> ${after})`);
+      const blocked = await p.evaluate(() => { const r = []; for (const sel of ['#builder .bp-catalog', '#builder .bp-order', '#builder h1', '#builder']) { const el = document.querySelector(sel); if (!el) continue; const ev = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2 }); el.dispatchEvent(ev); r.push(ev.defaultPrevented); } return r; });
+      check(blocked.length > 2 && blocked.every(Boolean), `${tag} browser right-click menu never opens on the Build planner (${blocked})`);
       // Firefox can hide contextmenu from pages: right-click must still add, once.
       await p.evaluate(() => window.addEventListener('contextmenu', e => e.stopImmediatePropagation(), true));
       const t2 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
