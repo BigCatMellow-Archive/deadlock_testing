@@ -201,8 +201,7 @@
       plus.addEventListener('click', () => openBans(plus));
       banList.append(plus);
     }
-
-    else {
+    if (bans.length) {
       const clear = el('button', 'tb-clear', 'Clear'); clear.type = 'button'; clear.setAttribute('aria-label', 'Clear bans');
       clear.addEventListener('click', () => { bans = []; saveBans(); render(); });
       banList.append(clear);

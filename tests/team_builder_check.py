@@ -64,7 +64,7 @@ with sync_playwright() as p:
         check(mine.evaluate_all("s => s.map(x => x.dataset.hero)") == ["haze", "wraith", "vindicta"], f"{tag} your team is saved in pick order")
         check(mine.first.locator(".tb-fig").count() == 1 and mine.first.locator(".tb-role").inner_text().strip().lower() == "diver", f"{tag} strip shows the figure and role")
         check(mine.locator('img[data-art^="hero-icon:"]').count() == 0, f"{tag} VS portraits stay unchanged")
-        check(page.locator('#team .tb-card:not(.is-enemy) .tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} suggestions use hero icons")
+        check(page.locator('#team .tb-card:not(.is-enemy) .tb-face img[data-art^="hero-minimap:"]').count() > 0, f"{tag} suggestions use outlined minimap icons")
         if width == 1280:
             for screen, height in [(1920,1080), (2560,1440), (3840,2160)]:
                 page.set_viewport_size({"width":screen,"height":height})
@@ -93,7 +93,10 @@ with sync_playwright() as p:
         # Picker: suggestions for your team, favorites starred, recent playtests along the bottom.
         page.locator("#team .tb-side").first.locator(".tb-strip").first.click()
         page.locator("#ux-team").wait_for(state="visible")
-        page.locator('#ux-team .ux-team-pick img.ready[data-art^="hero-icon:"]').first.wait_for()
+        # Hero choices are name plates (owner decision 2026-12-14), not round icons.
+        page.locator('#ux-team .ux-team-pick.lab-plate').first.wait_for()
+        plates = page.locator('#ux-team .ux-team-pick')
+        check(plates.count() >= 30 and plates.evaluate_all("bs => bs.every(b => b.classList.contains('lab-plate') && b.querySelector('.lab-plate-closeup') && b.querySelector('.lab-plate-mark'))"), f"{tag} picker shows name plates")
         sug = page.locator("#ux-team .ux-team-pick.is-suggested")
         check(1 <= sug.count() <= 6 and sug.first.locator(".ux-team-suggest").inner_text().strip().lower() == "suggested", f"{tag} picker frames suggested heroes")
         tiles = page.locator("#ux-team .ux-team-pick").evaluate_all("bs => bs.map(b => b.classList.contains('is-suggested'))")
@@ -135,7 +138,7 @@ with sync_playwright() as p:
             card.getAttribute('aria-label').includes(role.textContent);
         })"""), f"{tag} both teams show roles inside the top edge and names below")
         against = page.locator("#team .tb-card.is-enemy")
-        check(against.locator('.tb-face img[data-art^="hero-icon:"]').count() > 0, f"{tag} enemy advice uses hero icons")
+        check(against.locator('.tb-face img[data-art^="hero-minimap:"]').count() > 0, f"{tag} enemy advice uses outlined minimap icons")
         check(against.locator(".tb-line").count() >= 1 and against.locator(".tb-item").count() >= 1, f"{tag} Against them names threats and an item")
         check(against.locator(".tb-bring .tb-add-face").count() >= 1, f"{tag} Against them offers heroes to bring")
         # Shared with Builds.
