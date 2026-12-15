@@ -3429,10 +3429,27 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 /* Big desktops (owner request 2026-12-15): the character cutout and name logo fill more
    of the screen. The figure grows past the bottom edge (its fade hides the cut) and the
    logo column widens. Under 1200px wide and on phones nothing changes. */
-@media (min-width:1200px){
+@media (min-width:1200px) and (orientation:landscape){
   .dc-intro-art{width:calc(var(--intro-w,.62) * 112vw);height:calc(var(--intro-h,1) * 124vh);bottom:-18vh}
   .dc-intro-copy{left:5vw;width:38vw}
   .dc-intro-mark{max-height:32vh}
+}
+
+/* Portrait (vertical) monitors (owner request 2026-12-15): stacked like the phone layout,
+   character big across the top, name logo below, scaled to the taller screen. */
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro-bg{background:
+    repeating-radial-gradient(circle at 50% 80%,transparent 0 120px,rgba(255,255,255,.035) 121px 122px),
+    radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%),
+    var(--intro-base)}
+  .dc-intro-scene{bottom:auto;height:76vh;
+    -webkit-mask:linear-gradient(180deg,#000 72%,transparent 100%);mask:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .dc-intro-scene img{object-position:72% 50%}
+  .dc-intro-art{left:0;right:0;top:2vh;bottom:auto;width:100%;height:calc(var(--intro-h,1) * 72vh)}
+  .dc-intro-art img{object-position:50% 100%}
+  .dc-intro-copy{left:10vw;right:10vw;width:auto;top:auto;bottom:7vh;transform:none}
+  .dc-intro-mark{max-height:15vh;margin:0 auto;object-position:50% 50%}
+  .dc-intro-name{text-align:center;font-size:clamp(48px,11vw,160px)}
 }
 
 /* Mobile: background art and character on top, logo below; nothing clipped, no scroll. */
