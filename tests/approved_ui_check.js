@@ -164,6 +164,8 @@ async function outlined(p, sel, tag, what) {
       await p.keyboard.press('Escape');
     }
     await open('team'); await outlined(p, '#team .tb-face.is-mini img', tag, 'Team inline faces');
+    // Approved 2026-12-15: Team builder opens in Cinematic.
+    await open('team'); check(await p.evaluate(() => !document.getElementById('team').classList.contains('lab-team-compact') && document.querySelector('#team .lab-team-views button[aria-pressed=true]')?.textContent === 'Cinematic'), `${tag} Team builder opens in Cinematic`);
 
     // Approved 2026-12-15: hero header is one component — same size portrait, name and banner on every hero tab.
     const head = async r => { await open(r); return p.evaluate(() => { const h = document.querySelector('#profile .profile-head'), a = h?.querySelector(':scope > .hero-art.large');

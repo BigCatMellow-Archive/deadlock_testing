@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-15 | Team builder | Cinematic is the default view (Compact still one tap away) | (pending) |
 | 2026-12-15 | Hero page header | Quick Buy tab shows the same full hero header as Abilities/Overview and the hero browser (phone portrait was shrunk by a leftover rule) | a4029d6 |
 | 2026-12-15 | Whole app | Second hint trim: no Esc/Back chip in dialogs (✕ and Cancel already there), no search hint line, no item-filter explanation, no "Tap a label…" in Quick view, no backup/“Saved locally”/motion notes in Settings, no second "+ Log playtest" in the empty Playtests box, Team builder hides empty "Your team needs"/"Against them" cards | a4029d6 |
 | 2026-12-15 | Page titles | Every page title has the same game font, weight, size and emblem (Build planner, Team builder, Playtests brought up to Heroes/Items) | a4029d6 |

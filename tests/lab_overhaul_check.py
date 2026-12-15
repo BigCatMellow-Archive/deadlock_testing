@@ -107,7 +107,7 @@ with sync_playwright() as p:
             expect(page.locator(".lab-im-next .lab-im-name")).to_be_visible()
             page.evaluate("go('team')")
             page.locator("#team .lab-team-views").wait_for()
-            assert page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')")
+            assert not page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')")  # cinematic default
             page.get_by_role("button",name="Cinematic",exact=True).click()
             assert not page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')")
             page.get_by_role("button",name="Compact",exact=True).click()

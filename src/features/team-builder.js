@@ -112,7 +112,7 @@
   const art = (key, fallback) => { const u = typeof artCandidates === 'function' ? artCandidates(key) : []; return u[0] || fallback || ''; };
   const plate = n => { const v = typeof artEmbedded !== 'undefined' ? artEmbedded['intro-name:' + n] : null; return typeof v === 'string' && /^(?:data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+|art\/[0-9a-f]{16}\.svg)$/.test(v) ? v : ''; };
 
-  let compact=true;
+  let compact=false; // Cinematic is the default view (owner decision 2026-12-15)
   function strip(id, i, side, open) {
     const b = el('button', 'tb-strip' + (id ? '' : ' is-empty'));
     b.type = 'button';

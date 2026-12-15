@@ -37,6 +37,9 @@ with sync_playwright() as p:
         tag = f"[{width}]"
         page.goto(HTML + "#team")
         page.locator("#team .tb-board").wait_for()
+        # Cinematic is the default (owner decision 2026-12-15); the compact checks below switch to it.
+        check(not page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')"), f"{tag} cinematic is default")
+        page.get_by_role("button", name="Compact", exact=True).click()
         check(page.locator('#nav a[data-nav="team"]').count() == 1, f"{tag} Team builder is in the nav")
         check(page.locator("#team .tb-side").count() == 2 and page.locator("#team .tb-strip.is-empty").count() == 12, f"{tag} two empty teams of six")
         def check_icons(state, minimum=1):
@@ -51,7 +54,7 @@ with sync_playwright() as p:
                 });
             })"""), f"{tag} {state} icons without frames with small gaps and full tap targets")
 
-        check(page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')"), f"{tag} compact is default")
+        check(page.locator("#team").evaluate("e=>e.classList.contains('lab-team-compact')"), f"{tag} compact view on after choosing it")
         page.get_by_role("button", name="Cinematic", exact=True).click()
         # Existing cinematic regression remains required.
         # Your team: Haze, Wraith, Vindicta (all gun, no healer).
