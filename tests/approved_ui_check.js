@@ -127,6 +127,9 @@ async function outlined(p, sel, tag, what) {
       check(lock.inner && lock.y > 0 && lock.doc === 0 && lock.nav === lock.ih, `${tag} phone bottom bar locked while scrolling (${JSON.stringify(lock)})`);
     }
     await open('compare'); check(await p.locator('button', { hasText: 'Swap heroes' }).count() === 0, `${tag} no Swap heroes button on Compare`);
+    // Approved 2026-12-15: Compare abilities sit in one row per pair, so both sides line up.
+    const abTops = await p.evaluate(() => [...document.querySelectorAll('#compare tr.ux-cmp-ability')].map(r => [...r.querySelectorAll('td .ability h3')].map(h => Math.round(h.getBoundingClientRect().top))));
+    check(abTops.length >= 4 && abTops.every(t => t.length < 2 || Math.abs(t[0] - t[1]) <= 2), `${tag} Compare abilities line up in pairs (${JSON.stringify(abTops)})`);
     if (desk) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
       await open('builder/wraith');

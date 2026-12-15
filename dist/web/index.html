@@ -3452,6 +3452,11 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 @media(max-width:560px){#ux-quickbuild .ux-dialog-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ux-quickbuild .ux-dialog-footer [data-qb-primary]{grid-column:1/-1;order:-1}}
 :is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{min-height:44px;padding-inline:14px}
 
+/* Compare: one row per ability pair, tops aligned (owner request 2026-12-15). */
+#compare .ux-compare-table tr.ux-cmp-ability td{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability th{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability .ability{border-bottom:0;padding:4px 0}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -12198,8 +12203,11 @@ window.CompanionQuickBuyData = {
     // Numbers both heroes have get a bar growing out from the middle, scaled to the larger value.
     const num=(h,k)=>{const v=Number(h[k]);return Number.isFinite(v)&&v>0?v:null};
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
+    // One row per ability pair so both heroes' abilities line up side by side (owner request 2026-12-15).
+    const abilityRows=(a,b)=>{const split=h=>abilities(h).split('<div class="ability">').slice(1).map(x=>'<div class="ability">'+x),A=split(a),B=split(b);
+      return Array.from({length:Math.max(A.length,B.length)},(_,i)=>'<tr class="ux-cmp-ability'+(i?'':' is-first')+'"><td>'+(A[i]||'')+'</td><th scope="row"'+(i?' aria-label="Ability '+(i+1)+'"':'')+'>'+(i?'':'Abilities')+'</th><td>'+(B[i]||'')+'</td></tr>').join('')};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
-      row('Build mix',bar(a.ratio),bar(b.ratio))+row('Abilities',abilities(a),abilities(b))+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
+      row('Build mix',bar(a.ratio),bar(b.ratio))+abilityRows(a,b)+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
     byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()
   };
   // Playtest input stays in its original form for compatibility and offline export.

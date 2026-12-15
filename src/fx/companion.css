@@ -2912,3 +2912,8 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 #ux-quickbuild .ux-dialog-footer .qb-command{min-height:44px}
 @media(max-width:560px){#ux-quickbuild .ux-dialog-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}#ux-quickbuild .ux-dialog-footer [data-qb-primary]{grid-column:1/-1;order:-1}}
 :is(#profile,#builder) .qb-root .lab-im-enemies .lab-im-quick{min-height:44px;padding-inline:14px}
+
+/* Compare: one row per ability pair, tops aligned (owner request 2026-12-15). */
+#compare .ux-compare-table tr.ux-cmp-ability td{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability th{vertical-align:top}
+#compare .ux-compare-table tr.ux-cmp-ability .ability{border-bottom:0;padding:4px 0}
