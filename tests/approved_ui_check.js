@@ -95,14 +95,21 @@ async function outlined(p, sel, tag, what) {
       check(!hit, `${tag} ${r}: no filler text ${hit}`);
     }
     // Approved 2026-12-14: Explore | Build switch on Items and the Build planner.
-    for (const [r, on] of [['items', 'Explore'], ['builder/wraith', 'Build'], ['hero/wraith/builds', 'Quick Buy'], ['heroes', 'Explore'], ['compare', 'Compare']]) {
+    for (const [r, on] of [['items', 'Explore'], ['builder/wraith', 'Build'], ['heroes', 'Explore'], ['compare', 'Compare']]) {
       await open(r);
       const sw = await p.evaluate(() => { const s = document.querySelector('.page:not([hidden]) .lab-items-switch'); return s && s.offsetParent ? [...s.querySelectorAll('button')].map(b => b.textContent + ':' + b.getAttribute('aria-pressed')) : null; });
       check(sw && sw.length >= 2 && sw.includes(on + ':true'), `${tag} ${r}: Explore switch, ${on} on (${sw})`);
       // Approved 2026-12-15: the three-way switch is the same width everywhere (hero tab included).
-      if (/items|builder|builds/.test(r)) { const sw3 = await p.evaluate(() => Math.round(document.querySelector('.page:not([hidden]) .lab-items-switch').getBoundingClientRect().width)); (globalThis.SW3 ||= {})[tag + r] = sw3; }
+      if (/items|builder/.test(r)) { const sw3 = await p.evaluate(() => Math.round(document.querySelector('.page:not([hidden]) .lab-items-switch').getBoundingClientRect().width)); (globalThis.SW3 ||= {})[tag + r] = sw3; }
     }
-    { const v = Object.entries(globalThis.SW3 || {}).filter(([k]) => k.startsWith(tag)).map(x => x[1]); check(v.length === 3 && Math.max(...v) - Math.min(...v) <= (desk ? 2 : 30) /* phone: fills its panel */, `${tag} Explore/Build/Quick Buy switch same width on all three (${v})`); }
+    { const v = Object.entries(globalThis.SW3 || {}).filter(([k]) => k.startsWith(tag)).map(x => x[1]); check(v.length === 2 && Math.max(...v) - Math.min(...v) <= (desk ? 2 : 30) /* phone: fills its panel */, `${tag} Explore/Build/Quick Buy switch same width on Items and planner (${v})`); }
+    // Approved 2026-12-15: the hero Quick Buy tab has no second Explore | Build | Quick Buy row (hero tabs already hold it).
+    await open('hero/wraith/builds'); check(await p.evaluate(() => [...document.querySelectorAll('#profile .lab-items-switch')].filter(s => s.offsetParent).length === 0), `${tag} hero Quick Buy tab has no second switch row`);
+    // Approved 2026-12-15: a need filter on Items keeps the icon cards (no description rows, no extra heading).
+    await open('items'); await p.locator('#items .lab-need', { hasText: 'Kill tanks' }).click(); await p.waitForTimeout(600);
+    { const r = await p.evaluate(() => ({ cards: document.querySelectorAll('#itemGrid .ux-shop-tile').length, eff: document.querySelectorAll('#itemGrid .lab-item-effect').length, rows: document.getElementById('itemGrid').classList.contains('lab-problem-view'), ctx: [...document.querySelectorAll('#items .lab-problem-context, #items [class*=problem]')].filter(e => e.offsetParent && e.id !== 'itemGrid').length }));
+      check(r.cards > 0 && !r.eff && !r.rows && !r.ctx, `${tag} need filter keeps icon cards (${JSON.stringify(r)})`); }
+    await p.locator('#items .lab-need', { hasText: 'Kill tanks' }).click(); await p.waitForTimeout(300);
     await open('items'); await p.locator('#items .lab-items-switch button', { hasText: 'Build' }).click(); await p.waitForTimeout(1500);
     check(/#builder/.test(p.url()), `${tag} Build switch opens the planner`);
     // Approved 2026-12-14: picking an item on Items shows Details and ✕ on the card itself, no floating bar.
@@ -130,6 +137,9 @@ async function outlined(p, sel, tag, what) {
     // Approved 2026-12-15: Compare abilities sit in one row per pair, so both sides line up.
     const abTops = await p.evaluate(() => [...document.querySelectorAll('#compare tr.ux-cmp-ability')].map(r => [...r.querySelectorAll('td .ability h3')].map(h => Math.round(h.getBoundingClientRect().top))));
     check(abTops.length >= 4 && abTops.every(t => t.length < 2 || Math.abs(t[0] - t[1]) <= 2), `${tag} Compare abilities line up in pairs (${JSON.stringify(abTops)})`);
+    // Approved 2026-12-15: Compare row labels are in-game icons, not words (word kept for screen readers).
+    const lbl = await p.evaluate(() => [...document.querySelectorAll('#compare .ux-compare-table th')].map(th => ({ icon: !!th.querySelector('.ux-cmp-icon'), text: [...th.childNodes].map(n => n.nodeType === 3 ? n.textContent : [...n.querySelectorAll?.('*') || []].concat(n).filter(e => e.nodeType === 1 && !e.closest('.ux-cmp-word') && e.children.length === 0).map(e => e.textContent).join('')).join('').trim() })));
+    check(lbl.filter(l => l.icon).length >= 13 && lbl.every(l => !l.text), `${tag} Compare row labels are icons only (${JSON.stringify(lbl.filter(l => l.text).map(l => l.text))})`);
     if (desk) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
       await open('builder/wraith');

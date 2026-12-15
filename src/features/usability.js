@@ -478,17 +478,11 @@
       b.disabled=!shopAvailable(items,{color:c,tier:t,purpose:id});
       b.title=b.disabled?'No matching items in the selected category and tier':'';
     }
-    grid.classList.toggle('lab-problem-view',Boolean(itemPurpose));
-    problemContext.hidden=!itemPurpose;problemContext.replaceChildren();
-    if(itemPurpose){
-      const label=shopPurposeOptions.find(([v])=>v===itemPurpose)?.[1]||'Selected purpose';
-      problemContext.append(el('strong','',label),el('span','',visible.length+' matching items · grouped by cost tier. Check effects before buying.'));
-    }
-    ux.shopGrid(grid,visible,item=>{
-      const tile=ux.shopTile(item);
-      if(itemPurpose)tile.append(el('span','lab-item-effect',item.effect));
-      return tile;
-    });
+    // A need filter keeps the same icon cards (owner rule 2026-12-15): no wide rows with descriptions,
+    // no extra heading; the filter chip and the "n of 173" count already say what is shown.
+    grid.classList.remove('lab-problem-view');grid.classList.toggle('is-need',Boolean(itemPurpose));
+    problemContext.hidden=true;problemContext.replaceChildren();
+    ux.shopGrid(grid,visible);
     if(!visible.length){
       const empty=el('div','lab-empty');
       empty.append(el('strong','','No matching items'),el('p','muted','Try another search or remove the selected filters.'));
@@ -500,7 +494,10 @@
   // Compare aligned rows, no inferred winners.
   ux.compare=()=>{
     const a=H.get(byId('compareA').value),b=H.get(byId('compareB').value);if(!a||!b)return;
-    const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+name+'</th><td>'+right+'</td></tr>';
+    // Row labels are in-game icons (owner request 2026-12-15); the word stays for screen readers and as a tooltip.
+    const CMP_ICONS={Role:'nav-learn',Style:'cmp-style',Fires:'cmp-fires',Range:'cmp-range',Gun:'cmp-gun',Class:'cmp-class',Magazine:'ammo',Burst:'cmp-burst',RPM:'fire',Rhythm:'cmp-rhythm','Build mix':'nav-graph',Abilities:'cmp-spirit','Build starters':'nav-build'};
+    const label=name=>{if(name==='Hero'||name==='Profile')return '<span class="ux-cmp-word">'+esc(name)+'</span>';const g=CMP_ICONS[name]&&window.CompanionNativeUI?.icon(CMP_ICONS[name],'ux-cmp-icon');return g?'<span class="ux-cmp-label" title="'+esc(name)+'">'+g.outerHTML+'<span class="ux-cmp-word">'+esc(name)+'</span></span>':esc(name)};
+    const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+label(name)+'</th><td>'+right+'</td></tr>';
     const title=h=>heroArt(h,true)+'<h3>'+esc(h.name)+'</h3>';
     // Plain text like every other row (the face-off above carries the art).
     const stamp=(h,k)=>{const v=WF.profile(h)?.[k];return v?esc(v)+(k==='range'?' range':''):'—'};
@@ -510,7 +507,7 @@
     const barred=(h,k,other)=>{const v=num(h,k),o=num(other,k);if(v===null||o===null)return val(h,k);return val(h,k)+'<span class="ux-cmp-bar" aria-hidden="true"><i style="width:'+(v/Math.max(v,o)*100).toFixed(1)+'%"></i></span>'};
     // One row per ability pair so both heroes' abilities line up side by side (owner request 2026-12-15).
     const abilityRows=(a,b)=>{const split=h=>abilities(h).split('<div class="ability">').slice(1).map(x=>'<div class="ability">'+x),A=split(a),B=split(b);
-      return Array.from({length:Math.max(A.length,B.length)},(_,i)=>'<tr class="ux-cmp-ability'+(i?'':' is-first')+'"><td>'+(A[i]||'')+'</td><th scope="row"'+(i?' aria-label="Ability '+(i+1)+'"':'')+'>'+(i?'':'Abilities')+'</th><td>'+(B[i]||'')+'</td></tr>').join('')};
+      return Array.from({length:Math.max(A.length,B.length)},(_,i)=>'<tr class="ux-cmp-ability'+(i?'':' is-first')+'"><td>'+(A[i]||'')+'</td><th scope="row"'+(i?' aria-label="Ability '+(i+1)+'"':'')+'>'+(i?'':label('Abilities'))+'</th><td>'+(B[i]||'')+'</td></tr>').join('')};
     const body=row('Hero',title(a),title(b))+row('Role',esc(a.role),esc(b.role))+row('Style',esc(a.tags.join(' ◆ ')),esc(b.tags.join(' ◆ ')))+row('Fires',stamp(a,'fires'),stamp(b,'fires'))+row('Range',stamp(a,'range'),stamp(b,'range'))+[['Gun','weapon'],['Class','weaponClass']].map(([label,k])=>row(label,val(a,k),val(b,k))).join('')+[['Magazine','mag'],['Burst','burst'],['RPM','rpm']].map(([label,k])=>row(label,barred(a,k,b),barred(b,k,a))).join('')+row('Rhythm',esc(WF.profile(a)?.rhythm||'—'),esc(WF.profile(b)?.rhythm||'—'))+
       row('Build mix',bar(a.ratio),bar(b.ratio))+abilityRows(a,b)+row('Build starters',a.stages[0].items.map(itemButton).join(''),b.stages[0].items.map(itemButton).join(''))+row('Profile','<button data-go="hero/'+esc(a.id)+'">Full profile</button><button data-go="hero/'+esc(a.id)+'/builds">Quick Buy</button>','<button data-go="hero/'+esc(b.id)+'">Full profile</button><button data-go="hero/'+esc(b.id)+'/builds">Quick Buy</button>');
     byId('compareResult').innerHTML='<div class="panel lab-compare-panel"><table class="ux-compare-table"><tbody>'+body+'</tbody></table></div>';artRefresh()

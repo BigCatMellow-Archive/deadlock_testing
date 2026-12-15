@@ -2917,3 +2917,13 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 #compare .ux-compare-table tr.ux-cmp-ability td{vertical-align:top}
 #compare .ux-compare-table tr.ux-cmp-ability th{vertical-align:top}
 #compare .ux-compare-table tr.ux-cmp-ability .ability{border-bottom:0;padding:4px 0}
+
+/* Compare row labels: in-game icon only; the word stays for screen readers (owner request 2026-12-15). */
+#compare .ux-compare-table th .ux-cmp-label{display:inline-flex;justify-content:center;width:100%}
+#compare .ux-compare-table th .ux-cmp-icon{width:30px;height:30px;color:var(--game-title,#e8dcc4)}
+#compare .ux-compare-table th .ux-cmp-word{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!important;width:auto;height:auto;clip:auto}
+#compare .ux-compare-table th{width:14%}
+#compare .ux-compare-table td{width:43%}
+/* Need filter on Items: same cards, empty colour columns dropped (owner request 2026-12-15). */
+#itemGrid.is-need .ux-shop-col:not(:has(.ux-shop-tile)){display:none}

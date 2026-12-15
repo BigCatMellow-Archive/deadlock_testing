@@ -32,7 +32,15 @@
   "nav-build": "property-icons/ammo_clip_size.svg",
   "tool-search": "nav-icons/search.svg",
   "tool-settings": "nav-icons/gear.svg",
-  "tool-glossary": "nav-icons/book.svg"
+  "tool-glossary": "nav-icons/book.svg",
+  "cmp-style": "nav-icons/hero-grid.svg",
+  "cmp-fires": "property-icons/ammo_reload_auto.svg",
+  "cmp-range": "property-icons/range.svg",
+  "cmp-gun": "property-icons/gun.svg",
+  "cmp-burst": "property-icons/bullet_velocity.svg",
+  "cmp-rhythm": "property-icons/duration.svg",
+  "cmp-spirit": "property-icons/spirit.svg",
+  "cmp-class": "property-icons/damage_weapon.svg"
 };
 
   function asset(name) {
