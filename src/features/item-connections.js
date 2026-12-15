@@ -120,14 +120,10 @@
       if(!k)continue;t.dataset.rel=k;t.style.setProperty('--rel-i',String(lit++));
       if(k==='self'){back(t,all.get(name));if(flip)turn(t,true,animate);else flipped=false;
         // Items page (owner decision 2026-12-14): no floating bar; the picked card carries Details and a ✕.
-        // Build planner too (owner request 2026-12-15): no bar there either. The back adds
-        // "+ Add to build" / "Remove" when the host offers a toggle.
+        // Build planner too (owner request 2026-12-15): no bar there either; no + on the back.
         {const x=make('span','ux-tile-x','✕');x.setAttribute('aria-hidden','true');t.append(x);
           const back_=t.querySelector('.ux-shop-back');
-          const det=make('span','ux-tile-details','Details ›');
-          if(back_&&options.toggle){const inb=options.inBuild?.(name);const a=make('span','ux-tile-act'+(inb?' is-remove':''),inb?'−':'+');a.setAttribute('aria-hidden','true');a.title=inb?'Remove from build':'Add to build';
-            const row=make('span','ux-tile-row');row.append(a,det);back_.append(row)}
-          else back_?.append(det)}}
+          back_?.append(make('span','ux-tile-details','Details ›'))}}
       if(k!=='self'){const tag=make('span','ux-rel',LABEL[k]);tag.setAttribute('aria-hidden','true');t.querySelector('.ux-shop-mat')?.append(tag)}
     }
     panel=make('section','ux-rel-panel is-inline');panel.setAttribute('aria-label','Connections for '+name);

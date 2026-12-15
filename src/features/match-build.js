@@ -495,7 +495,7 @@
   // "Filter by need" in Quick Buy: the Items page's need buttons, answered with one item.
   // Needs that match a counter threat reuse its answer list; the rest use the Items filter.
   const NEED_THREAT = {antiheal:'heal', mobility:'dive', cleanse:'stun'};
-  const NEED_WHY = {defense:'Take less damage', control:'Slow or stop enemies', survival:'More health to stay alive'};
+  const NEED_WHY = {defense:'Take less damage', control:'Slow or stop enemies', survival:'More health to stay alive', damage:'Kill faster', shred:'Break through tanky enemies'};
   function needAnswer(need, owned, plan) {
     const T = window.CompanionThreats, ux = window.CompanionUX;
     const [id,label,glyph] = need;

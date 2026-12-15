@@ -93,8 +93,10 @@
     ['melee','Melee',/\bmelee\b/i],
     ['economy','Farming / scaling',/\b(?:farm|economy|scaling)\b/i]
   ];
+  // Need-only purposes (Filter by need, not the Filters dialog): "More damage" covers gun and spirit damage.
+  const needPurposes=[['damage','More damage',/\b(?:weapon damage|bullet damage|headshot|burst|area damage|spirit on hit)\b|\bfire rate\b(?! reduction)|\bspirit (?:damage|power)\b(?! reduction)/i]];
   function shopMatches(item,{color='',tier='',purpose=''}={}){
-    const option=shopPurposeOptions.find(([id])=>id===purpose);
+    const option=shopPurposeOptions.find(([id])=>id===purpose)||needPurposes.find(([id])=>id===purpose);
     return (!color||item.color===color)&&(!tier||item.tier===Number(tier))&&Boolean(option?.[2].test(item.tags||''));
   }
   // A lower-level choice is available only if the current item data contains a match.
@@ -132,7 +134,7 @@
   }
   const ux={};
   // Shared "Filter by need" buttons: the Items page and Quick Buy use the same list and control.
-  ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health']];
+  ux.needs=[['defense','Resist damage','learn-bullet-resist'],['antiheal','Stop healing','antiheal'],['mobility','Move / escape','learn-stamina'],['cleanse','Remove debuffs','learn-cleanse'],['control','Control enemies','learn-stun'],['survival','Stay alive','learn-health'],['damage','More damage','fire'],['shred','Kill tanks','shred']];
   ux.shopMatches=shopMatches;
   ux.needButton=(id,label,glyph,action)=>{
     const b=button(label,action,'lab-need');
