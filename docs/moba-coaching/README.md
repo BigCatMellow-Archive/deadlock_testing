@@ -10,6 +10,10 @@ A standalone learning resource and resumable coaching session. December 14–15,
 - [Current checkpoint](CHECKPOINT.md): anonymized learner evidence, teaching corrections, and the exact unanswered exercise. Resume here.
 - [Learning arc](LEARNING-ARC.md): provisional progression and evidence requirements.
 
+## Research for the coach
+
+Use the [research library](research/README.md) to look up [tactical mechanisms and counterplay](research/MOBA_Tactics_Research.md), [game theory and six Faker cases](research/MOBA_Game_Theory.md), or [worked models and their limits](research/Strategic_Models.md). These references support the existing coaching method and leave the active exercise unchanged.
+
 ## MOBA mastery field guide
 
 [Read the guide](MOBA_Mastery.md) to explore how a lane lead can become a team advantage. It revisits the strategic thinking notes, distinguishes research findings from coaching hypotheses, and includes a Wraith lesson and a replay review exercise.
