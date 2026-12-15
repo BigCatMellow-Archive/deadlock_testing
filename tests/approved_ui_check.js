@@ -232,6 +232,10 @@ async function outlined(p, sel, tag, what) {
         return { open: !!d?.open, seg: d?.querySelectorAll('.ux-segments button').length || 0, faces: d?.querySelectorAll('.qb-quick-vs img').length || 0 }; });
       check(qs.open && qs.seg === 4, `${tag} Quick build uses the shared dialog with Play for segments (${JSON.stringify(qs)})`);
       check(qs.faces > 0, `${tag} Quick build shows enemy heads`);
+      // Approved 2026-12-15: Popular builds (most-played in-game published builds) sit first in Quick build, one tap to use.
+      const pop = await p.evaluate(() => { const d = document.getElementById('ux-quickbuild'), first = d.querySelector('.qb-quick-part h3')?.textContent;
+        return { first, n: d.querySelectorAll('.qb-quick-popular li').length, src: !!d.querySelector('.qb-quick-source') }; });
+      check(/Popular builds/i.test(pop.first) && pop.n >= 1 && pop.src, `${tag} Quick build lists popular builds first, with source (${JSON.stringify(pop)})`);
       if (qs.faces) await outlined(p, '#ux-quickbuild .qb-quick-vs img', tag, 'Quick build enemy faces');
       await needGrid(p, '#ux-quickbuild .qb-quick-needs', `${tag} Quick build Counter`, false);
       await p.locator('#ux-quickbuild .lab-need', { hasText: 'Kill tanks' }).click();

@@ -2934,3 +2934,5 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #companion-item-tooltip.is-name-only{padding:8px 12px;min-width:0;width:auto}
 #companion-item-tooltip.is-name-only .tip-head{border:0;margin:0;padding:0}
 #companion-item-tooltip.is-name-only h3{margin:0;font-size:.95rem}
+/* Quick build: Popular builds source line. */
+#ux-quickbuild .qb-quick-source{margin:6px 0 0;font-size:.75rem;color:var(--muted)}

@@ -526,6 +526,21 @@
     const pick = quickChoice[hero.id] ||= {style:'balanced', needs:[]};
     ux.modal('quickbuild','Quick build',(body,footer,d) => {
       const section = (title, ...kids) => { const s = node('section','qb-quick-part'); s.append(node('h3','lab-kicker',title),...kids); body.append(s); return s; };
+      // Popular builds: the most-played in-game published builds for this hero (offline snapshot).
+      const popular = P.metaBuilds?.(hero.id) || [];
+      if (popular.length) {
+        const list = node('ul','qb-quick-builds qb-quick-popular');
+        for (const build of popular) {
+          const li = node('li','');
+          const text = node('span','qb-quick-name');
+          text.append(node('strong','',build.name),node('small','',build.matches30d.toLocaleString()+' games · '+build.winRate+'% wins'));
+          li.append(text,command('Use',() => use(build.items.filter(n => I.has(n)),build.name),'','Use '+build.name));
+          list.append(li);
+        }
+        const info = P.metaInfo?.();
+        const part = section('Popular builds',list);
+        if (info) part.append(node('p','qb-quick-source','Most played in the last 30 days · in-game builds via deadlock-api.com · '+info.fetchedOn));
+      }
       const styles = node('div','ux-segments qb-quick-style');
       styles.setAttribute('role','group'); styles.setAttribute('aria-label','Play for');
       for (const [id,label] of P.QUICK_STYLES) {

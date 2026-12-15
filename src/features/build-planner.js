@@ -117,6 +117,9 @@
     if (Object.keys(next).length) store[heroId] = next; else delete store[heroId];
     try { localStorage.setItem(STORE, JSON.stringify(store)); } catch {}
   }
+  // Popular in-game published builds (snapshot from tests/fetch_meta_builds.py, read offline).
+  const META = (() => { try { return JSON.parse(document.getElementById('data').textContent).metaBuilds || null; } catch { return null; } })();
+  const metaBuilds = heroId => (META?.builds || []).filter(build => build.hero === heroId);
   const savedBuilds = heroId => (Array.isArray(entry(heroId).builds) ? entry(heroId).builds : [])
     .filter(build => build && typeof build.name === 'string')
     .map(build => ({name: build.name, items: toNames(build.items) || []}));
@@ -626,6 +629,13 @@
       start.add(new Option('Current Quick Buy','queue'));
       start.add(new Option(hero.name+' guide build','guide'));
       for (const [key,label] of styles) start.add(new Option(label,'style:'+key));
+      const popular = metaBuilds(hero.id);
+      if (popular.length) {
+        const optgroup = node('optgroup');
+        optgroup.label = 'Popular builds';
+        popular.forEach((build,index)=>optgroup.append(new Option(build.name,'meta:'+index)));
+        start.append(optgroup);
+      }
       const builds = savedBuilds(hero.id);
       if (builds.length) {
         const optgroup = node('optgroup');
@@ -641,6 +651,7 @@
         else if (value==='guide') next = hero.stages.flatMap(stage=>stage.items);
         else if (value.startsWith('style:')) next = altBuild(hero,value.slice(6)).flatMap(stage=>stage.items);
         else if (value.startsWith('saved:')) next = builds[Number(value.slice(6))]?.items;
+        else if (value.startsWith('meta:')) next = popular[Number(value.slice(5))]?.items;
         if (next) changeOrder(next.filter(name=>I.has(name)),'Build replaced with '+named+'. Undo is available.');
         order.querySelector('.bp-start')?.focus();
       });
@@ -960,5 +971,5 @@
     const next = [{name: label, items: list}, ...builds.filter(build => build.name !== label)];
     persist(heroId, {builds: next.slice(0, 12).map(build => ({name: build.name, items: toIds(build.items)}))});
   }
-  window.CompanionBuildPlanner = {render, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, QUICK_STYLES};
+  window.CompanionBuildPlanner = {render, backup, restore, quickBuild, quickName, saveBuild, builds: savedBuilds, metaBuilds, metaInfo: () => META && {source: META.source, fetchedOn: META.fetchedOn}, QUICK_STYLES};
 })();

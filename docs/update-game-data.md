@@ -16,6 +16,7 @@ Edit the shared JSON, rebuild the app and Wiki references, and verify the change
 | Hero name, weapon details, ability name or effect | [Hero records](../src/data/heroes.json) |
 | Item name, effect, tier, stats, or upgrade components | [Item records](../src/data/items.json) |
 | Suggested items for a hero | The hero's `stages` in [hero records](../src/data/heroes.json). Use item IDs. |
+| Popular builds (Quick build and Build planner "Start from…") | Run `python tests/fetch_meta_builds.py`. It rewrites [meta-builds.json](../src/data/meta-builds.json) from the most-played in-game published builds of the last 30 days (needs network access to `api.deadlock-api.com`). Do not edit it by hand. |
 | Strategy or advice | The authored guide text outside the generated Wiki blocks. See the [clear-writing rules](clear-writing.md). |
 
 Edit generated facts in JSON. The build writes the changes to the embedded data in `src/index.html`, both app builds, and the Wiki tables between the `game-data-reference` markers.

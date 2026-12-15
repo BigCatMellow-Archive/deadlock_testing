@@ -124,7 +124,26 @@ def load():
             for item in stage["items"]:
                 if not isinstance(item, str) or item not in ids:
                     raise ValueError(f"{context}: {stage['label']} references unknown item {item!r}")
-    return {"heroes": heroes, "items": items}
+    meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
+    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
+
+
+def load_meta_builds(hero_ids, item_ids):
+    """Optional snapshot of popular in-game published builds (tests/fetch_meta_builds.py)."""
+    path = SOURCE / "meta-builds.json"
+    if not path.exists():
+        return None
+    meta = json.loads(path.read_text(encoding="utf-8"))
+    for build in meta.get("builds", []):
+        context = f"meta-builds.json: {build.get('hero')} {build.get('buildId')}"
+        if build.get("hero") not in hero_ids:
+            raise ValueError(f"{context}: unknown hero")
+        if not text_fields(build, ("name", "updated")) or not isinstance(build.get("items"), list) or not build["items"]:
+            raise ValueError(f"{context}: expected a name, updated date and items")
+        unknown = [key for key in build["items"] if key not in item_ids]
+        if unknown:
+            raise ValueError(f"{context}: unknown items {unknown}")
+    return meta
 
 
 def render(html, snapshot=None):
@@ -135,7 +154,11 @@ def render(html, snapshot=None):
         {**hero, "stages": [{**stage, "items": [names[key] for key in stage["items"]]} for stage in hero["stages"]]}
         for hero in snapshot["heroes"]
     ]
-    data = json.dumps({**snapshot, "heroes": heroes}, ensure_ascii=False).replace("</", r"<\/")
+    extra = {}
+    if snapshot.get("metaBuilds"):
+        meta = snapshot["metaBuilds"]
+        extra["metaBuilds"] = {**meta, "builds": [{**b, "items": [names[key] for key in b["items"]]} for b in meta["builds"]]}
+    data = json.dumps({**snapshot, "heroes": heroes, **extra}, ensure_ascii=False).replace("</", r"<\/")
     result, count = DATA_BLOCK.subn(lambda match: match[1] + data + match[2], html)
     if count != 1:
         raise ValueError(f"Expected one game data block in src/index.html, found {count}")
