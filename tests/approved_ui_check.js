@@ -140,6 +140,11 @@ async function outlined(p, sel, tag, what) {
     // Approved 2026-12-15: Compare row labels are in-game icons, not words (word kept for screen readers).
     const lbl = await p.evaluate(() => [...document.querySelectorAll('#compare .ux-compare-table th')].map(th => ({ icon: !!th.querySelector('.ux-cmp-icon'), text: [...th.childNodes].map(n => n.nodeType === 3 ? n.textContent : [...n.querySelectorAll?.('*') || []].concat(n).filter(e => e.nodeType === 1 && !e.closest('.ux-cmp-word') && e.children.length === 0).map(e => e.textContent).join('')).join('').trim() })));
     check(lbl.filter(l => l.icon).length >= 13 && lbl.every(l => !l.text), `${tag} Compare row labels are icons only (${JSON.stringify(lbl.filter(l => l.text).map(l => l.text))})`);
+    // Approved 2026-12-15: each Compare icon opens the shared tooltip saying what the row measures (hover or tap).
+    { const bt = p.locator('#compare th button.ux-cmp-label[data-ability-tip="Burst"]'); await bt.scrollIntoViewIfNeeded();
+      if (desk) { await bt.hover(); await p.waitForTimeout(900); } else { await bt.click(); await p.waitForTimeout(500); }
+      const t = await p.evaluate(() => { const t = document.getElementById('companion-item-tooltip'); return t && !t.hidden ? t.innerText : ''; });
+      check(/Burst/i.test(t) && /trigger pull/.test(t), `${tag} Compare icon tooltip explains the row (${JSON.stringify(t.slice(0, 60))})`); await p.keyboard.press('Escape'); }
     if (desk) {
       await p.evaluate(() => localStorage.removeItem('deadlock-build-planner-v1'));
       await open('builder/wraith');

@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-15 | Compare row icons | Hovering (or tapping on phone) a row icon opens the shared item/ability tooltip: row name + one line on what it measures (e.g. Burst = bullets per trigger pull, — = not a burst gun) | (pending) |
 | 2026-12-15 | Hero Quick Buy tab | No Explore / Build / Quick Buy row inside the hero page (hero tabs already hold Quick Buy); "Edit order" opens the Build planner | 25c637b |
 | 2026-12-15 | Items need filter | Picking a need keeps the same icon cards: no wide rows with descriptions and no extra "n matching items…" heading (chip + count already say it) | 25c637b |
 | 2026-12-15 | Compare row labels | Role, Style, Fires, Range, Gun, Class, Magazine, Burst, RPM, Rhythm, Build mix, Abilities and Build starters show an in-game icon instead of the word (word kept as tooltip and for screen readers; shown again when art is off). Hero and Profile rows have no label | 25c637b |

@@ -492,11 +492,15 @@
     artRefresh()
   };
   // Compare aligned rows, no inferred winners.
+  // Tapping a row icon opens its tooltip (phones have no hover).
+  byId('compare')?.addEventListener('click',e=>{const b=e.target.closest?.('button.ux-cmp-label');if(b)window.CompanionItemTips?.activate(b)});
   ux.compare=()=>{
     const a=H.get(byId('compareA').value),b=H.get(byId('compareB').value);if(!a||!b)return;
     // Row labels are in-game icons (owner request 2026-12-15); the word stays for screen readers and as a tooltip.
     const CMP_ICONS={Role:'nav-learn',Style:'cmp-style',Fires:'cmp-fires',Range:'cmp-range',Gun:'cmp-gun',Class:'cmp-class',Magazine:'ammo',Burst:'cmp-burst',RPM:'fire',Rhythm:'cmp-rhythm','Build mix':'nav-graph',Abilities:'cmp-spirit','Build starters':'nav-build'};
-    const label=name=>{if(name==='Hero'||name==='Profile')return '<span class="ux-cmp-word">'+esc(name)+'</span>';const g=CMP_ICONS[name]&&window.CompanionNativeUI?.icon(CMP_ICONS[name],'ux-cmp-icon');return g?'<span class="ux-cmp-label" title="'+esc(name)+'">'+g.outerHTML+'<span class="ux-cmp-word">'+esc(name)+'</span></span>':esc(name)};
+    // Each icon opens the app's shared hover/tap tooltip (item-tooltips.js) saying what the row measures (owner request 2026-12-15).
+    const CMP_WHAT={Role:'What the hero does in a fight.',Style:'The hero\u2019s playstyle tags.',Fires:'How the gun fires: full auto, bursts or single shots.',Range:'The distance the gun works best at.',Gun:'The hero\u2019s weapon.',Class:'The kind of gun, by how it plays.',Magazine:'Bullets in one magazine before you reload.',Burst:'Bullets fired per trigger pull. Only burst guns have one; \u2014 means it doesn\u2019t fire in bursts.',RPM:'Rounds per minute: how fast the gun shoots. \u2014 means not recorded.',Rhythm:'How shooting the gun feels.','Build mix':'Suggested split of Weapon, Vitality and Spirit items.',Abilities:'Both heroes\u2019 abilities, side by side in slot order.','Build starters':'Items to buy first.'};
+    const label=name=>{if(name==='Hero'||name==='Profile')return '<span class="ux-cmp-word">'+esc(name)+'</span>';const g=CMP_ICONS[name]&&window.CompanionNativeUI?.icon(CMP_ICONS[name],'ux-cmp-icon');return g?'<button type="button" class="ux-cmp-label" data-ability-tip="'+esc(name)+'" data-ability-effect="'+esc(CMP_WHAT[name]||'')+'" data-ability-slot="What this row shows">'+g.outerHTML+'<span class="ux-cmp-word">'+esc(name)+'</span></button>':esc(name)};
     const row=(name,left,right)=>'<tr><td>'+left+'</td><th scope="row">'+label(name)+'</th><td>'+right+'</td></tr>';
     const title=h=>heroArt(h,true)+'<h3>'+esc(h.name)+'</h3>';
     // Plain text like every other row (the face-off above carries the art).

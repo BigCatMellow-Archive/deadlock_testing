@@ -2927,3 +2927,6 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #compare .ux-compare-table td{width:43%}
 /* Need filter on Items: same cards, empty colour columns dropped (owner request 2026-12-15). */
 #itemGrid.is-need .ux-shop-col:not(:has(.ux-shop-tile)){display:none}
+/* Compare icon labels are buttons that open the shared tooltip; no button chrome. */
+#compare .ux-compare-table th button.ux-cmp-label{background:none;border:0;box-shadow:none;padding:4px;min-height:44px;min-width:44px;cursor:help;color:inherit;align-items:center}
+#compare .ux-compare-table th button.ux-cmp-label:hover .ux-cmp-icon{color:var(--zip-brass,#bca477)}
