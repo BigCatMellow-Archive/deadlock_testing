@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Quick build: Popular builds | Top of the Quick build sheet lists each hero's 3 most-played in-game published builds (last 30 days, English names first) with games and win rate; "Use" swaps Quick Buy with Undo. Same builds in Build planner "Start from…" under Popular builds. Offline snapshot, source + date shown; refresh with tests/fetch_meta_builds.py | (pending) |
+| 2026-12-15 | Quick build: Popular builds | Top of the Quick build sheet lists each hero's 3 most-played in-game published builds (last 30 days, English names first) with games and win rate; "Use" swaps Quick Buy with Undo. Same builds in Build planner "Start from…" under Popular builds. Offline snapshot, source + date shown; refresh with tests/fetch_meta_builds.py | a86a843 |
 | 2026-12-15 | Compare row icons | Hovering (or tapping on phone) a row icon opens the shared tooltip with just the row name (e.g. "Burst size", "Fire rate (RPM)"); no explanation text (owner correction) | c9c8491 |
 | 2026-12-15 | Hero Quick Buy tab | No Explore / Build / Quick Buy row inside the hero page (hero tabs already hold Quick Buy); "Edit order" opens the Build planner | 25c637b |
 | 2026-12-15 | Items need filter | Picking a need keeps the same icon cards: no wide rows with descriptions and no extra "n matching items…" heading (chip + count already say it) | 25c637b |
