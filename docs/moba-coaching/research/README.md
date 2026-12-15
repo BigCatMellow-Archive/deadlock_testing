@@ -4,6 +4,9 @@
 
 | Research need | Entry point |
 |---|---|
+| Evaluate a claim without overinterpreting the answer | [Interpretation guide](Interpretation.md) · find the decisive comparison and its limits |
+| Explain why individually sound moves fail together | [Coordination and timing](Coordination.md) · joint probabilities, signals, practice priorities and defensive replies |
+| Decide what evidence a replay can supply | [Replay evidence](Replay_Evidence.md) · compare eligible opportunities and separate anticipation from execution |
 | Identify possible causes of a match event | [Tactics research index](MOBA_Tactics_Research.md) · 14 subjects, organized by the situation and the alternative explanation |
 | Understand how elite players change their contribution | [Six Faker cases](MOBA_Game_Theory.md#2-what-faker-does-differently) · opponent vulnerability, adaptation failures, prediction, protection, setup and initiation |
 | Analyze a match from composition through the Patron | [Game theory and elite play](MOBA_Game_Theory.md) · theory, match evidence and Deadlock applications |
@@ -28,3 +31,5 @@
 | Successful players make better decisions. | [Selectivity and credit assignment](MOBA_Tactics_Research.md#14-causality-and-credit-assignment) complicate inference. Include failed attempts, declined openings and contributions away from the visible action. |
 
 The source conversation informs the choice of examples. It is not a gameplay record. The archive contains no new learner assessment or raw transcript.
+
+[Coach evaluation cases](validation/Cases.md) and [answer key with review results](validation/Review.md) test interpretation separately from player progress.

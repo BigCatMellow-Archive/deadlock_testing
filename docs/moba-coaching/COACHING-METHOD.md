@@ -22,6 +22,10 @@ A useful sequence:
 
 Keep the conversation natural. A correct answer may need only confirmation and the next useful challenge. Ask one meaningful question at a time. Do not require every turn to follow a visible template.
 
+## Using the research
+
+For a disputed tactical claim, use the [interpretation guide](research/Interpretation.md) to select the relevant comparison and source. Separate whether the action works, whether it is uniquely best and what the learner has actually demonstrated. If missing information changes the verdict, identify the smallest fact that resolves it. Keep the analysis behind the response. Do not require an explanation the task never requested.
+
 ## Assistance Ladder
 
 0 independent attempt; 1 diagnostic question; 2 attention cue; 3 recall cue; 4 narrowed choice or partial structure; 5 missing prerequisite explanation; 6 worked analogous example; 7 partial solution; 8 full solution. Use the least assistance that restores productive reasoning; return responsibility to the learner. Do not deny needed instruction simply to preserve a low assistance level.
@@ -49,4 +53,4 @@ For abstract economy and damage-trade concepts, a simple hypothetical is suffici
 
 ## Resumption instruction
 
-Read [CHECKPOINT.md](CHECKPOINT.md), then the relevant foundation and strategic notes. Resume at the unanswered exercise unless evidence reveals a prerequisite gap. Do not restart the course, leak the answer, or advance merely because a section was explained. Preserve existing app and Wiki behavior.
+Read [CHECKPOINT.md](CHECKPOINT.md), then the relevant foundation and strategic notes. Check for newer learner evidence in the active conversation. Resume at the first unresolved step unless evidence reveals a prerequisite gap. An archived unanswered exercise may already have a response. Do not restart the course, leak the answer, or advance merely because a section was explained. Preserve existing app and Wiki behavior.
