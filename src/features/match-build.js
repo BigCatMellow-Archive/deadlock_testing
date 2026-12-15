@@ -533,7 +533,7 @@
         for (const build of popular) {
           const li = node('li','');
           const text = node('span','qb-quick-name');
-          text.append(node('strong','',build.name),node('small','',build.matches30d.toLocaleString()+' games · '+build.winRate+'% wins'));
+          text.append(node('strong','',build.name),node('small','',[build.tag,build.matches30d.toLocaleString()+' games',build.winRate+'% wins'].filter(Boolean).join(' · ')));
           li.append(text,command('Use',() => use(build.items.filter(n => I.has(n)),build.name),'','Use '+build.name));
           list.append(li);
         }

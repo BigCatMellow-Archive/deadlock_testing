@@ -47,6 +47,18 @@
     const left = box.classList.contains('is-left') ? (b.width - w) * .35 : (b.width - w) * .65;
     Object.assign(img.style, { width: w + 'px', height: h + 'px', left: left + 'px', top: (b.height - h) + 'px' });
   }
+  // The scene art's focal point sits at 82% of its width (object-position in companion.css), and with
+  // object-fit:cover that point always lands at 82% of the box. On wide stages a 55% box puts the
+  // left scene near the middle, away from its hero, so size the left box to put it behind the figure.
+  function alignBg(fig) {
+    if (!fig.classList.contains('is-left')) return;
+    const st = fig.closest('.ux-cmp-stage'), bg = st?.querySelector('.ux-cmp-bg.is-left'), img = fig.querySelector('img');
+    if (!bg || !img) return;
+    // Layout positions, not on-screen ones, so the entrance animation doesn't skew it.
+    const width = st.clientWidth; if (!width) return;
+    const centre = fig.offsetLeft + parseFloat(img.style.left || 0) + parseFloat(img.style.width || 0) / 2;
+    bg.style.width = Math.max(.3, Math.min(.55, centre / .82 / width)) * 100 + '%';
+  }
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   const pic = url => { const i = make('img'); i.alt = ''; i.decoding = 'sync'; i.referrerPolicy = 'no-referrer'; i.src = url; return i; };
   // The face-off: each hero's own background art on their side of a slanted split, the
@@ -75,6 +87,8 @@
         const even = () => { if (im.naturalWidth && im.naturalHeight) im.style.setProperty('--plate-isr', String(1 / Math.sqrt(im.naturalWidth / im.naturalHeight))); };
         if (im.complete) even(); else im.addEventListener('load', even, { once: true });
         b.append(im); } else b.append(text);
+      // A down arrow beside the name says it opens a list of heroes (owner request 2026-12-15).
+      const caret = make('span', 'ux-cmp-caret'); caret.setAttribute('aria-hidden', 'true'); b.append(caret);
 
       b.addEventListener('click', () => window.CompanionUX?.chooseCompare?.(ids[i], b, () => { refocus = ids[i]; }));
       return b;
@@ -86,7 +100,7 @@
     const ready = Promise.all(sides.map((side, i) => Promise.all([
       decode(side.urls).then(got => {
         if (!got) return false;
-        const img = pic(got.url); figs[i].append(img); fit(figs[i], img, got); figs[i]._fit = () => fit(figs[i], img, got);
+        const img = pic(got.url); figs[i].append(img); fit(figs[i], img, got); alignBg(figs[i]); figs[i]._fit = () => { fit(figs[i], img, got); alignBg(figs[i]); };
         return true;
       }),
       decode(side.scene).then(got => { if (got) bgs[i].append(pic(got.url)); })

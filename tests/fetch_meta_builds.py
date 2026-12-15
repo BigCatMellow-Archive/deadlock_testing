@@ -46,6 +46,33 @@ def norm(name):
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
+SITE = r"[\w.-]*(?:\.com|\.gg|\.tv)(?:/[\w.-]+)?"
+TAG_PATTERNS = [
+    (re.compile(r"\[\s*\d+\s*%\s*WR\s*\]", re.I), None),                       # [56% WR]: we show our own win rate
+    (re.compile(r"\[\s*(?:by\s+)?(" + SITE + r"|lockbuilds)\s*\]", re.I), 1),       # [Lockbuilds.com], [by Lockbuilds]
+    (re.compile(r"\(\s*(?:twitch\s*[:.]?\s*(?:tv/)?)\s*([\w-]+)\s*\)", re.I), "twitch"),  # (TWITCH: name), (twitch name)
+    (re.compile(r"\(\s*(twitch\.tv/[\w-]+)\s*\)", re.I), 1),                     # (twitch.tv/name)
+    (re.compile(r"(?:^|\s)-\s*(" + SITE + r")\s*$", re.I), 1),                      # " - deadlocked.gg"
+    (re.compile(r"^\s*(twitch\.tv/[\w-]+)\b", re.I), 1),                            # leading twitch.tv/name
+]
+
+
+def clean_name(raw, hero_name):
+    """Split site / channel tags out of a published build's title: (name, tag)."""
+    name, tags = re.sub(r"\s+", " ", raw).strip(), []
+    for pattern, keep in TAG_PATTERNS:
+        def take(match):
+            if keep == "twitch":
+                tags.append("twitch.tv/" + match.group(1))
+            elif keep:
+                value = match.group(keep)
+                tags.append("Lockbuilds.com" if value.lower() == "lockbuilds" else value)
+            return " "
+        name = pattern.sub(take, name)
+    name = re.sub(r"\s+", " ", name).strip(" -|:·")
+    return (name or hero_name + " build")[:60], " · ".join(dict.fromkeys(tags))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--per-hero", type=int, default=5)
@@ -92,7 +119,7 @@ def main():
                 "hero": hero["id"],
                 "buildId": hb["hero_build_id"],
                 "version": hb["version"],
-                "name": re.sub(r"\s+", " ", hb["name"]).strip()[:60],
+                **dict(zip(("name", "tag"), clean_name(hb["name"], hero["name"]))),
                 "updated": datetime.fromtimestamp(hb["last_updated_timestamp"], timezone.utc).date().isoformat(),
                 "matches30d": row["matches"],
                 "winRate": round(100 * row["wins"] / max(1, row["wins"] + row["losses"])),
