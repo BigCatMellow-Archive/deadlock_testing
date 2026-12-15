@@ -10,6 +10,12 @@ A standalone learning resource and resumable coaching session. December 14–15,
 - [Current checkpoint](CHECKPOINT.md): anonymized learner evidence, teaching corrections, and the exact unanswered exercise. Resume here.
 - [Learning arc](LEARNING-ARC.md): provisional progression and evidence requirements.
 
+## MOBA mastery field guide
+
+[Read the guide](MOBA_Mastery.md) to explore how a lane lead can become a team advantage. It revisits the strategic thinking notes, distinguishes research findings from coaching hypotheses, and includes a Wraith lesson and a replay review exercise.
+
+For the adjustable examples, [download the interactive guide](MOBA_Mastery.html) using **Download raw file** on GitHub. Open the saved HTML file in a browser. The exercises work offline.
+
 ## Related resources
 
 - [Existing Deadlock learning progression](../learning-progression-review.md)
