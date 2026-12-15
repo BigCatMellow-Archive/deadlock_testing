@@ -2873,4 +2873,7 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Green"]{--ux-paint:#82d5a0;--ux-color:var(--green)}
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Purple"]{--ux-paint:#b495ed;--ux-color:var(--purple)}
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-name{background:var(--ux-paint)}
-:is(#profile,#builder) .bp-sug-item .ux-shop-back{padding-top:32px!important}
+/* Card backs everywhere (owner request 2026-12-15): effect text starts at the top (fine if the
+   + or ✕ corner overlaps it a little), and the soul cost is larger and bold. */
+:is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-back{justify-content:flex-start;padding-top:7px}
+:is(#items,.bp-shopview) .ux-shop-cost{font-size:clamp(10px,9.5cqi,12.5px);font-weight:900;margin-top:auto;padding-bottom:4px}
