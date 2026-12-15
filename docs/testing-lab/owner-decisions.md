@@ -6,9 +6,9 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Hero Quick Buy tab | No Explore / Build / Quick Buy row inside the hero page (hero tabs already hold Quick Buy); "Edit order" opens the Build planner | (pending) |
-| 2026-12-15 | Items need filter | Picking a need keeps the same icon cards: no wide rows with descriptions and no extra "n matching items…" heading (chip + count already say it) | (pending) |
-| 2026-12-15 | Compare row labels | Role, Style, Fires, Range, Gun, Class, Magazine, Burst, RPM, Rhythm, Build mix, Abilities and Build starters show an in-game icon instead of the word (word kept as tooltip and for screen readers; shown again when art is off). Hero and Profile rows have no label | (pending) |
+| 2026-12-15 | Hero Quick Buy tab | No Explore / Build / Quick Buy row inside the hero page (hero tabs already hold Quick Buy); "Edit order" opens the Build planner | 25c637b |
+| 2026-12-15 | Items need filter | Picking a need keeps the same icon cards: no wide rows with descriptions and no extra "n matching items…" heading (chip + count already say it) | 25c637b |
+| 2026-12-15 | Compare row labels | Role, Style, Fires, Range, Gun, Class, Magazine, Burst, RPM, Rhythm, Build mix, Abilities and Build starters show an in-game icon instead of the word (word kept as tooltip and for screen readers; shown again when art is off). Hero and Profile rows have no label | 25c637b |
 | 2026-12-15 | Compare abilities | One table row per ability pair, so both heroes' abilities start at the same height all the way down | 2ae51e3 |
 | 2026-12-15 | Quick Buy: Quick build | "Quick build" button by Enemies opens the shared dialog: Play for (Balanced/Damage/Abilities/Survival segments), Counter (Filter by need buttons, multi-pick) with outlined enemy heads, Your builds list. Every quick build is saved as a named build (also in Build planner "Start from…"); Save and use replaces Quick Buy with Undo. Meta presets wait on the deadlock-api host | 96237b5 |
 | 2026-12-15 | Filter by need (Items + Quick Buy) | Eight needs: adds More damage (gun + spirit damage, fire rate) and Kill tanks (resistance shred). One row on desktop, 4 per row on tablets, 2 on phones | bf106b0 |
