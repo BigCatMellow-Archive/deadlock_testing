@@ -460,12 +460,12 @@
         }
       }
       // Right-click adds to the build, like buying in the game's shop (owner request 2026-12-14).
-      // Right-click (or Ctrl/Cmd+click) adds to the build. Firefox can be set to ignore page
-      // context menus, so the right button's mouseup adds too; one press adds once.
+      // Right-click (or Ctrl/Cmd+click) adds the item, or removes it if it's already in.
+      // Firefox can be set to ignore page context menus, so the right button's mouseup works
+      // too; one press toggles once.
       let lastAdd=0;
       const addOnly=()=>{
         if (Date.now()-lastAdd<600) return; lastAdd=Date.now();
-        if (saved.order.includes(item.name)) { announce(item.name+' is already in the build.'); return; }
         toggleItem(item.name);
         connect(item.name,{flip:false,animate:false});
       };

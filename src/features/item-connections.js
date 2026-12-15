@@ -162,6 +162,13 @@
     if(selected===name){turn(t,!flipped);return}
     select(name,false);
   });
+  // Clicking off the cards (empty space, text, the page background) unselects (owner request).
+  // Controls keep the selection so filters, the panel and the build list still work with it.
+  document.addEventListener('click',e=>{
+    if(!selected||e.button!==0||!(e.target instanceof Element))return;
+    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),dialog,.fx-toasts,.bp-order-item'))return;
+    clear();
+  });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
   const leave=()=>{if(selected)clear()};
   window.addEventListener('hashchange',leave);

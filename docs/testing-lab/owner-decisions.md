@@ -10,7 +10,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 | 2026-12-15 | Hero intro / hero banner | Hero page banner stays its normal size (matches production; big-monitor banner scaling removed). On desktops 1200px+ the hero intro splash cutout and name logo are larger instead; phones unchanged | 3d805ff |
 | 2026-12-14 | Items / Build / Quick Buy | One switch, Explore / Build / Quick Buy, at the top of all three (Quick Buy opens the hero in view or your last hero). Replaces "Open Quick Buy" and "Plan in Build planner" links | 8714129 |
 | 2026-12-14 | Quick Buy | No nav entry of its own (sidebar or More). Reached from the Build planner ("Open Quick Buy"), the hero page tab and Home's "Back to … Quick Buy" | d2066fc |
-| 2026-12-14 | Build planner | A plain click only looks at an item, never adds. Right-click (also when Firefox hides the context menu) or Ctrl/Cmd+click adds. No Build mode switch with a mouse; touch keeps it, off by default | 1d15676 |
+| 2026-12-14 | Build planner | A plain click only looks at an item, never adds. Right-click (also when Firefox hides the context menu) or Ctrl/Cmd+click adds, or removes if already in the build. Clicking off a card unselects it. No Build mode switch with a mouse; touch keeps it, off by default | 1d15676 |
 | 2026-12-14 | Build planner | Right-click an item adds it to the build (like buying in the game's shop) | aa6cdbd |
 | 2026-12-14 | Name plates | Face positions tuned per hero (HEADS in hero-intro.js) so every face sits centred on small and large banners. Retune with the contact-sheet method, never by reverting | 5ad4218 |
 | 2026-12-14 | Items selection | No floating Details / Show / ✕ bar. The picked card shows its effect, "Details ›" and a corner ✕ | dba69c5 |

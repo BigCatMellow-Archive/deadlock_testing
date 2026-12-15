@@ -9934,12 +9934,12 @@ window.CompanionQuickBuyData = {
         }
       }
       // Right-click adds to the build, like buying in the game's shop (owner request 2026-12-14).
-      // Right-click (or Ctrl/Cmd+click) adds to the build. Firefox can be set to ignore page
-      // context menus, so the right button's mouseup adds too; one press adds once.
+      // Right-click (or Ctrl/Cmd+click) adds the item, or removes it if it's already in.
+      // Firefox can be set to ignore page context menus, so the right button's mouseup works
+      // too; one press toggles once.
       let lastAdd=0;
       const addOnly=()=>{
         if (Date.now()-lastAdd<600) return; lastAdd=Date.now();
-        if (saved.order.includes(item.name)) { announce(item.name+' is already in the build.'); return; }
         toggleItem(item.name);
         connect(item.name,{flip:false,animate:false});
       };
@@ -12498,6 +12498,13 @@ window.CompanionQuickBuyData = {
     // Tapping the selected card turns it over again; the connections stay.
     if(selected===name){turn(t,!flipped);return}
     select(name,false);
+  });
+  // Clicking off the cards (empty space, text, the page background) unselects (owner request).
+  // Controls keep the selection so filters, the panel and the build list still work with it.
+  document.addEventListener('click',e=>{
+    if(!selected||e.button!==0||!(e.target instanceof Element))return;
+    if(e.target.closest('.ux-shop-tile,.ux-rel-panel,button,a,input,select,textarea,label,summary,[role="button"],[tabindex]:not([tabindex="-1"]),dialog,.fx-toasts,.bp-order-item'))return;
+    clear();
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.querySelector('dialog[open]')){const t=tiles().find(x=>x.dataset.itemTip===selected);clear();t?.focus()}});
   const leave=()=>{if(selected)clear()};

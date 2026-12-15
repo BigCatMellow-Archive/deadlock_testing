@@ -104,6 +104,8 @@ async function outlined(p, sel, tag, what) {
     const sel = await p.evaluate(() => { const r = document.querySelector('.ux-rel-panel')?.getBoundingClientRect(); const t = document.querySelector('#itemGrid .ux-shop-tile[aria-pressed=true]');
       return { bar: r ? r.width > 2 : false, details: !!t?.querySelector('.ux-tile-details'), x: !!t?.querySelector('.ux-tile-x') }; });
     check(!sel.bar && sel.details && sel.x, `${tag} Items selection: no floating bar, Details and ✕ on the card (${JSON.stringify(sel)})`);
+    if (desk) { await p.mouse.click(1430, 450); await p.waitForTimeout(400);
+      check(await p.locator('#itemGrid .ux-shop-tile[aria-pressed=true]').count() === 0, `${tag} clicking off a card unselects it (Items)`); }
     if (!desk) {
       // Approved 2026-12-14: phone scrolls inside the page so the bottom bar stays locked.
       await open('items'); await p.mouse.move(200, 400); for (let i = 0; i < 5; i++) await p.mouse.wheel(0, 500); await p.waitForTimeout(400);
@@ -126,6 +128,7 @@ async function outlined(p, sel, tag, what) {
       const after2 = await p.locator('#builder .bp-order-list > li').count();
       check(after2 === after + 1, `${tag} right-click adds without contextmenu (Firefox) (${after} -> ${after2})`);
       const t3 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      const n3 = await t3.getAttribute('data-item-tip');
       await t3.click({ modifiers: ['Control'] }); await p.waitForTimeout(700);
       const after3 = await p.locator('#builder .bp-order-list > li').count();
       check(after3 === after2 + 1, `${tag} Ctrl+click adds to the build (${after2} -> ${after3})`);
@@ -134,6 +137,12 @@ async function outlined(p, sel, tag, what) {
       const after4 = await p.locator('#builder .bp-order-list > li').count();
       check(after4 === after3, `${tag} plain click only looks, never adds (${after3} -> ${after4})`);
       check(await p.locator('#builder .bp-builder').isHidden(), `${tag} no Build mode switch with a mouse`);
+      await p.locator(`#builder .bp-catalog .ux-shop-tile[data-item-tip="${n3}"]`).click({ button: 'right' }); await p.waitForTimeout(700);
+      const after5 = await p.locator('#builder .bp-order-list > li').count();
+      check(after5 === after4 - 1, `${tag} right-click on an item in the build removes it (${after4} -> ${after5})`);
+      await p.locator('#builder .bp-catalog .ux-shop-tile').first().click(); await p.waitForTimeout(400);
+      await p.mouse.click(1430, 450); await p.waitForTimeout(400);
+      check(await p.locator('#builder .ux-shop-tile.is-flipped, #builder .ux-focus').count() === 0, `${tag} clicking off a card unselects it (Build planner)`);
     }
     check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);
