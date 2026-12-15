@@ -6,11 +6,11 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Hero page header | Quick Buy tab shows the same full hero header as Abilities/Overview and the hero browser (phone portrait was shrunk by a leftover rule) | (this pass) |
-| 2026-12-15 | Whole app | Second hint trim: no Esc/Back chip in dialogs (✕ and Cancel already there), no search hint line, no item-filter explanation, no "Tap a label…" in Quick view, no backup/“Saved locally”/motion notes in Settings, no second "+ Log playtest" in the empty Playtests box, Team builder hides empty "Your team needs"/"Against them" cards | (this pass) |
-| 2026-12-15 | Page titles | Every page title has the same game font, weight, size and emblem (Build planner, Team builder, Playtests brought up to Heroes/Items) | (this pass) |
-| 2026-12-15 | Dialogs | Search closes with the same ✕ as every other dialog | (this pass) |
-| 2026-12-15 | Explore / Build / Quick Buy switch | Same width on the hero Quick Buy tab as on Items and the Build planner | (this pass) |
+| 2026-12-15 | Hero page header | Quick Buy tab shows the same full hero header as Abilities/Overview and the hero browser (phone portrait was shrunk by a leftover rule) | a4029d6 |
+| 2026-12-15 | Whole app | Second hint trim: no Esc/Back chip in dialogs (✕ and Cancel already there), no search hint line, no item-filter explanation, no "Tap a label…" in Quick view, no backup/“Saved locally”/motion notes in Settings, no second "+ Log playtest" in the empty Playtests box, Team builder hides empty "Your team needs"/"Against them" cards | a4029d6 |
+| 2026-12-15 | Page titles | Every page title has the same game font, weight, size and emblem (Build planner, Team builder, Playtests brought up to Heroes/Items) | a4029d6 |
+| 2026-12-15 | Dialogs | Search closes with the same ✕ as every other dialog | a4029d6 |
+| 2026-12-15 | Explore / Build / Quick Buy switch | Same width on the hero Quick Buy tab as on Items and the Build planner | a4029d6 |
 | 2026-12-15 | Hero intro | Vertical (portrait) monitors: stacked layout, big character on top, name logo below | b0f2954 |
 | 2026-12-15 | Hero intro / hero banner | Hero page banner stays its normal size (matches production; big-monitor banner scaling removed). On desktops 1200px+ the hero intro splash cutout and name logo are larger instead; phones unchanged | 3d805ff |
 | 2026-12-14 | Items / Build / Quick Buy | One switch, Explore / Build / Quick Buy, at the top of all three (Quick Buy opens the hero in view or your last hero). Replaces "Open Quick Buy" and "Plan in Build planner" links | 8714129 |
