@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Compare stage | Left scene art sits behind its hero on wide screens (box sized to the figure); each name has a brass down arrow beside it to show it opens the hero list | (pending) |
+| 2026-12-15 | Compare stage | Left scene art sits behind its hero on wide screens (box sized to the figure); each name has a brass down arrow beside it to show it opens the hero list | 587e59e |
 | 2026-12-15 | Quick build: Popular builds | Top of the Quick build sheet lists each hero's 5 most-played (was 3; owner asked for 5) in-game published builds (last 30 days, English names first) with games and win rate; site/channel tags like [Lockbuilds.com] are moved to a small line under the name; "Use" swaps Quick Buy with Undo. Same builds in Build planner "Start from…" under Popular builds. Offline snapshot, source + date shown; refresh with tests/fetch_meta_builds.py | a86a843 |
 | 2026-12-15 | Compare row icons | Hovering (or tapping on phone) a row icon opens the shared tooltip with just the row name (e.g. "Burst size", "Fire rate (RPM)"); no explanation text (owner correction) | c9c8491 |
 | 2026-12-15 | Hero Quick Buy tab | No Explore / Build / Quick Buy row inside the hero page (hero tabs already hold Quick Buy); "Edit order" opens the Build planner | 25c637b |
