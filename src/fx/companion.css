@@ -2873,4 +2873,4 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Green"]{--ux-paint:#82d5a0;--ux-color:var(--green)}
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile[data-color="Purple"]{--ux-paint:#b495ed;--ux-color:var(--purple)}
 :is(#profile,#builder) .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-name{background:var(--ux-paint)}
-:is(#profile,#builder) .bp-sug-item .ux-shop-back{padding-top:22px!important}
+:is(#profile,#builder) .bp-sug-item .ux-shop-back{padding-top:32px!important}
