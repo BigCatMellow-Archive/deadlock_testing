@@ -205,6 +205,8 @@ async function outlined(p, sel, tag, what) {
     check(sug.n > 0 && sug.cards && !sug.text && sug.w <= 3 && sug.bg !== 'rgba(0, 0, 0, 0)', `${tag} suggested items are tier-style cards with a + (${JSON.stringify(sug)})`);
     if (sug.n) { await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(400);
       check(await p.locator('#builder .bp-sug-item .ux-shop-tile.is-flipped .ux-shop-effect').count() === 1, `${tag} tapping a suggested card shows its effect on the back`);
+      check(await p.locator('#builder .bp-sug-item').first().locator('.bp-sug-add').isHidden(), `${tag} + only on the front of a suggested card`);
+      await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
       const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-sug-add').first().click(); await p.waitForTimeout(500);
       check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} suggested + adds the item to the build`); }
     const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-shop .ux-shop-tile').length);

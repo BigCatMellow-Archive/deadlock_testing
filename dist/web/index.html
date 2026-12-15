@@ -3416,6 +3416,8 @@ html:not(.art-disabled) .mb-glyph-pair .mb-native-glyph~.mb-fallback-glyph{displ
    + or ✕ corner overlaps it a little), and the soul cost is larger and bold. */
 :is(#items,.bp-shopview) .ux-shop-tile.is-flipped .ux-shop-back{justify-content:flex-start;padding-top:7px}
 :is(#items,.bp-shopview) .ux-shop-cost{font-size:clamp(10px,9.5cqi,12.5px);font-weight:900;margin-top:auto;padding-bottom:4px}
+/* The + is only on the front of a suggested card (owner request 2026-12-15). */
+:is(#profile,#builder) .bp-sug-item:has(>.ux-shop-tile.is-flipped) .bp-sug-add{display:none}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
