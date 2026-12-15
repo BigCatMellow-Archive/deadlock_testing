@@ -1,0 +1,25 @@
+# MOBA coaching for Deadlock
+
+A standalone learning resource and resumable coaching session. December 14–15, 2026. The goal is to develop independent decision-making, not memorize a build or copy professional play.
+
+## Start here
+
+- [Coaching method](COACHING-METHOD.md): operating instructions for an AI teacher.
+- [Foundations and lessons](FOUNDATIONS.md): the material covered so far, organized by dependency.
+- [Strategic thinking](STRATEGIC-THINKING.md): insights from the parallel discussion of Faker and game theory; a conceptual bridge to later lessons.
+- [Current checkpoint](CHECKPOINT.md): anonymized learner evidence, teaching corrections, and the exact unanswered exercise. Resume here.
+- [Learning arc](LEARNING-ARC.md): provisional progression and evidence requirements.
+
+## Related resources
+
+- [Existing Deadlock learning progression](../learning-progression-review.md)
+- [Existing Rung rotation lesson](../rung-rotation-lesson.md) and [practice page](../wiki/Rotation-practice.md)
+- [Souls and economy](../wiki/Gameplay-03-Souls-and-the-economy.md)
+- [Lane movement and map control](../wiki/Gameplay-04-Lane-movement-and-map-control.md)
+- [MOBA fundamentals](../wiki/MOBA-Fundamentals.md)
+- [Battlefield image](../wiki/art/game/learn/battlefield.png) and [map metadata](../wiki/art/game/learn/map-snapshot.json)
+- [Project clear-writing standard](../clear-writing.md)
+
+This is a coaching archive, not a new published Wiki chapter or an application feature. It preserves the substantive lessons, reasoning and current state, not a verbatim chat transcript. Personal details unrelated to instruction are excluded. Scenario times, percentages and rewards are teaching assumptions, not current game statistics. Patch-specific claims require verification. No real match performance has been observed in this session.
+
+Source basis: ongoing Deadlock coaching conversation, the revised December 15 lesson, the recovered conceptual summary of the separate Faker/game-theory discussion (not its complete transcript), and the current Rung teaching contract. See the method file for pinned references.
