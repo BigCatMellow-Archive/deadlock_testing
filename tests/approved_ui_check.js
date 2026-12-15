@@ -119,6 +119,21 @@ async function outlined(p, sel, tag, what) {
       await t.click({ button: 'right' }); await p.waitForTimeout(600);
       const after = await p.locator('#builder .bp-order-list > li').count();
       check(after === before + 1, `${tag} right-click adds ${nm} to the build (${before} -> ${after})`);
+      // Firefox can hide contextmenu from pages: right-click must still add, once.
+      await p.evaluate(() => window.addEventListener('contextmenu', e => e.stopImmediatePropagation(), true));
+      const t2 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      await t2.click({ button: 'right' }); await p.waitForTimeout(700);
+      const after2 = await p.locator('#builder .bp-order-list > li').count();
+      check(after2 === after + 1, `${tag} right-click adds without contextmenu (Firefox) (${after} -> ${after2})`);
+      const t3 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      await t3.click({ modifiers: ['Control'] }); await p.waitForTimeout(700);
+      const after3 = await p.locator('#builder .bp-order-list > li').count();
+      check(after3 === after2 + 1, `${tag} Ctrl+click adds to the build (${after2} -> ${after3})`);
+      const t4 = p.locator('#builder .bp-catalog .ux-shop-tile:not(.is-in-build)').first();
+      await t4.click(); await p.waitForTimeout(500);
+      const after4 = await p.locator('#builder .bp-order-list > li').count();
+      check(after4 === after3, `${tag} plain click only looks, never adds (${after3} -> ${after4})`);
+      check(await p.locator('#builder .bp-builder').isHidden(), `${tag} no Build mode switch with a mouse`);
     }
     check(await p.locator('#nav a[data-nav="quickbuy"]:visible, .ux-mobile-nav a[data-nav="quickbuy"]').count() === 0, `${tag} no Quick Buy nav entry`);
     await open('home'); check(await p.locator('.dc-home-music').count() === 0, `${tag} no Play music button`);

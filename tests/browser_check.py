@@ -1113,17 +1113,17 @@ with sync_playwright() as p:
             }""")
         clear.click()
         goal.get_by_role("button", name="All items").click()
-        # Build mode (on by default): tapping shop tiles adds them in order and lights connections.
-        expect(planner.get_by_role("button", name="Build mode")).to_have_attribute("aria-pressed", "true")
+        # With a mouse a click only looks; right-click adds in order and lights connections.
+        expect(planner.get_by_role("button", name="Build mode")).to_be_hidden()
         search = planner.get_by_role("searchbox", name="Search build items")
         search.fill("Extra Charge")
-        shop.locator('[data-item-tip="Extra Charge"]').click()
+        shop.locator('[data-item-tip="Extra Charge"]').click(button="right")
         panel = page.locator(".ux-rel-panel")
         expect(panel.locator("h3")).to_have_text("Extra Charge")
         expect(panel.get_by_role("button", name="Remove Extra Charge from build")).to_be_visible()
         expect(shop.locator('[data-item-tip="Extra Charge"] .bp-in-build')).to_have_text("1")
         search.fill("Rapid Rounds")
-        shop.locator('[data-item-tip="Rapid Rounds"]').click()
+        shop.locator('[data-item-tip="Rapid Rounds"]').click(button="right")
         expect(planner.locator(".bp-order-item")).to_have_count(2)
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
         expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
@@ -1159,8 +1159,7 @@ with sync_playwright() as p:
         page.keyboard.press("Home")
         page.keyboard.press("Enter")
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        # Build mode off: tapping shows the item like the Items tab; the panel can still add it.
-        planner.get_by_role("button", name="Build mode").click()
+        # A plain click shows the item like the Items tab; the panel can still add it.
         search.fill("Extra Spirit")
         shop.locator('[data-item-tip="Extra Spirit"]').click()
         expect(shop.locator('[data-item-tip="Extra Spirit"]')).to_have_class(re.compile(r"\bis-flipped\b"))

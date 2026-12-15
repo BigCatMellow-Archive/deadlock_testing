@@ -312,7 +312,10 @@
       });
     }
     const saved = drafts.get(hero.id);
-    if (saved.building === undefined) saved.building = true;
+    // A click looks at an item; it never adds by itself (owner request). With a mouse,
+    // right-click or Ctrl/Cmd+click adds, so Build mode is only offered on touch screens.
+    const mouse = typeof matchMedia==='function' && matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if (saved.building === undefined || mouse) saved.building = false;
     saved.selected = '';
     const box = node('section','bp-root');
     const heading = node('h3','qb-title','Your list');
@@ -336,6 +339,7 @@
     builder.setAttribute('aria-pressed',String(saved.building));
     builder.append(node('span','bp-builder-box'),node('span','bp-builder-text','Build mode'));
     builder.title = 'On: tap items to add or remove them. Off: tap to see what an item does.';
+    builder.hidden = mouse;
     const group = node('div','ux-segments bp-goals');
     group.setAttribute('role','group');
     group.setAttribute('aria-label','Build goal');
@@ -456,13 +460,19 @@
         }
       }
       // Right-click adds to the build, like buying in the game's shop (owner request 2026-12-14).
-      tile.addEventListener('contextmenu',e=>{
-        e.preventDefault();
+      // Right-click (or Ctrl/Cmd+click) adds to the build. Firefox can be set to ignore page
+      // context menus, so the right button's mouseup adds too; one press adds once.
+      let lastAdd=0;
+      const addOnly=()=>{
+        if (Date.now()-lastAdd<600) return; lastAdd=Date.now();
         if (saved.order.includes(item.name)) { announce(item.name+' is already in the build.'); return; }
         toggleItem(item.name);
         connect(item.name,{flip:false,animate:false});
-      });
-      tile.addEventListener('click',()=>{
+      };
+      tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOnly(); });
+      tile.addEventListener('mouseup',e=>{ if (e.button===2) addOnly(); });
+      tile.addEventListener('click',e=>{
+        if (e.ctrlKey||e.metaKey) { e.preventDefault(); addOnly(); return; }
         if (saved.building) {
           toggleItem(item.name);
           connect(item.name,{flip:false});
