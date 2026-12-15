@@ -6,7 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
-| 2026-12-15 | Filter by need (Items + Quick Buy) | Eight needs: adds More damage (gun + spirit damage, fire rate) and Kill tanks (resistance shred). One row on desktop, 4 per row on tablets, 2 on phones | (pending) |
+| 2026-12-15 | Filter by need (Items + Quick Buy) | Eight needs: adds More damage (gun + spirit damage, fire rate) and Kill tanks (resistance shred). One row on desktop, 4 per row on tablets, 2 on phones | bf106b0 |
 | 2026-12-15 | Build planner selection | No selection bar (name / Details / Show / ✕ / Remove), same as Items. The picked card's back shows "Details ›" only (no +, owner correction 2026-12-15); ✕ in the corner unselects. Bar stays for screen readers only | 96e7e55 |
 | 2026-12-15 | Build planner suggested items | The + shows only on the front of the card, not on the flipped back | ac6dad2 |
 | 2026-12-15 | Card backs (all shop cards) | Effect text starts at the top of the back (the + / ✕ corner may overlap it a little); soul cost larger and bold | c731372 |
