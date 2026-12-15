@@ -40,8 +40,12 @@
   function position(b){
     const r=b.getBoundingClientRect(),pad=10,gap=8,w=tip.offsetWidth,h=tip.offsetHeight;
     let x=r.right+gap,y=r.top+(r.height-h)/2;
+    // A name-only label sits above its icon so it never covers the values beside it.
+    if(tip.classList.contains('is-name-only')){x=r.left+(r.width-w)/2;y=r.top-gap-h;if(y<pad)y=r.bottom+gap}
+    else {
     if(x+w>innerWidth-pad)x=r.left-gap-w;
     if(x<pad){x=Math.max(pad,Math.min(r.left,innerWidth-w-pad));y=r.bottom+gap;if(y+h>innerHeight-pad)y=r.top-gap-h}
+    }
     tip.style.left=Math.max(pad,Math.min(x,innerWidth-w-pad))+'px';
     tip.style.top=Math.max(pad,Math.min(y,innerHeight-h-pad))+'px';
   }
@@ -52,10 +56,12 @@
     hide();anchor=b;shownName=item.name;
     const modal=b.closest('dialog[open]'),host=modal||document.body;if(tip.parentElement!==host)host.append(tip);
     const head=node('div','tip-head'),meta=node('div');
+    tip.classList.remove('is-name-only');
     if(item.ability){
       delete tip.dataset.color;
-      meta.append(node('h3','',item.name),node('div','tip-meta',b.dataset.abilitySlot||'Ability'));
-      head.append(meta);tip.replaceChildren(head,node('p','',item.effect));
+      const slot=b.dataset.abilitySlot??'Ability';
+      meta.append(node('h3','',item.name));if(slot)meta.append(node('div','tip-meta',slot));
+      head.append(meta);tip.replaceChildren(head);if(item.effect)tip.append(node('p','',item.effect));tip.classList.toggle('is-name-only',!slot&&!item.effect);
     }else{
       const art=node('div');art.innerHTML=itemArt(item);
       const category=cats[colors.indexOf(item.color)],tier=item.tier===5?'Street Brawl legendary':'Tier '+item.tier+' · '+[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls (standard)';

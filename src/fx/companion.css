@@ -2930,3 +2930,7 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 /* Compare icon labels are buttons that open the shared tooltip; no button chrome. */
 #compare .ux-compare-table th button.ux-cmp-label{background:none;border:0;box-shadow:none;padding:4px;min-height:44px;min-width:44px;cursor:help;color:inherit;align-items:center}
 #compare .ux-compare-table th button.ux-cmp-label:hover .ux-cmp-icon{color:var(--zip-brass,#bca477)}
+/* Name-only tooltip (Compare row icons): just the label, no divider or spare space. */
+#companion-item-tooltip.is-name-only{padding:8px 12px;min-width:0;width:auto}
+#companion-item-tooltip.is-name-only .tip-head{border:0;margin:0;padding:0}
+#companion-item-tooltip.is-name-only h3{margin:0;font-size:.95rem}
