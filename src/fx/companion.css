@@ -2991,3 +2991,16 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
   #learn .lab-contents>summary .lab-contents-current{display:inline;text-transform:none;letter-spacing:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #learn .lab-contents>summary .lab-contents-all{display:inline;margin-inline-start:auto;opacity:.65;flex:none}
 }
+
+/* Item Details dialog: the item's own in-game numbers, grouped like the in-game shop tooltip. */
+#itemDialogBody .item-sec{clear:both;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--game-frame,#3a3631)}
+#itemDialogBody .item-sec h3{margin:0 0 6px;font:800 .82rem/1 var(--game-head,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#itemDialogBody .item-sec-active h3{color:#e9c46a}
+#itemDialogBody .item-sec p{margin:0 0 10px;line-height:1.45}
+#itemDialogBody .item-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0}
+#itemDialogBody .item-stats>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px;padding:8px 10px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--game-frame,#3a3631)}
+#itemDialogBody .item-stats dt{font-size:.8rem;color:var(--muted);line-height:1.25}
+#itemDialogBody .item-stats dd{margin:0;font-weight:800;font-size:1.15rem;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+#itemDialogBody .item-scale{font-size:.72rem;font-weight:700;color:#c9a2f2;margin-left:4px}
+#itemDialogBody .item-links{flex-wrap:wrap}
+#itemDialogBody .item-dialog-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.85rem}

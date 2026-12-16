@@ -77,7 +77,9 @@
         pairing.append(node('strong','','Pairs with '+b.dataset.pairingAbility),node('p','',b.dataset.pairingReason));
         tip.append(pairing);
       }
-      const stats=item.stats;
+      // Hand-verified stats first; otherwise the item's base stats from the in-game data snapshot.
+      const base=item.details?.sections?.find(s=>s.kind==='innate')?.stats;
+      const stats=item.stats||base?.map(([v,l])=>[v,l]);
       if(stats){
         const list=node('dl','tip-stats');
         for(const [value,label] of stats){
@@ -88,9 +90,9 @@
           list.append(term,node('dd','',value));
         }
         const statsGroup=node('div','lab-tip-stats');statsGroup.append(node('div','lab-kicker','Item stats'),list);tip.append(statsGroup);
-        const verified = new Date(item.statsVerifiedOn + 'T00:00:00Z');
+        const verified = new Date((item.stats?item.statsVerifiedOn:item.details.fetchedOn) + 'T00:00:00Z');
         tip.append(node('p','tip-note','Default stats · '+statDate.format(verified)+' snapshot'));
-      }else tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
+      }else if(!item.details)tip.append(node('p','tip-note',item.limited?'Exact effect or trigger not verified.':'Exact numerical stats not yet verified.'));
       // Same way to the full item details as the Items page's flipped card: a Details button.
       if(!modal&&typeof openItem==='function'){
         const more=node('button','tip-details','Details');more.type='button';

@@ -125,7 +125,31 @@ def load():
                 if not isinstance(item, str) or item not in ids:
                     raise ValueError(f"{context}: {stage['label']} references unknown item {item!r}")
     meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
+    attach_item_details(items, ids)
     return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
+
+
+def attach_item_details(items, item_ids):
+    """Optional snapshot of in-game item numbers (tests/fetch_item_details.py), shown by Details."""
+    path = SOURCE / "item-details.json"
+    if not path.exists():
+        return
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    found = snapshot.get("items", {})
+    unknown = sorted(set(found) - item_ids)
+    if unknown:
+        raise ValueError(f"item-details.json: unknown items {unknown}")
+    for item in items:
+        record = found.get(item["id"])
+        if not record:
+            continue
+        for section in record.get("sections", []):
+            if section.get("kind") not in ("innate", "passive", "active"):
+                raise ValueError(f"item-details.json: {item['id']}: unknown section {section.get('kind')!r}")
+            for row in section.get("stats", []):
+                if not isinstance(row, list) or len(row) not in (2, 3) or not all(isinstance(t, str) and t for t in row):
+                    raise ValueError(f"item-details.json: {item['id']}: stats must be [value, label(, scaling)]")
+        item["details"] = {"sections": record["sections"], "fetchedOn": snapshot.get("fetchedOn", "")}
 
 
 def load_meta_builds(hero_ids, item_ids):
