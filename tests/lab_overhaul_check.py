@@ -17,14 +17,24 @@ with sync_playwright() as p:
             page.goto(HTML+"#heroes")
             page.wait_for_function("Boolean(window.CompanionUX)")
             expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","gallery")
-            expect(page.locator(".lab-mix-legend")).to_be_visible()
-            expect(page.locator(".lab-mix-key")).to_have_count(3)
+            # Owner request 2026-12-16: no search, legend or Gallery/Index row; Filters on the title row, layout inside it.
+            expect(page.locator("#heroSearch")).to_be_hidden()
+            expect(page.locator(".lab-mix-legend")).to_have_count(0)
+            expect(page.locator(".lab-hero-title #filterToggle")).to_be_visible()
             gallery_height=page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]
-            page.get_by_role("button",name="Index",exact=True).click()
+            page.locator("#filterToggle").click()
+            page.locator("#ux-filters .lab-roster-layout button[data-view=index]").click()
             expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","index")
-            assert page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]<gallery_height
-            page.get_by_role("button",name="Gallery",exact=True).click()
+            page.locator("#ux-filters .lab-roster-layout button[data-view=gallery]").click()
             expect(page.locator("#heroes")).to_have_attribute("data-lab-roster","gallery")
+            page.keyboard.press("Escape")
+            page.locator("#ux-filters").wait_for(state="hidden")
+            page.locator("#filterToggle").click()
+            page.locator("#ux-filters .lab-roster-layout button[data-view=index]").click()
+            page.keyboard.press("Escape")
+            page.locator("#ux-filters").wait_for(state="hidden")
+            assert page.locator("#heroGrid .ux-card-stage").first.bounding_box()["height"]<gallery_height
+            page.evaluate("CompanionUX.setRosterView('gallery')")
             page.locator("#filterToggle").click()
             expect(page.locator("#ux-filters")).to_be_visible()
             # Apply any non-Any choice that actually matches heroes.

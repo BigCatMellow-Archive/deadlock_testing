@@ -3508,6 +3508,28 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 :is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait):has(img[data-art^="hero-minimap:"]):not(:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait) *){zoom:1.15}
 /* Empty enemy slots (+) match the bigger faces beside them. */
 .mb-team>.mb-slot:not(:has(img[data-art^="hero-minimap:"])){zoom:1.15}
+/* Phone/desktop trim (owner request 2026-12-16).
+   Heroes: no search row, legend or Gallery/Index row; Filters sits on the title row beside the count. */
+#heroes #heroFilters{display:none!important}
+#heroes .lab-hero-title{display:flex;align-items:center;gap:10px}
+#heroes .lab-hero-title>#filterToggle{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:40px;padding:8px 16px;font-size:.8rem}
+#heroes .lab-hero-title>#filterToggle+#heroCount{margin-inline-start:0}
+/* Filter by need on phones: one compact 4 x 2 block, everything visible, no sideways scroll. */
+@media(max-width:480px){
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #items .lab-needs>.lab-kicker{display:none}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
+}
+/* Learn contents: one page scroll, never a box that scrolls inside the page. Phone summary names the lesson. */
+#learn .zip-toc,#learn .hb-toc{max-height:none!important;overflow:visible!important}
+#learn .lab-contents>summary .lab-contents-current,#learn .lab-contents>summary .lab-contents-all{display:none}
+@media(max-width:760px){
+  #learn .lab-contents>summary{display:flex;align-items:center;gap:8px}
+  #learn .lab-contents>summary .lab-contents-label{display:none}
+  #learn .lab-contents>summary .lab-contents-current{display:inline;text-transform:none;letter-spacing:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #learn .lab-contents>summary .lab-contents-all{display:inline;margin-inline-start:auto;opacity:.65;flex:none}
+}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -12052,10 +12074,18 @@ window.CompanionQuickBuyData = {
       group.append(row);parent.append(group)
     }
   }
+  // Gallery / Index lives in the Filters dialog (owner request 2026-12-16: nothing between Filters and the cards).
+  function rosterLayoutGroup(parent,redraw){
+    if(!ux.setRosterView)return;
+    const mode=byId('heroes').dataset.labRoster||'gallery',group=el('div','ux-filter-block lab-roster-layout'),row=el('div','ux-chip-row');
+    group.append(el('h3','','Layout'));
+    for(const [v,label] of [['gallery','Gallery'],['index','Index']]){const b=button(label,()=>{ux.setRosterView(v);redraw()});b.dataset.view=v;b.setAttribute('aria-pressed',String(mode===v));row.append(b)}
+    group.append(row);parent.prepend(group);
+  }
   function openFilters(opener){
     modal('filters','Filter heroes',(body,footer,d)=>{
       const done=button('',()=>d.close(),'primary');
-      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
+      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);rosterLayoutGroup(body,redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
       footer.append(button('Reset',()=>{clearFilters();redraw()}),done);redraw()
     },opener)
   }
@@ -12539,25 +12569,12 @@ window.CompanionQuickBuyData = {
   const shelfHead=el('div','lab-section-head');shelfHead.append(favoriteHeading);
   const browse=el('a','lab-text-link','All heroes →');browse.href='#heroes';shelfHead.append(browse);
   spread.after(shelf);shelf.append(shelfHead,favorites);
-  const viewBar=el('div','lab-roster-toolbar');
-  const legend=el('div','lab-mix-legend');legend.setAttribute('aria-label','Suggested build distribution legend');
-  legend.append(el('span','lab-mix-caption','Build mix'));
-  cats.forEach((label,i)=>{
-    const key=el('span','lab-mix-key');const swatch=el('span','lab-mix-swatch '+colors[i].toLowerCase());
-    swatch.setAttribute('aria-hidden','true');key.append(swatch,el('span','',label));legend.append(key);
-  });
-  viewBar.append(legend);
-  const viewModes=el('div','ux-segments lab-roster-views');viewModes.setAttribute('role','group');viewModes.setAttribute('aria-label','Roster layout');
-  const setRosterView=mode=>{
-    byId('heroes').dataset.labRoster=mode;
-    for(const control of viewModes.children)control.setAttribute('aria-pressed',String(control.dataset.view===mode));
-    fitRosterDeco();
-  };
-  for(const [mode,label] of [['gallery','Gallery'],['index','Index']]){
-    const b=button(label,()=>setRosterView(mode));b.dataset.view=mode;viewModes.append(b);
-  }
-  viewBar.append(viewModes);
-  byId('heroFilters').after(viewBar);
+  // Heroes: no search box, Build mix legend or Gallery/Index row; Filters sits on the title row
+  // beside the count, and the layout choice is inside the Filters dialog (owner request 2026-12-16).
+  const setRosterView=mode=>{byId('heroes').dataset.labRoster=mode;fitRosterDeco()};
+  ux.setRosterView=setRosterView;
+  const heroTitle=byId('heroCount')?.parentElement;
+  if(heroTitle){heroTitle.classList.add('lab-hero-title');byId('heroCount').before(byId('filterToggle'))}
   setRosterView('gallery');
   const edition=el('div','lab-edition','Testing lab · Refined edition');
   byId('nav').querySelector('.ux-sidebar-brand').after(edition);
@@ -14117,8 +14134,12 @@ window.DeadlockHandbookSources={
   progress.setAttribute('aria-live','polite');empty.hidden=true;
   const meter=make('progress','lab-reading-meter');meter.max=lessons.length;meter.value=0;meter.setAttribute('aria-label','Lessons marked complete');
   const groupBar=make('div','hb-groups');groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Learning level');
-  const contents=make('details','lab-contents');contents.open=true;
-  contents.append(make('summary','','Lesson contents'),toc);
+  // Phone: contents start closed and the summary names the lesson being read (owner request 2026-12-16).
+  const phone=()=>matchMedia('(max-width:760px)').matches;
+  const contents=make('details','lab-contents');contents.open=!phone();
+  const contentsCurrent=make('span','lab-contents-current','');
+  const contentsSummary=make('summary','');contentsSummary.append(make('span','lab-contents-label','Lesson contents'),contentsCurrent,make('span','lab-contents-all','All lessons'));
+  contents.append(contentsSummary,toc);
   const readingStatus=make('div','lab-reading-status');readingStatus.append(progress,meter);
   root.before(groupBar,readingStatus,shell);shell.append(contents,reader);reader.append(root,empty,pager);
   let activeGroup='Fundamentals',shown='',groupButtons=[],chapterButtons=[];
@@ -14128,7 +14149,7 @@ window.DeadlockHandbookSources={
     b.dataset.group=group;groupBar.append(b);groupButtons.push(b)
   }
   for(const [i,l] of lessons.entries()){
-    const b=btn('',()=>selectLesson(l.id));
+    const b=btn('',()=>{if(phone())contents.open=false;selectLesson(l.id)});
     b.append(make('span','',String(lessons.filter(x=>x.group===l.group).indexOf(l)+1).padStart(2,'0')),make('span','',l.title),make('span','zip-read-check',''));
     b.dataset.chapter=l.id;toc.append(b);chapterButtons.push(b)
   }
@@ -14138,6 +14159,8 @@ window.DeadlockHandbookSources={
     const visible=lessons.filter(l=>q?matches(q,$id(l.id).textContent):l.group===activeGroup);
     const lesson=visible.find(l=>l.id===requested?.id)||visible[0];
     shown=lesson?.id||'';
+    if(lesson)contentsCurrent.textContent=String(lessons.filter(x=>x.group===lesson.group).indexOf(lesson)+1).padStart(2,'0')+' · '+lesson.title;
+    if(q)contents.open=true;
     if(lesson&&remember&&!learn.hidden){reading.last=lesson.id;save()}
     chapters.forEach(c=>{c.hidden=c.id!==shown;c.open=c.id===shown});
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));

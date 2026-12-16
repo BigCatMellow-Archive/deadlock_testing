@@ -286,10 +286,18 @@
       group.append(row);parent.append(group)
     }
   }
+  // Gallery / Index lives in the Filters dialog (owner request 2026-12-16: nothing between Filters and the cards).
+  function rosterLayoutGroup(parent,redraw){
+    if(!ux.setRosterView)return;
+    const mode=byId('heroes').dataset.labRoster||'gallery',group=el('div','ux-filter-block lab-roster-layout'),row=el('div','ux-chip-row');
+    group.append(el('h3','','Layout'));
+    for(const [v,label] of [['gallery','Gallery'],['index','Index']]){const b=button(label,()=>{ux.setRosterView(v);redraw()});b.dataset.view=v;b.setAttribute('aria-pressed',String(mode===v));row.append(b)}
+    group.append(row);parent.prepend(group);
+  }
   function openFilters(opener){
     modal('filters','Filter heroes',(body,footer,d)=>{
       const done=button('',()=>d.close(),'primary');
-      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
+      const redraw=()=>{filterGroups(body,rosterFilterIds(),redraw);rosterLayoutGroup(body,redraw);done.textContent='Show '+heroes.filter(h=>filtered(h)).length+' heroes';ux.syncRosterMode()};
       footer.append(button('Reset',()=>{clearFilters();redraw()}),done);redraw()
     },opener)
   }
@@ -773,25 +781,12 @@
   const shelfHead=el('div','lab-section-head');shelfHead.append(favoriteHeading);
   const browse=el('a','lab-text-link','All heroes →');browse.href='#heroes';shelfHead.append(browse);
   spread.after(shelf);shelf.append(shelfHead,favorites);
-  const viewBar=el('div','lab-roster-toolbar');
-  const legend=el('div','lab-mix-legend');legend.setAttribute('aria-label','Suggested build distribution legend');
-  legend.append(el('span','lab-mix-caption','Build mix'));
-  cats.forEach((label,i)=>{
-    const key=el('span','lab-mix-key');const swatch=el('span','lab-mix-swatch '+colors[i].toLowerCase());
-    swatch.setAttribute('aria-hidden','true');key.append(swatch,el('span','',label));legend.append(key);
-  });
-  viewBar.append(legend);
-  const viewModes=el('div','ux-segments lab-roster-views');viewModes.setAttribute('role','group');viewModes.setAttribute('aria-label','Roster layout');
-  const setRosterView=mode=>{
-    byId('heroes').dataset.labRoster=mode;
-    for(const control of viewModes.children)control.setAttribute('aria-pressed',String(control.dataset.view===mode));
-    fitRosterDeco();
-  };
-  for(const [mode,label] of [['gallery','Gallery'],['index','Index']]){
-    const b=button(label,()=>setRosterView(mode));b.dataset.view=mode;viewModes.append(b);
-  }
-  viewBar.append(viewModes);
-  byId('heroFilters').after(viewBar);
+  // Heroes: no search box, Build mix legend or Gallery/Index row; Filters sits on the title row
+  // beside the count, and the layout choice is inside the Filters dialog (owner request 2026-12-16).
+  const setRosterView=mode=>{byId('heroes').dataset.labRoster=mode;fitRosterDeco()};
+  ux.setRosterView=setRosterView;
+  const heroTitle=byId('heroCount')?.parentElement;
+  if(heroTitle){heroTitle.classList.add('lab-hero-title');byId('heroCount').before(byId('filterToggle'))}
   setRosterView('gallery');
   const edition=el('div','lab-edition','Testing lab · Refined edition');
   byId('nav').querySelector('.ux-sidebar-brand').after(edition);

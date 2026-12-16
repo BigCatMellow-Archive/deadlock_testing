@@ -191,7 +191,7 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
-        page.locator(".lab-roster-views button[data-view=gallery]").click()
+        page.evaluate("CompanionUX.setRosterView('gallery')")
         assert page.locator("#heroGrid .ux-hero").count() == 44
         card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
         assert card.locator(".ux-card-name").text_content() == "Wraith"

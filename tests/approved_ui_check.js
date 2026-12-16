@@ -70,12 +70,24 @@ async function outlined(p, sel, tag, what) {
     const open = async hash => { await p.goto(U + '#' + hash); await p.waitForTimeout(2500); };
 
     await open('items'); await needGrid(p, '#items', `${tag} Items`, desk);
+    // Approved 2026-12-16: on phones Filter by need is a compact 4 x 2 block (no sideways scroll, no kicker on Items).
+    if (!desk) { const cols = await p.evaluate(() => new Set([...document.querySelectorAll('#items .lab-need')].map(b => Math.round(b.getBoundingClientRect().left))).size); check(cols === 4, `${tag} Items need filters 4 per row (${cols})`); }
     await open('hero/wraith/builds'); await needGrid(p, '.qb-root', `${tag} Quick Buy`, desk);
     await outlined(p, '.qb-root .lab-im-face img, .mb-slot.is-on img', tag, 'Quick Buy enemies');
     // Approved 2026-12-16: minimap hero heads 15% bigger everywhere (enemy slot faces 46px box -> about 55px on screen).
     { const w = await p.evaluate(() => Math.round(document.querySelector('.qb-root .mb-slot.is-on')?.getBoundingClientRect().width || 0)); check(w >= 52, `${tag} Quick Buy enemy faces are the bigger size (${w}px)`); }
     check(await p.locator('[data-tab="builds"]').first().innerText().then(t => /quick buy/i.test(t)).catch(() => false), `${tag} hero tab says Quick Buy`);
 
+    // Approved 2026-12-16: Heroes has no search box, legend or Gallery/Index row; Filters sits on the title row; layout lives in the Filters dialog.
+    { await open('heroes'); const r = await p.evaluate(() => ({ search: !!document.querySelector('#heroSearch')?.offsetParent, legend: document.querySelectorAll('.lab-mix-legend,.lab-roster-views').length,
+        title: !!document.querySelector('#heroes .page-title #filterToggle')?.offsetParent }));
+      check(!r.search && !r.legend && r.title, `${tag} Heroes: no search/legend/layout row, Filters on title row (${JSON.stringify(r)})`);
+      await p.locator('#filterToggle').click(); check(await p.locator('#ux-filters .lab-roster-layout button').count() === 2, `${tag} Heroes Filters dialog holds Gallery/Index`); await p.keyboard.press('Escape'); }
+    // Approved 2026-12-16: Learn contents never scroll inside the page; on phones they start closed and name the current lesson.
+    { await open('learn'); const r = await p.evaluate(() => { const t = document.querySelector('#learn .zip-toc'), d = document.querySelector('#learn .lab-contents');
+        return { inner: t && t.scrollHeight > t.clientHeight + 2 && getComputedStyle(t).overflowY !== 'visible', open: d?.open, cur: document.querySelector('#learn .lab-contents-current')?.textContent || '' }; });
+      check(!r.inner, `${tag} Learn contents have no inner scroll`);
+      if (!desk) check(!r.open && /^01 · /.test(r.cur), `${tag} Learn contents closed on phone, naming the lesson (${JSON.stringify(r)})`); }
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
     // Approved 2026-12-16: the Build planner is each hero's Build tab (Abilities | Build | Quick Buy | Overview); old #builder links land there.
     await open('hero/wraith/planner'); check(/#hero\/wraith\/planner$/.test(p.url()) && await p.locator('#profile #builder .bp-root').count() === 1, `${tag} #builder/wraith opens Wraith's Build tab (${p.url()})`);

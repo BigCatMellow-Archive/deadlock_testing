@@ -275,8 +275,12 @@
   progress.setAttribute('aria-live','polite');empty.hidden=true;
   const meter=make('progress','lab-reading-meter');meter.max=lessons.length;meter.value=0;meter.setAttribute('aria-label','Lessons marked complete');
   const groupBar=make('div','hb-groups');groupBar.setAttribute('role','group');groupBar.setAttribute('aria-label','Learning level');
-  const contents=make('details','lab-contents');contents.open=true;
-  contents.append(make('summary','','Lesson contents'),toc);
+  // Phone: contents start closed and the summary names the lesson being read (owner request 2026-12-16).
+  const phone=()=>matchMedia('(max-width:760px)').matches;
+  const contents=make('details','lab-contents');contents.open=!phone();
+  const contentsCurrent=make('span','lab-contents-current','');
+  const contentsSummary=make('summary','');contentsSummary.append(make('span','lab-contents-label','Lesson contents'),contentsCurrent,make('span','lab-contents-all','All lessons'));
+  contents.append(contentsSummary,toc);
   const readingStatus=make('div','lab-reading-status');readingStatus.append(progress,meter);
   root.before(groupBar,readingStatus,shell);shell.append(contents,reader);reader.append(root,empty,pager);
   let activeGroup='Fundamentals',shown='',groupButtons=[],chapterButtons=[];
@@ -286,7 +290,7 @@
     b.dataset.group=group;groupBar.append(b);groupButtons.push(b)
   }
   for(const [i,l] of lessons.entries()){
-    const b=btn('',()=>selectLesson(l.id));
+    const b=btn('',()=>{if(phone())contents.open=false;selectLesson(l.id)});
     b.append(make('span','',String(lessons.filter(x=>x.group===l.group).indexOf(l)+1).padStart(2,'0')),make('span','',l.title),make('span','zip-read-check',''));
     b.dataset.chapter=l.id;toc.append(b);chapterButtons.push(b)
   }
@@ -296,6 +300,8 @@
     const visible=lessons.filter(l=>q?matches(q,$id(l.id).textContent):l.group===activeGroup);
     const lesson=visible.find(l=>l.id===requested?.id)||visible[0];
     shown=lesson?.id||'';
+    if(lesson)contentsCurrent.textContent=String(lessons.filter(x=>x.group===lesson.group).indexOf(lesson)+1).padStart(2,'0')+' · '+lesson.title;
+    if(q)contents.open=true;
     if(lesson&&remember&&!learn.hidden){reading.last=lesson.id;save()}
     chapters.forEach(c=>{c.hidden=c.id!==shown;c.open=c.id===shown});
     groupButtons.forEach(b=>b.setAttribute('aria-pressed',String(!q&&b.dataset.group===activeGroup)));

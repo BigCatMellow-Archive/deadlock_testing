@@ -2969,3 +2969,25 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 :is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait):has(img[data-art^="hero-minimap:"]):not(:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait) *){zoom:1.15}
 /* Empty enemy slots (+) match the bigger faces beside them. */
 .mb-team>.mb-slot:not(:has(img[data-art^="hero-minimap:"])){zoom:1.15}
+/* Phone/desktop trim (owner request 2026-12-16).
+   Heroes: no search row, legend or Gallery/Index row; Filters sits on the title row beside the count. */
+#heroes #heroFilters{display:none!important}
+#heroes .lab-hero-title{display:flex;align-items:center;gap:10px}
+#heroes .lab-hero-title>#filterToggle{display:inline-flex;align-items:center;margin-inline-start:auto;min-height:40px;padding:8px 16px;font-size:.8rem}
+#heroes .lab-hero-title>#filterToggle+#heroCount{margin-inline-start:0}
+/* Filter by need on phones: one compact 4 x 2 block, everything visible, no sideways scroll. */
+@media(max-width:480px){
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  #items .lab-needs>.lab-kicker{display:none}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need{min-height:64px;padding:6px 2px;gap:4px;font-size:.6rem;line-height:1.1;letter-spacing:.02em}
+  :is(#items .lab-needs,:is(#profile,#builder) .qb-root .lab-im-needs,#ux-quickbuild .qb-quick-needs) .lab-need .native-filter-glyph{width:26px;height:26px}
+}
+/* Learn contents: one page scroll, never a box that scrolls inside the page. Phone summary names the lesson. */
+#learn .zip-toc,#learn .hb-toc{max-height:none!important;overflow:visible!important}
+#learn .lab-contents>summary .lab-contents-current,#learn .lab-contents>summary .lab-contents-all{display:none}
+@media(max-width:760px){
+  #learn .lab-contents>summary{display:flex;align-items:center;gap:8px}
+  #learn .lab-contents>summary .lab-contents-label{display:none}
+  #learn .lab-contents>summary .lab-contents-current{display:inline;text-transform:none;letter-spacing:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #learn .lab-contents>summary .lab-contents-all{display:inline;margin-inline-start:auto;opacity:.65;flex:none}
+}
