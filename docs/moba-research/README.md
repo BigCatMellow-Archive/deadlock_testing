@@ -2,7 +2,13 @@
 
 **Purpose.** Explain how a player changes what both teams can achieve, how an opponent can undo the advantage, and which observations would distinguish competing explanations. Deadlock is the main application. League of Legends and Dota 2 supply comparisons. Coaching, companion features and player assessment are separate uses of the evidence.
 
-## Current result
+## How the studies fit together
+
+[Strategic synthesis](synthesis/README.md) follows an advantage from its creation through conversion, preservation and possible feedback. The [Team Focus comparison](synthesis/README.md#team-focus-across-five-wins) combines deaths, Rifts and crystal claims. Deaths declined in all five wins between two selected ten-minute windows. The result depends on where the comparison starts.
+
+[Skill acquisition and internalization](../moba-coaching/research/skill-acquisition/README.md) turns a research finding into a decision a player can recognize independently. The worked cases and prompts are proposals for evaluation.
+
+## Signals and deception
 
 [Did they take the bait?](signals/README.md) separates drawing an opponent into a fight from misleading them. [Faker's account of facing the same unusual pick twice](signals/README.md#faker-and-the-second-exposure) shows how the question changed once the surprise wore off. In Deadlock, [132 player and hero pairings](signals/assignments.csv) reveal a simpler source of unexpected assignments. Of 14 changes where the previous player was present, at least four were inevitable given the lineups and earlier games.
 

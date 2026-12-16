@@ -1,11 +1,13 @@
 # Game theory and MOBA research for the Deadlock coach
 
-**Reference material · 15 December 2026.** This collection supplies mechanisms, competing explanations and sources. It does not advance the [coaching checkpoint](../CHECKPOINT.md). The [coaching method](../COACHING-METHOD.md) governs how much to introduce. The original [lane and rotation study](../MOBA_Mastery.md) remains a separate application.
+**Reference material · 16 December 2026.** This collection supplies mechanisms, competing explanations and sources. It does not advance the [coaching checkpoint](../CHECKPOINT.md). The [coaching method](../COACHING-METHOD.md) governs how much to introduce. The original [lane and rotation study](../MOBA_Mastery.md) remains a separate application.
 
 [MOBA strategy research](../../moba-research/README.md) collects competitive data and tests strategic claims. Start there for [the scoreboard study and its evidence](../../moba-research/credit/README.md).
 
 | Research need | Entry point |
 |---|---|
+| Connect five studies to a working model of mastery | [Strategic synthesis](../../moba-research/synthesis/README.md) · Team Focus, Faker and limits of the evidence |
+| Develop independent recognition | [Eight stages](skill-acquisition/README.md#eight-stages-for-evaluating-a-skill) · [twelve situations](skill-acquisition/Situations.md) · [translation worksheet](skill-acquisition/Practice.md) |
 | Evaluate a claim without overinterpreting the answer | [Interpretation guide](Interpretation.md) · find the decisive comparison and its limits |
 | Explain why individually sound moves fail together | [Coordination and timing](Coordination.md) · joint probabilities, signals, practice priorities and defensive replies |
 | Decide what evidence a replay can supply | [Replay evidence](Replay_Evidence.md) · compare eligible opportunities and separate anticipation from execution |

@@ -14,6 +14,8 @@ A standalone learning resource and resumable coaching session. December 14–15,
 
 Use the [research library](research/README.md) to look up [tactical mechanisms and counterplay](research/MOBA_Tactics_Research.md), [game theory and six Faker cases](research/MOBA_Game_Theory.md), or [worked models and their limits](research/Strategic_Models.md). These references support the existing coaching method and leave the active exercise unchanged.
 
+[Skill acquisition and internalization](research/skill-acquisition/README.md) explains how to remove prompts and check independent play. The [coach worksheet](research/skill-acquisition/Practice.md) and [twelve situations](research/skill-acquisition/Situations.md) apply the [strategic synthesis](../moba-research/synthesis/README.md).
+
 ## MOBA mastery field guide
 
 [Read the guide](MOBA_Mastery.md) to explore how a lane lead can become a team advantage. It revisits the strategic thinking notes, distinguishes research findings from coaching hypotheses, and includes a Wraith lesson and a replay review exercise.
