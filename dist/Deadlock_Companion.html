@@ -3237,13 +3237,13 @@ html.art-disabled :is(#profile,#builder) .qb-root .lab-im-owned-name{display:inl
 :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:80px}
 /* The picked hero (Log playtest, Build planner): one wide plate. */
 .ux-selection.lab-plate{--ph:96px}
-#builder .lab-bp-choice.lab-plate{--ph:112px;padding-left:24px!important}
+:is(#builder,#profile) .lab-bp-choice.lab-plate{--ph:112px;padding-left:24px!important}
 @media(max-width:760px){
   :is(.ux-hero-picker,.ux-team-grid):has(.lab-plate){grid-template-columns:repeat(2,minmax(0,1fr))!important}
   :is(.ux-hero-picker,.ux-team-grid) .lab-plate{--ph:62px;padding-right:calc(var(--ph)*1.3)!important}
   :is(.ux-hero-picker,.ux-team-grid) .lab-plate .lab-plate-closeup{width:calc(var(--ph)*1.7)}
   .ux-selection.lab-plate{--ph:80px}
-  #builder .lab-bp-choice.lab-plate{--ph:84px;padding-left:16px!important}}
+  :is(#builder,#profile) .lab-bp-choice.lab-plate{--ph:84px;padding-left:16px!important}}
 
 /* Round 9 (fresh-eyes fixes) */
 /* Quick Buy toasts sit at the top, away from the Buy next / counter / dock buttons. */
@@ -3487,6 +3487,11 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 @media(max-width:520px){#compare .ux-cmp-plate{--plate-base:84px}}
 #compare .ux-cmp-caret{width:clamp(10px,1.1vw,18px);height:clamp(10px,1.1vw,18px);border-width:0 clamp(2px,.25vw,4px) clamp(2px,.25vw,4px) 0}
 @media(max-width:520px){#compare .ux-cmp-plate{--plate-base:70px}#compare .ux-cmp-name{gap:6px;padding-inline:4px}}
+
+/* Build tab (owner choice 2026-12-16): the medium name-plate banner replaces the big portrait card on
+   this tab only; Abilities, Quick Buy and Overview keep the portrait card. Tap it to change hero. */
+#profile .profile-head.is-planner{display:none!important}
+#profile .lab-hero-plate{display:flex;width:100%;margin:0 0 14px}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -6496,7 +6501,7 @@ function buildRatio(h,style){if(style==='weapon')return [60,25,15];if(style==='s
 function scoreItem(h,i,style='hybrid',need='',owned=[]){let r=buildRatio(h,style),score=r[colors.indexOf(i.color)]/10,why=[`${cats[colors.indexOf(i.color)]} fits ${r[colors.indexOf(i.color)]}% of this illustrative build mix.`], pref=preferred(h), t=i.tags; if(pref.has(i.name)){score+=5;why.push('Included in the original hero-specific shortlist.')}let affin=[];if(h.tags.includes('Gunplay'))affin.push('fire rate','weapon damage','ammo','reload','on hit');if(h.tags.includes('Precision'))affin.push('headshot','range');if(h.tags.includes('Healing')||h.tags.includes('Support'))affin.push('healing','support','barrier');if(h.tags.includes('Control'))affin.push('crowd control','slow','range','cooldown');if(h.tags.includes('Mobility'))affin.push('mobility','stamina');if(h.tags.includes('Tank / brawler'))affin.push('health','resistance','melee','lifesteal');if(h.tags.includes('Area damage'))affin.push('area damage','spirit power');let hit=[...new Set(affin)].filter(a=>t.includes(a));if(hit.length){score+=Math.min(4,hit.length*1.4);why.push('Matches hero traits: '+hit.join(', ')+'.')}if(need&&need.split(' ').some(x=>t.split(' ').includes(x))){let match=need==='anti heal'?t.includes('anti heal'):need==='bullet resistance'?t.includes('bullet resistance')&&!t.includes('shred'):need==='spirit resistance'?t.includes('spirit resistance')&&!t.includes('shred'):need==='crowd control cleanse debuff'?['cleanse','debuff resistance','crowd control immunity','barrier crowd control','parry ability defense'].some(x=>t.includes(x)):need==='knockdown anti air'?t.includes('anti air'):need==='resistance shred'?t.includes('resistance shred'):true;if(match){score+=6;why.push('Addresses the selected matchup problem.')}}if(owned.includes(i.name)){score-=30;why.push('Already owned; usually redundant or unavailable.')}else if(owned.length){let overlap=owned.map(n=>I.get(n)).filter(Boolean).some(o=>['ammo','reload','cooldown','charges','anti heal','lifesteal'].some(k=>t.includes(k)&&o.tags.includes(k)));if(overlap){score-=1;why.push('Overlaps an existing effect; check whether it stacks.')}let synergy=owned.map(n=>I.get(n)).filter(Boolean).some(o=>(o.tags.includes('fire rate')&&t.includes('on hit'))||(o.tags.includes('spirit power')&&t.includes('spirit damage'))||(o.tags.includes('charges')&&t.includes('cooldown')));if(synergy){score+=2;why.push('Potential synergy with an owned item.')}}if(i.limited){score-=2;why.push('Effect or trigger not fully verified; read the in-game tooltip.')}if(t.includes('farm')||t.includes('economy')||t.includes('veils')){score-=2;why.push('Value may differ in Street Brawl.')}return {i,score,why}}
 function altBuild(h,style){let r=buildRatio(h,style);let out=[];for(let tier of [1,2,3,4]){let candidates=items.filter(i=>i.tier===tier&&!i.limited&&!i.tags.includes('farm')&&!i.tags.includes('economy')).map(i=>scoreItem(h,i,style)).sort((a,b)=>b.score-a.score);let chosen=[];for(let color of [...colors].sort((a,b)=>r[colors.indexOf(b)]-r[colors.indexOf(a)])){let c=candidates.find(x=>x.i.color===color);if(c)chosen.push(c.i.name)}out.push({label:`Tier ${tier} candidates`,items:chosen})}return out}
 let currentHero=null,profileTab='abilities',buildStyle='hybrid';
-function renderProfile(){let h=currentHero;if(!h)return;let header=`<div class="profile-head">${heroArt(h,true,true)}<div style="flex:1;min-width:0"><h1>${heroName(h)}</h1><p class="muted">${esc(h.weapon)} · ${h.mag} rounds</p></div>${star(h)}</div>`;let body='';if(profileTab==='overview'){body=`<div class="panel"><h2>Playstyle</h2><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Combat loop</h3><p>${esc(h.loop)}</p><h3>Weapon snapshot</h3>${feelCard(h)}<p>${esc(h.weaponClass)} · ${h.mag} rounds${h.burst?' · '+h.burst+'-round burst':''}${h.rpm?' · '+h.rpm+' RPM (retained snapshot)':''}</p><p class="muted small">Weapon class is a gameplay analogy. Reload speed, precise range and current scaling are not verified here.</p><h3>Suggested draft mix</h3>${bar(h.ratio)}<div class="actions" style="margin-top:15px"><button class="primary" data-tab="builds">See build items</button><button data-draft="${h.id}">Draft as ${esc(h.name)}</button><button data-track="${h.id}">Log playtest</button><button data-compare="${h.id}">Compare hero</button></div></div><div class="panel"><h2>Against opponents</h2><p>${esc(h.counter)}</p><h3>Common mistake to avoid</h3><p>${h.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':h.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':h.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'}</p><p class="muted small">What to buy against the enemy team is on Builds.</p></div>${h.extra||''}`}
+function renderProfile(){let h=currentHero;if(!h)return;let header=`<div class="profile-head${profileTab==='planner'?' is-planner':''}">${heroArt(h,true,true)}<div style="flex:1;min-width:0"><h1>${heroName(h)}</h1><p class="muted">${esc(h.weapon)} · ${h.mag} rounds</p></div>${star(h)}</div>`;let body='';if(profileTab==='overview'){body=`<div class="panel"><h2>Playstyle</h2><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Combat loop</h3><p>${esc(h.loop)}</p><h3>Weapon snapshot</h3>${feelCard(h)}<p>${esc(h.weaponClass)} · ${h.mag} rounds${h.burst?' · '+h.burst+'-round burst':''}${h.rpm?' · '+h.rpm+' RPM (retained snapshot)':''}</p><p class="muted small">Weapon class is a gameplay analogy. Reload speed, precise range and current scaling are not verified here.</p><h3>Suggested draft mix</h3>${bar(h.ratio)}<div class="actions" style="margin-top:15px"><button class="primary" data-tab="builds">See build items</button><button data-draft="${h.id}">Draft as ${esc(h.name)}</button><button data-track="${h.id}">Log playtest</button><button data-compare="${h.id}">Compare hero</button></div></div><div class="panel"><h2>Against opponents</h2><p>${esc(h.counter)}</p><h3>Common mistake to avoid</h3><p>${h.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':h.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':h.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'}</p><p class="muted small">What to buy against the enemy team is on Builds.</p></div>${h.extra||''}`}
 else if(profileTab==='planner'){body=`<div id="builder" class="lab-hero-build" aria-label="Build planner"></div>`}
 else if(profileTab==='abilities'){body=`<div class="panel"><h2>Four core abilities</h2>${abilities(h)}</div>`}
 else if(profileTab==='builds'){let stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);body=`<div class="panel"><label>Build approach<select id="profileStyle"><option value="hybrid">Original hero-specific shortlist</option><option value="weapon">Weapon alternative</option><option value="spirit">Spirit alternative</option><option value="vitality">Defensive alternative</option></select></label><p class="notice">These are candidate upgrades, not a fixed purchase order. Alternative builds are generated from hero traits and item tags, not individually playtested. Some heroes gain little from off-role builds. Read draft availability and live tooltips.</p>${bar(buildRatio(h,buildStyle))}${stages.map(s=>`<h3 style="margin-top:18px">${esc(s.label)}</h3><div>${s.items.map(itemButton).join('')}</div>`).join('')}<div class="actions" style="margin-top:16px"><button data-draft="${h.id}">Open draft assistant</button></div></div>`}
@@ -11576,10 +11581,26 @@ window.CompanionQuickBuyData = {
     return el;
   }
 
+  // Medium name plate (owner choice 2026-12-16) in place of the portrait card on this tab. Same hero
+  // picker and shared plate as Compare and Team builder (CompanionUX.pickHero / heroPlate).
+  function plate(hero) {
+    const tabs = document.querySelector('#profileContent > .tabbar');
+    if (!tabs) return;
+    document.querySelectorAll('#profileContent > .lab-hero-plate').forEach(x => x.remove());
+    const b = node('button', 'ux-selection lab-bp-choice lab-hero-plate');
+    b.type = 'button';
+    b.innerHTML = heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>';
+    b.setAttribute('aria-label', hero.name + ', change hero');
+    b.addEventListener('click', () => window.CompanionUX?.pickHero(hero.id, b, id => { if (id && id !== hero.id) go('hero/' + id + '/planner'); }, 'Choose hero'));
+    tabs.before(b);
+    window.CompanionUX?.heroPlate?.(b, hero.id);
+  }
+
   function render() {
     const box = host();
     if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
     const hero = currentHero;
+    plate(hero);
     const parts = [];
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');

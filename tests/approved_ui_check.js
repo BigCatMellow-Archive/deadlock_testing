@@ -209,7 +209,11 @@ async function outlined(p, sel, tag, what) {
       return { h: Math.round(h?.getBoundingClientRect().height || 0), art: Math.round(a?.getBoundingClientRect().width || 0) }; }); };
     const ha = await head('hero/wraith/abilities'), hb = await head('hero/wraith/builds'), hc = await head('hero/wraith/planner');
     check(ha.art > 0 && Math.abs(ha.art - hb.art) <= 2 && Math.abs(ha.h - hb.h) <= 4, `${tag} hero header matches on Abilities and Quick Buy (${JSON.stringify([ha, hb])})`);
-    check(Math.abs(ha.art - hc.art) <= 2 && Math.abs(ha.h - hc.h) <= 4, `${tag} hero header matches on Abilities and Build (${JSON.stringify([ha, hc])})`);
+    // Approved 2026-12-16: the Build tab shows the medium name plate (scene, head close-up, name logo) instead of the portrait card.
+    { const r = await p.evaluate(() => { const head = document.querySelector('#profile .profile-head'), pl = document.querySelector('#profileContent > .lab-hero-plate.lab-plate');
+        return { head: !!head?.offsetParent, plate: !!pl?.offsetParent, closeup: !!pl?.querySelector('.lab-plate-closeup'), mark: !!pl?.querySelector('.lab-plate-mark'), above: !!pl && pl.nextElementSibling?.classList.contains('tabbar') }; });
+      check(!r.head && r.plate && r.closeup && r.mark && r.above, `${tag} Build tab: medium name plate above the tabs, no portrait card (${JSON.stringify(r)})`); }
+    await open('hero/wraith/abilities'); check(await p.locator('#profileContent > .lab-hero-plate').count() === 0, `${tag} Abilities keeps the portrait card (no plate)`);
     // Approved 2026-12-15: every page title has the same font, weight and emblem.
     const titles = [];
     for (const r of ['heroes', 'items', 'compare', 'team', 'tracker', 'learn']) {

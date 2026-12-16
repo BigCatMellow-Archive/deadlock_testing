@@ -18,10 +18,26 @@
     return el;
   }
 
+  // Medium name plate (owner choice 2026-12-16) in place of the portrait card on this tab. Same hero
+  // picker and shared plate as Compare and Team builder (CompanionUX.pickHero / heroPlate).
+  function plate(hero) {
+    const tabs = document.querySelector('#profileContent > .tabbar');
+    if (!tabs) return;
+    document.querySelectorAll('#profileContent > .lab-hero-plate').forEach(x => x.remove());
+    const b = node('button', 'ux-selection lab-bp-choice lab-hero-plate');
+    b.type = 'button';
+    b.innerHTML = heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>';
+    b.setAttribute('aria-label', hero.name + ', change hero');
+    b.addEventListener('click', () => window.CompanionUX?.pickHero(hero.id, b, id => { if (id && id !== hero.id) go('hero/' + id + '/planner'); }, 'Choose hero'));
+    tabs.before(b);
+    window.CompanionUX?.heroPlate?.(b, hero.id);
+  }
+
   function render() {
     const box = host();
     if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
     const hero = currentHero;
+    plate(hero);
     const parts = [];
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');
