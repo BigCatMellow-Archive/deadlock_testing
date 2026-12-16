@@ -3501,6 +3501,14 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
   #profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs button{min-height:44px;padding:0 4px;font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.lab-hero-sticky,.lab-hero-sticky.is-on{transform:none;transition:opacity .12s ease,visibility 0s}}
 
+/* Minimap hero heads about 15% bigger everywhere they appear (owner request 2026-12-16).
+   Matches by the image's art key, so every inline hero head (Quick Buy, Build planner, Team builder,
+   Learn, dialogs) grows together; nav glyphs are not hero heads and are unchanged.
+   zoom scales the whole face box (layout included); the outer face only, so nothing doubles up. */
+:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait):has(img[data-art^="hero-minimap:"]):not(:is(.mb-slot,.mb-face,.lab-im-face,.tb-face,.hb-portrait) *){zoom:1.15}
+/* Empty enemy slots (+) match the bigger faces beside them. */
+.mb-team>.mb-slot:not(:has(img[data-art^="hero-minimap:"])){zoom:1.15}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by

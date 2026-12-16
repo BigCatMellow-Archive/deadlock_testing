@@ -72,6 +72,8 @@ async function outlined(p, sel, tag, what) {
     await open('items'); await needGrid(p, '#items', `${tag} Items`, desk);
     await open('hero/wraith/builds'); await needGrid(p, '.qb-root', `${tag} Quick Buy`, desk);
     await outlined(p, '.qb-root .lab-im-face img, .mb-slot.is-on img', tag, 'Quick Buy enemies');
+    // Approved 2026-12-16: minimap hero heads 15% bigger everywhere (enemy slot faces 46px box -> about 55px on screen).
+    { const w = await p.evaluate(() => Math.round(document.querySelector('.qb-root .mb-slot.is-on')?.getBoundingClientRect().width || 0)); check(w >= 52, `${tag} Quick Buy enemy faces are the bigger size (${w}px)`); }
     check(await p.locator('[data-tab="builds"]').first().innerText().then(t => /quick buy/i.test(t)).catch(() => false), `${tag} hero tab says Quick Buy`);
 
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
