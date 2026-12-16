@@ -4,6 +4,12 @@
 
 ## Current result
 
+[Did they take the bait?](signals/README.md) separates drawing an opponent into a fight from misleading them. [Faker's account of facing the same unusual pick twice](signals/README.md#faker-and-the-second-exposure) shows how the question changed once the surprise wore off. In Deadlock, [132 player and hero pairings](signals/assignments.csv) reveal a simpler source of unexpected assignments. Of 14 changes where the previous player was present, at least four were inevitable given the lineups and earlier games.
+
+**Research decision.** Check whether the predictions can all be true together. Then ask what the opponent believed and what they could still do. [An objective contest](signals/README.md#when-the-opponent-is-right-to-enter) shows how a defender can reasonably enter a fight despite anticipating a possible counterattack.
+
+## Timing and commitment
+
 [When is it worth keeping a move in reserve?](options/README.md) examines [54 Rejuvenator claims](options/claims.csv) across eight competitive games. In 16 of 18 sequences, the second claim was recorded in the same second as the first or the next one. That puts a limit on what a response starting after the first claim could accomplish. Three comparison games lacked charts.
 
 **Research decision.** Separate the time a team assigns responsibility from the time a player commits to a particular target. A useful cue has to change the preferred action while that action is still possible. The [timing game](options/README.md#what-if-opponents-recognize-the-hesitation) shows why an opponent who can see the delay may change its value.
@@ -30,6 +36,7 @@ The extra player can make an objective safer by changing the opponent's decision
 
 | Question | Evidence or method | What it cannot settle |
 |---|---|---|
+| Did the opponent misread the play? | [Player testimony](signals/README.md#what-the-players-said) and [a test for deception](signals/README.md#what-would-demonstrate-deception) | Whether the defender held a false belief without evidence from their perspective |
 | When is a later choice still useful? | [Crystal timing](options/README.md#how-much-time-was-actually-available) and [team assignments](options/README.md#who-should-keep-the-option) | Whether a player saw a cue in time |
 | What can the published totals establish? | [Integer optimization and event comparison](credit/README.md#deadlock-results) | Who caused a fight to succeed |
 | How do players make a teammate's next move easier? | [Six Faker cases](../moba-coaching/research/MOBA_Game_Theory.md#2-what-faker-does-differently) and [timing](../moba-coaching/research/Coordination.md) | Whether those opportunities can be reliably reproduced |
@@ -55,6 +62,7 @@ This project uses the MAPSL [research playbook](https://github.com/BigCatMellow/
 
 | Claim or question | Evidence through 16 December 2026 | Confidence and decision |
 |---|---|---|
+| Each repeated hero can go to its most recent player if all are present | [Four conflicts in three lineups](signals/README.md#four-changes-were-inevitable) | Reject the rule. A player can appear in more than one prediction. The data cannot identify deliberate concealment. |
 | Taking the first crystal guarantees a majority | [Two contrary splits in one game](options/README.md#an-apparent-rule-that-failed-immediately) | Reject the guarantee. Only six splits have a uniquely earlier side on the displayed clock. |
 | Expert players benefit from delaying commitment | [Information and response model](options/README.md#the-decision-before-the-signal) and [player perspectives needed](options/README.md#how-to-test-deliberate-restraint) | Conditional prediction. The observed claim times cannot establish intent or a skill difference. |
 | Higher average credit implies more majority involvement | [D1–D3 bounds](credit/results.csv) allow either ranking. [L3 events](credit/events.csv) give a reversal. | High for the arithmetic under the stated rules. Retire that inference. |
