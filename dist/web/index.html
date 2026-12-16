@@ -2765,13 +2765,13 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 :is(#profile,#builder) .qb-root .lab-next-purchase .qb-item{min-height:64px}
 #profile .lab-buy-effect{margin:8px 0 3px;font-size:.85rem;line-height:1.4;color:var(--muted)}
 #profile .lab-queue-tail .qb-item{min-height:52px}
-#profile .lab-planner-guide{margin:0;color:var(--muted);font-size:.9rem}
-#profile .lab-planner-workbench{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
-#profile .lab-planner-workbench>.bp-top{display:flex;flex-direction:column;gap:16px;min-width:0}
-#profile .lab-planner-workbench>.bp-top>*{width:100%;min-width:0}
-#profile .lab-planner-workbench>.bp-catalog{min-width:0;border-inline-start:1px solid var(--dispatch-rule);padding-inline-start:20px}
-#profile .lab-planner-workbench .bp-shop .ux-shop-row{grid-template-columns:minmax(0,1fr)}
-#profile .lab-planner-workbench .bp-shop .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,84px),1fr));gap:10px}
+
+
+
+
+
+
+
 #items .lab-item-context[hidden]{display:none}
 #items .lab-item-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--dispatch-rule);margin:0 0 18px}
 #items .lab-item-context strong{font:800 1.25rem/1.1 var(--game-head);color:var(--game-title)}
@@ -2811,9 +2811,9 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 #learn .hb-body>h2,#learn .hb-body>h3{margin-top:1.7em;line-height:1.2}
 #learn .hb-body .hb-worked-example{margin-block:24px}
 #learn .zip-toc button[aria-current="page"]{border-inline-start:3px solid var(--game-title);font-weight:750}
-@media(max-width:1250px){#profile .lab-planner-workbench{grid-template-columns:1fr}#profile .lab-planner-workbench>.bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.75fr)}#profile .lab-planner-workbench>.bp-catalog{border-inline-start:0;padding:14px 0 0;border-top:1px solid var(--line)}}
+
 @media(max-width:1050px){#home .lab-dispatch{grid-template-columns:1fr}:is(#profile,#builder) .qb-root .qb-layout{grid-template-columns:1fr;grid-template-areas:"next" "counter" "tail"}#profile .lab-queue-tail{border-top:1px solid var(--dispatch-rule);padding-top:10px}#team.lab-team-compact .tb-strip{grid-template-columns:36px minmax(0,1fr)}#team.lab-team-compact .tb-compact-face{width:36px}}
-@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile .lab-field-brief{padding:10px}#profile .lab-planner-workbench>.bp-top{display:flex}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
+@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile .lab-field-brief{padding:10px}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
 
 /* Illustrated roster refinement: retain the art-led gallery, share its visual grammar
    with favorites. The dense index remains an opt-in representation. */
@@ -2882,9 +2882,9 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 #profile .lab-alternative-label{display:block;flex-basis:100%;font-size:.74rem;color:var(--muted);margin:4px 0}
 #profile .lab-build-secondary{margin-top:10px;border-top:1px solid var(--game-frame)}
 #profile .lab-build-secondary>details>summary{min-height:44px;align-content:center}
-#profile .lab-planner-guide{padding:8px 12px;border-inline-start:2px solid var(--game-title);line-height:1.4}
-#profile .lab-planner-workbench{gap:var(--refine-space)}
-#profile .lab-planner-workbench>.bp-catalog{padding-inline-start:var(--refine-space)}
+
+
+
 :is(#profile,#builder) .bp-order-list .bp-order-item{border-bottom:1px solid var(--line)}
 :is(#itemGrid,.bp-shop) .lab-tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 9px;border-bottom:1px solid var(--game-frame);margin-bottom:10px}
 :is(#itemGrid,.bp-shop) .lab-tier-head h2{margin:0!important}
@@ -2936,7 +2936,7 @@ html.art-disabled #learn .hb-case-item-art{display:none}
  
  #profile .lab-match-status{font-size:.78rem}
  #profile .lab-match-tally{gap:8px}
- #profile .lab-planner-workbench>.bp-catalog{padding-inline-start:0}
+ 
  #learn .lab-reading-status{gap:8px}
  #team .lab-team-reason{font-size:.8rem}
 }
@@ -3959,7 +3959,7 @@ body:has(> .dc-splash) #home .hero-banner > button.dc-home-music{display:none}
 <section class="page" hidden="" id="items"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="header" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card item" title="Rapid Rounds"><img alt="" class="" data-art="item:rapidrounds" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Rapid Rounds</span></span><span class="mast-card item" title="Extra Health"><img alt="" class="" data-art="item:extrahealth" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Health</span></span><span class="mast-card item" title="Extra Spirit"><img alt="" class="" data-art="item:extraspirit" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Extra Spirit</span></span></div><span class="section-art-label">THE CURSED APPLE / ITEMS</span></div><div class="page-title"><div><div class="eyebrow">Upgrade reference</div><h1>Items</h1></div><span class="count" id="itemCount" role="status"></span></div><div class="stickyfilters"><div class="filters"><input aria-label="Search items" id="itemSearch" placeholder="e.g. anti-heal, escape, fire rate" type="search"/><select aria-label="Item color" id="itemColor"><option value="">All colors</option><option>Orange</option><option>Green</option><option>Purple</option></select><select aria-label="Item tier" id="itemTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option><option value="5">Brawl legendary</option></select><button id="clearItems">Reset</button></div></div><div class="tilegrid roster" id="itemGrid"></div></section>
 <section class="page" hidden="" id="draft"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="hero-capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card item" title="Infinite Rounds"><img alt="" class="" data-art="item:infiniterounds" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Infinite Rounds</span></span><span class="mast-card item" title="Electric Slippers"><img alt="" class="" data-art="item:electricslippers" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Electric Slippers</span></span><span class="mast-card item" title="Omnicharge Signet"><img alt="" class="" data-art="item:omnichargesignet" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Omnicharge Signet</span></span></div><span class="section-art-label">THE CURSED APPLE / DRAFT</span></div><div class="eyebrow">Street Brawl / decision support</div><h1>Draft assistant</h1><p>Enter the actual choices from your game. Recommendations are transparent heuristics, not simulated win rates.</p><div class="panel"><div class="formgrid"><label>Hero<select id="draftHero"></select></label><div class="selection-art" id="draftHeroArt"></div><label>Build<select id="draftStyle"><option value="hybrid">Hero's suggested build</option><option value="weapon">Weapon-focused</option><option value="spirit">Spirit-focused</option><option value="vitality">Defensive / vitality</option></select></label><label>Round<select id="draftRound"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Biggest problem<select id="draftNeed"><option value="">No particular weakness</option><option value="anti heal">Enemy healing</option><option value="bullet resistance">Enemy gun damage</option><option value="spirit resistance">Enemy ability damage</option><option value="crowd control cleanse debuff">Disables / stuns</option><option value="mobility escape">Can't escape</option><option value="ammo reload">Ammo / reload</option><option value="healing survival">Dying too quickly</option><option value="knockdown anti air">Airborne enemies</option><option value="resistance shred">Durable enemies</option></select></label></div><h3>Offered items</h3><div class="formgrid" id="offers"></div><div class="actions"><button class="primary" id="rankDraft">Compare choices</button><button id="resetOffers">Clear offers</button></div></div><div aria-live="polite" id="draftResults"></div><div class="panel"><h3>Already drafted</h3><p class="muted">Add your existing items for redundancy and synergy checks. Changing hero starts a new draft.</p><div class="actions"><select aria-label="Add owned item" id="ownedSelect"></select><button id="addOwned">Add</button><button id="resetOwned">Clear owned</button></div><div class="actions" id="ownedList"></div></div></section>
 <section class="page" hidden="" id="compare"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="main-capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></span><span class="mast-card hero" title="Paradox"><img alt="" class="" data-art="hero:paradox" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Paradox</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / COMPARE</span></div><div class="eyebrow">Side-by-side reference</div><h1>Compare heroes</h1><div class="formgrid"><label>First hero<select id="compareA"></select></label><label>Second hero<select id="compareB"></select></label></div><div id="compareResult"></div></section>
-<section class="page" hidden="" id="team" aria-label="Team builder"></section><section class="page" hidden="" id="builder" aria-label="Build planner"></section><section class="page" hidden="" id="tracker"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Ivy"><img alt="" class="" data-art="hero:ivy" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Ivy</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / TRACKER</span></div><div class="eyebrow">Personal playtesting</div><h1>Find your favorite</h1><div class="panel"><label>Hero<select id="trackHero"></select></label><div class="selection-art" id="trackHeroArt"></div><div id="ratings"></div><label>Match notes<textarea id="notes" placeholder="What felt good? What was frustrating?" rows="3"></textarea></label><button class="primary" id="saveTrial">Save playtest</button><p id="saveMessage" role="status"></p></div><h2>Your playtests</h2><div id="recommendations"></div><div id="history"></div><div class="panel"><h3>Backup and portability</h3><p>Favorites, playtests and preferences are stored in this browser when local storage is available.</p><div class="actions"><button id="exportData">Export preferences</button><label class="filelabel">Import preferences<input accept="application/json,.json" id="importData" type="file"/></label></div><p id="storageStatus" role="status"></p></div></section>
+<section class="page" hidden="" id="team" aria-label="Team builder"></section><section class="page" hidden="" id="tracker"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="capsule" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Ivy"><img alt="" class="" data-art="hero:ivy" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Ivy</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span></div><span class="section-art-label">THE CURSED APPLE / TRACKER</span></div><div class="eyebrow">Personal playtesting</div><h1>Find your favorite</h1><div class="panel"><label>Hero<select id="trackHero"></select></label><div class="selection-art" id="trackHeroArt"></div><div id="ratings"></div><label>Match notes<textarea id="notes" placeholder="What felt good? What was frustrating?" rows="3"></textarea></label><button class="primary" id="saveTrial">Save playtest</button><p id="saveMessage" role="status"></p></div><h2>Your playtests</h2><div id="recommendations"></div><div id="history"></div><div class="panel"><h3>Backup and portability</h3><p>Favorites, playtests and preferences are stored in this browser when local storage is available.</p><div class="actions"><button id="exportData">Export preferences</button><label class="filelabel">Import preferences<input accept="application/json,.json" id="importData" type="file"/></label></div><p id="storageStatus" role="status"></p></div></section>
 <section class="page" hidden="" id="weapons"><div class="page-title"><div><div class="eyebrow">Find your gun</div><h1>Weapon feel</h1><p>How each hero's gun works, in plain words. Tap labels to narrow it down; mix gun and playstyle.</p></div><span class="count" id="weaponCount" role="status"></span></div><div class="gun-panel" id="gunPanel"></div><div id="weaponActive"></div><div id="weaponGroups"></div><p class="notice">Fires and magazine come from the weapon data. Range, aiming and rhythm are our judgement from the weapon notes; check live tooltips after patches.</p></section>
 <section class="page" hidden="" id="learn"><div aria-hidden="true" class="section-art"><img alt="" class="section-scene" data-art="banner" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="mast-cards"><span class="mast-card hero" title="Wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></span><span class="mast-card hero" title="Seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></span><span class="mast-card hero" title="Kelvin"><img alt="" class="" data-art="hero:kelvin" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Kelvin</span></span></div><span class="section-art-label">THE CURSED APPLE / LEARN</span></div><div class="eyebrow">Original guide / archived reference</div><h1>Learn Deadlock</h1><p>All 18 original sections, including the interview, historical tier lists, strategy and sources.</p><div class="actions"><input aria-label="Search guide" id="learnSearch" placeholder="Find a topic…" type="search"/><button id="openChapters">Expand shown</button><button id="closeChapters">Collapse all</button></div><div id="chapters"><details class="chapter" id="section-1"><summary><span class="chapter-num">01</span><span aria-hidden="true" class="chapter-thumb"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/></span><span>Quick-start recommendations</span></summary><div class="chapter-body"><div class="chapter-illustration"><img alt="" class="section-scene" data-art="banner" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><div class="chapter-art-cards"><button class="chapter-art-card hero" data-go="hero/wraith"><img alt="" class="" data-art="hero:wraith" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Wraith</span></button><button class="chapter-art-card hero" data-go="hero/seven"><img alt="" class="" data-art="hero:seven" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Seven</span></button><button class="chapter-art-card hero" data-go="hero/paradox"><img alt="" class="" data-art="hero:paradox" decoding="async" loading="lazy" referrerpolicy="no-referrer"/><span>Paradox</span></button></div></div><p>The most important finding was not the personality assessment: <strong>you actually played Wraith and enjoyed her shooting and card attacks.</strong> That is stronger evidence of your preferences than an inferred personality match.</p>
 <p>You also specifically enjoy Halo's Battle Rifle. Combined with your interest in tactical counterplay and protecting teammates, that creates three complementary ways to play.</p>
@@ -6457,7 +6457,7 @@ const defaultState=()=>({version:2,favorites:['wraith','seven','paradox'],recent
 function validated(v){if(!v||v.version!==2||!Array.isArray(v.favorites)||!Array.isArray(v.recent)||!Array.isArray(v.trials))throw Error('Invalid companion backup');return {version:2,readChapters:Array.isArray(v.readChapters)?[...new Set(v.readChapters.filter(x=>typeof x==='string'&&/^section-(?:[1-9]|1[0-8])$/.test(x)))]:[],reduceMotion:v.reduceMotion===true,lastChapter:typeof v.lastChapter==='string'&&/^section-\d+$/.test(v.lastChapter)?v.lastChapter:'',recentSearches:Array.isArray(v.recentSearches)?[...new Set(v.recentSearches.filter(x=>typeof x==='string').map(x=>x.slice(0,120)))].slice(0,6):[],favorites:[...new Set(v.favorites.filter(x=>H.has(x)))],recent:[...new Set(v.recent.filter(x=>H.has(x)))].slice(0,8),theme:v.theme==='light'?'light':'dark',trials:v.trials.filter(t=>t&&H.has(t.hero)&&Array.isArray(t.ratings)&&t.ratings.length===5&&t.ratings.every(n=>Number.isInteger(n)&&n>=1&&n<=10)&&typeof t.notes==='string'&&typeof t.date==='string').slice(0,2000).map(t=>({hero:t.hero,ratings:t.ratings,notes:t.notes.slice(0,5000),date:t.date.slice(0,40),id:String(t.id??Math.random()).slice(0,80)}))}}
 try{let old=localStorage.getItem('deadlock-companion-v2');if(old)state=validated(JSON.parse(old));else {let f=JSON.parse(localStorage.getItem('deadlock-saved-v1')||'null');if(Array.isArray(f))state.favorites=[...new Set([...state.favorites,...f.filter(x=>H.has(x))])]}localStorage.setItem('deadlock-companion-v2',JSON.stringify(state))}catch(e){storage=false}
 function persist(){try{localStorage.setItem('deadlock-companion-v2',JSON.stringify(state));storage=true}catch(e){storage=false}$('#storageStatus').textContent=storage?'Saved locally in this browser.':'Storage unavailable. Changes are session-only; export to keep them.';}
-const nav=[['home','Home','⌂'],['heroes','Heroes','◈'],['draft','Draft assistant','▤'],['compare','Compare','⇄'],['team','Team builder','⚔'],['builder','Build planner','✎'],['weapons','Weapon feel','⌖'],['items','Items','▦'],['tracker','Playtests','✓'],['learn','Learn','≡']];
+const nav=[['home','Home','⌂'],['heroes','Heroes','◈'],['draft','Draft assistant','▤'],['compare','Compare','⇄'],['team','Team builder','⚔'],['weapons','Weapon feel','⌖'],['items','Items','▦'],['tracker','Playtests','✓'],['learn','Learn','≡']];
 $('#nav').innerHTML=nav.map(([id,n,icon])=>`<a href="#${id}" data-nav="${id}"><span aria-hidden="true">${icon}</span>${n}</a>`).join('');
 const options=(list,initial)=> (initial?`<option value="">${esc(initial)}</option>`:'')+list.map(x=>typeof x==='string'?`<option>${esc(x)}</option>`:`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
 const heroOpts=options(heroes),itemOpts=options(items.map(x=>x.name).sort(),'Choose item…');
@@ -6497,10 +6497,11 @@ function scoreItem(h,i,style='hybrid',need='',owned=[]){let r=buildRatio(h,style
 function altBuild(h,style){let r=buildRatio(h,style);let out=[];for(let tier of [1,2,3,4]){let candidates=items.filter(i=>i.tier===tier&&!i.limited&&!i.tags.includes('farm')&&!i.tags.includes('economy')).map(i=>scoreItem(h,i,style)).sort((a,b)=>b.score-a.score);let chosen=[];for(let color of [...colors].sort((a,b)=>r[colors.indexOf(b)]-r[colors.indexOf(a)])){let c=candidates.find(x=>x.i.color===color);if(c)chosen.push(c.i.name)}out.push({label:`Tier ${tier} candidates`,items:chosen})}return out}
 let currentHero=null,profileTab='abilities',buildStyle='hybrid';
 function renderProfile(){let h=currentHero;if(!h)return;let header=`<div class="profile-head">${heroArt(h,true,true)}<div style="flex:1;min-width:0"><h1>${heroName(h)}</h1><p class="muted">${esc(h.weapon)} · ${h.mag} rounds</p></div>${star(h)}</div>`;let body='';if(profileTab==='overview'){body=`<div class="panel"><h2>Playstyle</h2><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Combat loop</h3><p>${esc(h.loop)}</p><h3>Weapon snapshot</h3>${feelCard(h)}<p>${esc(h.weaponClass)} · ${h.mag} rounds${h.burst?' · '+h.burst+'-round burst':''}${h.rpm?' · '+h.rpm+' RPM (retained snapshot)':''}</p><p class="muted small">Weapon class is a gameplay analogy. Reload speed, precise range and current scaling are not verified here.</p><h3>Suggested draft mix</h3>${bar(h.ratio)}<div class="actions" style="margin-top:15px"><button class="primary" data-tab="builds">See build items</button><button data-draft="${h.id}">Draft as ${esc(h.name)}</button><button data-track="${h.id}">Log playtest</button><button data-compare="${h.id}">Compare hero</button></div></div><div class="panel"><h2>Against opponents</h2><p>${esc(h.counter)}</p><h3>Common mistake to avoid</h3><p>${h.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':h.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':h.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'}</p><p class="muted small">What to buy against the enemy team is on Builds.</p></div>${h.extra||''}`}
+else if(profileTab==='planner'){body=`<div id="builder" class="lab-hero-build" aria-label="Build planner"></div>`}
 else if(profileTab==='abilities'){body=`<div class="panel"><h2>Four core abilities</h2>${abilities(h)}</div>`}
 else if(profileTab==='builds'){let stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);body=`<div class="panel"><label>Build approach<select id="profileStyle"><option value="hybrid">Original hero-specific shortlist</option><option value="weapon">Weapon alternative</option><option value="spirit">Spirit alternative</option><option value="vitality">Defensive alternative</option></select></label><p class="notice">These are candidate upgrades, not a fixed purchase order. Alternative builds are generated from hero traits and item tags, not individually playtested. Some heroes gain little from off-role builds. Read draft availability and live tooltips.</p>${bar(buildRatio(h,buildStyle))}${stages.map(s=>`<h3 style="margin-top:18px">${esc(s.label)}</h3><div>${s.items.map(itemButton).join('')}</div>`).join('')}<div class="actions" style="margin-top:16px"><button data-draft="${h.id}">Open draft assistant</button></div></div>`}
 
-$('#profileContent').innerHTML=header+`<div class="tabbar" aria-label="Hero sections">${['abilities','builds','overview'].map(t=>`<button data-tab="${t}" aria-pressed="${profileTab===t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`+body+`<p><a href="${esc(h.url)}" target="_blank" rel="noopener">Current hero wiki ↗</a></p>`;if($('#profileStyle')){$('#profileStyle').value=buildStyle;$('#profileStyle').onchange=e=>{buildStyle=e.target.value;renderProfile();$('#profileStyle').focus()}}}
+$('#profileContent').innerHTML=header+`<div class="tabbar" aria-label="Hero sections">${['abilities','planner','builds','overview'].map(t=>`<button data-tab="${t}" aria-pressed="${profileTab===t}">${t==='planner'?'Build':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`+body+`<p><a href="${esc(h.url)}" target="_blank" rel="noopener">Current hero wiki ↗</a></p>`;if($('#profileStyle')){$('#profileStyle').value=buildStyle;$('#profileStyle').onchange=e=>{buildStyle=e.target.value;renderProfile();$('#profileStyle').focus()}}}
 function itemText(i){return i.name+' '+i.tags+' '+i.effect+' '+i.color+' '+cats[colors.indexOf(i.color)]}
 function renderItems(){if(window.CompanionUX)return window.CompanionUX.renderItems();let q=$('#itemSearch').value,c=$('#itemColor').value,t=$('#itemTier').value;let list=items.filter(i=>matches(q,itemText(i))&&(!c||c===i.color)&&(!t||Number(t)===i.tier));$('#itemCount').textContent=`${list.length} of ${items.length}`;$('#itemGrid').innerHTML=list.length?list.map(i=>`<article class="tile"><div class="item-heading">${itemArt(i)}<h3 class="color-${i.color.toLowerCase()}">${esc(i.name)}</h3></div><span class="muted small">${cats[colors.indexOf(i.color)]} · ${i.tier===5?'Brawl legendary':'Tier '+i.tier}</span><p>${esc(i.effect)}</p><button class="openitem" data-item="${esc(i.name)}">Item details →</button></article>`).join(''):'<div class="empty">No items match the current filters.</div>'}
 for(let id of ['itemSearch','itemColor','itemTier'])$('#'+id).addEventListener(id==='itemSearch'?'input':'change',renderItems);$('#clearItems').onclick=()=>{for(let id of ['itemSearch','itemColor','itemTier'])$('#'+id).value='';renderItems()};
@@ -6519,7 +6520,7 @@ function globalSearch(){if(window.CompanionUX)return window.CompanionUX.search()
 $('#globalButton').onclick=()=>{$('#globalDialog').showModal();$('#globalSearch').focus();globalSearch()};$('#globalSearch').oninput=globalSearch;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!$('#globalDialog').open)$('#globalButton').click()}});
 function applyTheme(){document.documentElement.classList.toggle('companion-reduce-motion',state.reduceMotion===true);document.body.classList.toggle('light',state.theme==='light');$('#theme').textContent=state.theme==='light'?'Dark':'Light';$('#theme').setAttribute('aria-label',state.theme==='light'?'Switch to dark mode':'Switch to light mode')};$('#theme').onclick=()=>{state.theme=state.theme==='light'?'dark':'light';applyTheme();persist()};
 function go(path){$$('dialog[open]').forEach(d=>d.close());if(location.hash==='#'+path)route();else location.hash=path}
-function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=tab==='counters'?'builds':['overview','abilities','builds'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')history();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
+function route(){let [page,id,tab]=location.hash.slice(1).split('/');if(page==='builder'){const h=H.has(id)?id:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');location.replace(h?'#hero/'+h+'/planner'+(tab==='queue'?'/queue':''):'#heroes');return}if(page==='hero'&&H.has(id)){currentHero=H.get(id);profileTab=tab==='counters'?'builds':['overview','abilities','builds','planner'].includes(tab)?tab:'abilities';buildStyle='hybrid';state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);persist();page='profile'}else if(!nav.some(n=>n[0]===page))page='home';if(page==='weapons'&&window.CompanionUX){location.replace('#heroes');page='heroes';}$$('.page').forEach(x=>x.hidden=x.id!==page);$$('[data-nav]').forEach(a=>{if(a.dataset.nav===(page==='profile'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(page==='home')home();if(page==='heroes'){renderHeroes();window.CompanionUX?.syncRosterMode();}if(page==='profile')renderProfile();if(page==='items')renderItems();if(page==='compare')compare();if(page==='weapons')renderWeapons();if(page==='tracker')history();if(page==='draft')renderOwned();refreshArtPreviews();artRefresh();window.scrollTo({top:0,left:0,behavior:'instant'});if(page==='learn'&&id){let ch=document.getElementById(id);if(ch){$('#learnSearch').value='';chapters.forEach(c=>c.hidden=false);ch.open=true;ch.scrollIntoView({block:'start'})}}}
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{let tg=e.target.closest('[data-tag],[data-gun],[data-clearfilters]');if(tg){if(tg.dataset.clearfilters)clearFilters();else if(tg.dataset.gun)setFilter('gun',tg.dataset.gun);else setFilter('tag',tg.dataset.tag);return}let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){go(d.go);return}if(d.close){document.getElementById(d.close).close();return}if(d.item){if(window.CompanionItemTips){window.CompanionItemTips.activate(b);return}if($('#globalDialog').open)$('#globalDialog').close();openItem(d.item);return}if(d.star){let id=d.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();let pressed=state.favorites.includes(id);b.textContent=pressed?'★':'☆';b.setAttribute('aria-pressed',pressed);b.setAttribute('aria-label',(pressed?'Remove':'Save')+' '+H.get(id).name+' favorite');if($('#viewFilter').value==='favorites'&&!$('#heroes').hidden)renderHeroes();if(!$('#home').hidden&&!pressed)home();return}if(d.tab){profileTab=d.tab;renderProfile();let tab=$(`[data-tab="${profileTab}"]`);if(tab)tab.focus();return}if(d.draft){if($('#draftHero').value!==d.draft){$('#draftHero').value=d.draft;$('#draftHero').onchange()}go('draft');return}if(d.track){$('#trackHero').value=d.track;go('tracker');window.CompanionUX?.openPlaytest();return}if(d.compare){const changed=$('#compareA').value!==d.compare||location.hash!=='#compare';$('#compareA').value=d.compare;go('compare');if(changed)window.CompanionSounds?.compareVoice(d.compare,$('#compareB').value,d.compare);return}if(d.removeOwned){owned=owned.filter(n=>n!==d.removeOwned);renderOwned();if($('#draftResults').children.length)rankDraft();return}if(d.pick){if(!owned.includes(d.pick))owned.push(d.pick);renderOwned();rankDraft();return}if(d.deleteTrial){const i=state.trials.findIndex(t=>t.id===d.deleteTrial);if(i<0)return;const t=state.trials[i];if(window.CompanionFeedback?.canUndo()||confirm('Delete this playtest?')){state.trials=state.trials.filter(x=>x.id!==t.id);persist();history();window.CompanionFeedback?.trialDeleted(t,i)}return}});
 
@@ -11247,10 +11248,10 @@ window.CompanionQuickBuyData = {
         next.classList.add('is-complete');
         next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-done','✓ Build complete'),
           node('p','lab-im-empty','Buy the counter if one shows, or add an item under More.'),
-          focusControl(button('Plan more in Build planner ›',() => go('builder/'+hero.id),'lab-im-link'),'add'));
+          focusControl(button('Plan more in Build ›',() => go('hero/'+hero.id+'/planner'),'lab-im-link'),'add'));
       } else {
         next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-empty','No items queued.'));
-        next.append(focusControl(button('Plan in Build planner',() => go('builder/'+hero.id),'lab-im-swap'),'add'));
+        next.append(focusControl(button('Plan a build',() => go('hero/'+hero.id+'/planner'),'lab-im-swap'),'add'));
       }
     }
     main.append(next);
@@ -11276,7 +11277,7 @@ window.CompanionQuickBuyData = {
     });
     if (rest.length > 3) chain.append(node('li','lab-im-more','+'+(rest.length-3)+' more'));
     // One place to edit order: the Build planner, opened on this live Quick Buy (reuse, not a second editor).
-    const edit2 = focusControl(button('Edit order',() => go('builder/'+hero.id+'/queue'),'lab-im-link','Edit '+hero.name+'’s order in the Build planner'),'edit');
+    const edit2 = focusControl(button('Edit order',() => go('hero/'+hero.id+'/planner/queue'),'lab-im-link','Edit '+hero.name+'’s order on the Build tab'),'edit');
     if (rest.length) { then.append(chain); } else then.append(node('p','lab-im-hint','Nothing else queued.'));
     then.append(edit2);
     main.append(then);
@@ -11361,7 +11362,7 @@ window.CompanionQuickBuyData = {
     const openPanels = new Set([...root.querySelectorAll('details[open][data-qb-panel]')].map(el => el.dataset.qbPanel));
     const approach = root.querySelector('#profileStyle')?.closest('label') || document.getElementById('profileStyle')?.closest('label');
 
-    // The full planner is its own page (#builder). The hero page keeps Quick Buy and counters.
+    // The full planner is the hero's Build tab (#hero/<id>/planner). This tab keeps Quick Buy and counters.
     const modes = node('div','qb-modes lab-im-top');
     // On the hero page the hero tabs already hold Quick Buy, so no second Explore | Build | Quick Buy
     // row here (owner request 2026-12-15). "Edit order" under Then opens the Build planner.
@@ -11555,14 +11556,17 @@ window.CompanionQuickBuyData = {
 
 </script>
 <script data-fx-src>
-/* Build planner page (#builder/<hero>). Pick a hero, build the list from the shop, save it.
-   Saving makes it that hero's Quick Buy, which the hero page shows in match with the counters.
-   The planner itself is build-planner.js; Quick Buy storage stays in match-build.js. */
+/* Build planner, on each hero's page (#hero/<id>/planner, the "Build" tab; owner decision 2026-12-16).
+   Build the list from the shop and save it: saving makes it that hero's Quick Buy (the next tab).
+   The hero page's own header names the hero, so the planner has no title or hero picker of its own.
+   The planner itself is build-planner.js; Quick Buy storage stays in match-build.js.
+   Old #builder/<id> links are sent here by route() in index.html. */
 (() => {
   'use strict';
-  const page = () => document.getElementById('builder');
+  const host = () => document.getElementById('builder');
   let saved = '';
   let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
+  let mounted = null;
 
   function node(tag, cls = '', text) {
     const el = document.createElement(tag);
@@ -11571,43 +11575,12 @@ window.CompanionQuickBuyData = {
     if (text !== undefined) el.textContent = text;
     return el;
   }
-  function button(text, action, cls = '', label = '') {
-    const el = node('button', cls, text);
-    el.type = 'button';
-    if (label) el.setAttribute('aria-label', label);
-    el.addEventListener('click', action);
-    return el;
-  }
-
-  // Same hero picker as Compare and Draft (CompanionUX.pickHero + .ux-selection button).
-  // Reuse established app components; do not invent a new picker here.
-  // Name plate (owner request): the hero's game background art behind, the outlined cutout head,
-  // and the official name logo in place of plain text. Uses the hero splash's layers; plain if missing.
-  // Name plate: the shared hero plate (CompanionUX.heroPlate), as on every hero picker.
-  const plate = (b, hero) => window.CompanionUX?.heroPlate?.(b, hero.id);
-  function heroChoice(hero) {
-    const b = button('', () => window.CompanionUX?.pickHero(hero?.id || '', b, id => { if (id) go('builder/' + id); }, 'Choose hero'), 'ux-selection lab-bp-choice');
-    b.innerHTML = hero ? heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';
-    if (hero) plate(b, hero);
-    b.setAttribute('aria-label', hero ? hero.name + ', change hero' : 'Choose hero');
-    return b;
-  }
 
   function render() {
-    const host = page();
-    if (!host || host.hidden) return;
-    const id = location.hash.slice(1).split('/')[1];
-    const hero = H.has(id) ? H.get(id) : null;
-    const head = node('header', 'lab-bp-head');
-    head.append(node('h1', '', 'Build planner'));
-    const bar = node('div', 'lab-bp-bar');
-    bar.append(heroChoice(hero));
-    if (!hero) {
-      host.replaceChildren(head, bar);
-      artRefresh();
-      return;
-    }
-    const parts = [head, bar];
+    const box = host();
+    if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
+    const hero = currentHero;
+    const parts = [];
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');
       note.setAttribute('role', 'status');
@@ -11619,29 +11592,41 @@ window.CompanionQuickBuyData = {
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); page()?.querySelector('.lab-bp-bar .lab-bp-link')?.focus(); }
+        apply(order) { qb.save(hero, order); saved = hero.id; render(); host()?.querySelector('.lab-bp-saved')?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
     parts.push(root);
-    host.replaceChildren(...parts);
+    mounted = box;
+    box.replaceChildren(...parts);
     artRefresh();
+  }
+
+  function mount() {
+    const box = host();
+    // The planner uses shared parts (shop tiles, pickers) from scripts that load later: wait for load.
+    if (!box || box === mounted || document.readyState !== 'complete') return;
+    render();
   }
 
   let last = '';
   function sync() {
     let hash = location.hash.slice(1);
-    if (!hash.startsWith('builder')) { last = ''; return; }
-    // builder/<id>/queue: open once on the live Quick Buy order, then drop the suffix.
-    if (/^builder\/[^/]+\/queue$/.test(hash)) {
-      fresh = hash.split('/')[1];
-      hash = 'builder/' + fresh;
+    // hero/<id>/planner/queue: open once on the live Quick Buy order, then drop the suffix.
+    const q = /^hero\/([^/]+)\/planner\/queue$/.exec(hash);
+    if (q) {
+      fresh = q[1];
+      hash = 'hero/' + fresh + '/planner';
+      mounted = null;
       location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
+      return;
     }
     if (hash !== last) saved = '';
     last = hash;
-    render();
+    mount();
   }
+  const target = document.getElementById('profileContent');
+  if (target) new MutationObserver(mount).observe(target, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => setTimeout(sync));
   if (document.readyState === 'complete') sync(); else window.addEventListener('load', sync, { once: true });
   window.CompanionBuildPage = { render };
@@ -12374,24 +12359,21 @@ window.CompanionQuickBuyData = {
   // switch (the app's .ux-segments control) at the top of both pages; the phone bar keeps Items.
   // Same pattern for Heroes and Compare: Explore | Compare.
   // Items, Build planner and Quick Buy are one place: Explore | Build | Quick Buy (owner decision 2026-12-14).
-  const ITEMS=['Items',[['items','Explore'],['builder','Build'],['quickbuy','Quick Buy']]];
-  const PAIRS={items:ITEMS,builder:ITEMS,
-    heroes:['Heroes',[['heroes','Explore'],['compare','Compare']]],compare:['Heroes',[['heroes','Explore'],['compare','Compare']]]};
+  // 2026-12-16 (owner decision): the Build planner moved to each hero's Build tab; Items is browsing
+  // only and has no switch. Heroes and Compare keep Explore | Compare.
+  const PAIRS={heroes:['Heroes',[['heroes','Explore'],['compare','Compare']]],compare:['Heroes',[['heroes','Explore'],['compare','Compare']]]};
   function itemsSwitch(on){
-    const [name,opts]=on==='quickbuy'?ITEMS:PAIRS[on];const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label',name);
+    const [name,opts]=PAIRS[on];const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label',name);
     for(const [id,label] of opts){
       const b=button(label,()=>{
-        // The hero in view (planner or hero page), else the last hero you used.
-        const m=/^#(?:builder|hero)\/([^/]+)/.exec(location.hash),h=m&&H.has(m[1])?m[1]:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');
-        if(id==='builder')go(h?'builder/'+h:'builder');else if(id==='quickbuy')go(h?'hero/'+h+'/builds':'heroes');else go(id)});
+        go(id)});
       b.setAttribute('aria-pressed',String(id===on));row.append(b)}
     return row}
   function syncItemsSwitch(){
     for(const id of Object.keys(PAIRS)){const pg=byId(id);if(!pg||pg.querySelector('.lab-items-switch'))continue;
       const t=pg.querySelector('h1');if(!t)continue;(t.closest('.page-title,header')||t).after(itemsSwitch(id))}}
   ux.syncItemsSwitch=syncItemsSwitch;ux.itemsSwitch=itemsSwitch;
-  {const bp=byId('builder');if(bp)new MutationObserver(()=>syncItemsSwitch()).observe(bp,{childList:true,subtree:true})}
-  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='builder'?'items':page==='compare'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='compare'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;
@@ -13693,7 +13675,7 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"audio/voice-abrams.mp3","selec
   // Styles are loaded once from fx/companion.css before rendering.
   const nav=document.getElementById('nav');
   if(nav){
-    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['builder','compare','team','tracker']],['Guide',['learn']]]){
+    for(const [label,ids] of [['Browse',['home','heroes','items']],['Tools',['compare','team','tracker']],['Guide',['learn']]]){
       const g=make('div','proto-group',label);g.setAttribute('aria-hidden','true');nav.append(g);
       for(const id of ids){const a=nav.querySelector('[data-nav="'+id+'"]');if(a)nav.append(a)}
     }

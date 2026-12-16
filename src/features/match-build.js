@@ -675,10 +675,10 @@
         next.classList.add('is-complete');
         next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-done','✓ Build complete'),
           node('p','lab-im-empty','Buy the counter if one shows, or add an item under More.'),
-          focusControl(button('Plan more in Build planner ›',() => go('builder/'+hero.id),'lab-im-link'),'add'));
+          focusControl(button('Plan more in Build ›',() => go('hero/'+hero.id+'/planner'),'lab-im-link'),'add'));
       } else {
         next.append(node('div','lab-kicker','Buy next'),node('p','lab-im-empty','No items queued.'));
-        next.append(focusControl(button('Plan in Build planner',() => go('builder/'+hero.id),'lab-im-swap'),'add'));
+        next.append(focusControl(button('Plan a build',() => go('hero/'+hero.id+'/planner'),'lab-im-swap'),'add'));
       }
     }
     main.append(next);
@@ -704,7 +704,7 @@
     });
     if (rest.length > 3) chain.append(node('li','lab-im-more','+'+(rest.length-3)+' more'));
     // One place to edit order: the Build planner, opened on this live Quick Buy (reuse, not a second editor).
-    const edit2 = focusControl(button('Edit order',() => go('builder/'+hero.id+'/queue'),'lab-im-link','Edit '+hero.name+'’s order in the Build planner'),'edit');
+    const edit2 = focusControl(button('Edit order',() => go('hero/'+hero.id+'/planner/queue'),'lab-im-link','Edit '+hero.name+'’s order on the Build tab'),'edit');
     if (rest.length) { then.append(chain); } else then.append(node('p','lab-im-hint','Nothing else queued.'));
     then.append(edit2);
     main.append(then);
@@ -789,7 +789,7 @@
     const openPanels = new Set([...root.querySelectorAll('details[open][data-qb-panel]')].map(el => el.dataset.qbPanel));
     const approach = root.querySelector('#profileStyle')?.closest('label') || document.getElementById('profileStyle')?.closest('label');
 
-    // The full planner is its own page (#builder). The hero page keeps Quick Buy and counters.
+    // The full planner is the hero's Build tab (#hero/<id>/planner). This tab keeps Quick Buy and counters.
     const modes = node('div','qb-modes lab-im-top');
     // On the hero page the hero tabs already hold Quick Buy, so no second Explore | Build | Quick Buy
     // row here (owner request 2026-12-15). "Edit order" under Then opens the Build planner.

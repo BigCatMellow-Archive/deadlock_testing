@@ -288,7 +288,7 @@ if fs.is_file():
 # Builds: answer to the enemy team.
 ta = SRC / "features" / "threat-answer.js"
 check(ta.is_file() and 'features/threat-answer.js" data-fx-src' in html and html.index('features/threat-answer.js"') < html.index('features/match-build.js"'), "threat answer included before the match build")
-check("['abilities','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Builds, Overview (Counters folded into Builds)")
+check("['abilities','planner','builds','overview']" in html and "Adapt to opponents" not in html, "hero tabs are Abilities, Build (planner), Quick Buy, Overview (Counters folded into Quick Buy)")
 if ta.is_file() and node:
     r = subprocess.run([node, "--check", str(ta)], capture_output=True, text=True)
     check(r.returncode == 0, "threat answer parses " + r.stderr.strip()[:200])

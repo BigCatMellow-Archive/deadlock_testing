@@ -616,24 +616,21 @@
   // switch (the app's .ux-segments control) at the top of both pages; the phone bar keeps Items.
   // Same pattern for Heroes and Compare: Explore | Compare.
   // Items, Build planner and Quick Buy are one place: Explore | Build | Quick Buy (owner decision 2026-12-14).
-  const ITEMS=['Items',[['items','Explore'],['builder','Build'],['quickbuy','Quick Buy']]];
-  const PAIRS={items:ITEMS,builder:ITEMS,
-    heroes:['Heroes',[['heroes','Explore'],['compare','Compare']]],compare:['Heroes',[['heroes','Explore'],['compare','Compare']]]};
+  // 2026-12-16 (owner decision): the Build planner moved to each hero's Build tab; Items is browsing
+  // only and has no switch. Heroes and Compare keep Explore | Compare.
+  const PAIRS={heroes:['Heroes',[['heroes','Explore'],['compare','Compare']]],compare:['Heroes',[['heroes','Explore'],['compare','Compare']]]};
   function itemsSwitch(on){
-    const [name,opts]=on==='quickbuy'?ITEMS:PAIRS[on];const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label',name);
+    const [name,opts]=PAIRS[on];const row=el('div','ux-segments lab-items-switch');row.setAttribute('role','group');row.setAttribute('aria-label',name);
     for(const [id,label] of opts){
       const b=button(label,()=>{
-        // The hero in view (planner or hero page), else the last hero you used.
-        const m=/^#(?:builder|hero)\/([^/]+)/.exec(location.hash),h=m&&H.has(m[1])?m[1]:(state.recent?.[0]&&H.has(state.recent[0])?state.recent[0]:'');
-        if(id==='builder')go(h?'builder/'+h:'builder');else if(id==='quickbuy')go(h?'hero/'+h+'/builds':'heroes');else go(id)});
+        go(id)});
       b.setAttribute('aria-pressed',String(id===on));row.append(b)}
     return row}
   function syncItemsSwitch(){
     for(const id of Object.keys(PAIRS)){const pg=byId(id);if(!pg||pg.querySelector('.lab-items-switch'))continue;
       const t=pg.querySelector('h1');if(!t)continue;(t.closest('.page-title,header')||t).after(itemsSwitch(id))}}
   ux.syncItemsSwitch=syncItemsSwitch;ux.itemsSwitch=itemsSwitch;
-  {const bp=byId('builder');if(bp)new MutationObserver(()=>syncItemsSwitch()).observe(bp,{childList:true,subtree:true})}
-  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='builder'?'items':page==='compare'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+  function syncMobile(){syncItemsSwitch();const page=document.querySelector('.page:not([hidden])')?.id;more.setAttribute('aria-pressed',String(['tracker','learn'].includes(page)));for(const a of mobileNav.querySelectorAll('[data-nav]')){if(a.dataset.nav===(page==='profile'?'heroes':page==='compare'?'heroes':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
   // Guide progress shares the existing version-2 core state, so backups include it.
   const currentLesson=()=>window.CompanionHandbook?window.CompanionHandbook.current():state.lastChapter;
   const continueReading=button('',()=>go('learn/'+currentLesson()),'ux-continue');continueReading.hidden=true;

@@ -1,11 +1,14 @@
-/* Build planner page (#builder/<hero>). Pick a hero, build the list from the shop, save it.
-   Saving makes it that hero's Quick Buy, which the hero page shows in match with the counters.
-   The planner itself is build-planner.js; Quick Buy storage stays in match-build.js. */
+/* Build planner, on each hero's page (#hero/<id>/planner, the "Build" tab; owner decision 2026-12-16).
+   Build the list from the shop and save it: saving makes it that hero's Quick Buy (the next tab).
+   The hero page's own header names the hero, so the planner has no title or hero picker of its own.
+   The planner itself is build-planner.js; Quick Buy storage stays in match-build.js.
+   Old #builder/<id> links are sent here by route() in index.html. */
 (() => {
   'use strict';
-  const page = () => document.getElementById('builder');
+  const host = () => document.getElementById('builder');
   let saved = '';
   let fresh = ''; // hero whose planner should open on the current Quick Buy (from "Edit order")
+  let mounted = null;
 
   function node(tag, cls = '', text) {
     const el = document.createElement(tag);
@@ -14,43 +17,12 @@
     if (text !== undefined) el.textContent = text;
     return el;
   }
-  function button(text, action, cls = '', label = '') {
-    const el = node('button', cls, text);
-    el.type = 'button';
-    if (label) el.setAttribute('aria-label', label);
-    el.addEventListener('click', action);
-    return el;
-  }
-
-  // Same hero picker as Compare and Draft (CompanionUX.pickHero + .ux-selection button).
-  // Reuse established app components; do not invent a new picker here.
-  // Name plate (owner request): the hero's game background art behind, the outlined cutout head,
-  // and the official name logo in place of plain text. Uses the hero splash's layers; plain if missing.
-  // Name plate: the shared hero plate (CompanionUX.heroPlate), as on every hero picker.
-  const plate = (b, hero) => window.CompanionUX?.heroPlate?.(b, hero.id);
-  function heroChoice(hero) {
-    const b = button('', () => window.CompanionUX?.pickHero(hero?.id || '', b, id => { if (id) go('builder/' + id); }, 'Choose hero'), 'ux-selection lab-bp-choice');
-    b.innerHTML = hero ? heroArt(hero) + '<span class="lab-bp-name">' + esc(hero.name) + '</span>' : '<span>Choose hero…</span>';
-    if (hero) plate(b, hero);
-    b.setAttribute('aria-label', hero ? hero.name + ', change hero' : 'Choose hero');
-    return b;
-  }
 
   function render() {
-    const host = page();
-    if (!host || host.hidden) return;
-    const id = location.hash.slice(1).split('/')[1];
-    const hero = H.has(id) ? H.get(id) : null;
-    const head = node('header', 'lab-bp-head');
-    head.append(node('h1', '', 'Build planner'));
-    const bar = node('div', 'lab-bp-bar');
-    bar.append(heroChoice(hero));
-    if (!hero) {
-      host.replaceChildren(head, bar);
-      artRefresh();
-      return;
-    }
-    const parts = [head, bar];
+    const box = host();
+    if (!box || typeof currentHero === 'undefined' || !currentHero || profileTab !== 'planner') return;
+    const hero = currentHero;
+    const parts = [];
     if (saved === hero.id) {
       const note = node('p', 'lab-bp-saved');
       note.setAttribute('role', 'status');
@@ -62,29 +34,41 @@
     if (qb && planner) {
       root.append(planner.render({
         hero, plan: qb.plan(hero), command: qb.command, bonus: qb.bonus, fresh: fresh === hero.id,
-        apply(order) { qb.save(hero, order); saved = hero.id; render(); page()?.querySelector('.lab-bp-bar .lab-bp-link')?.focus(); }
+        apply(order) { qb.save(hero, order); saved = hero.id; render(); host()?.querySelector('.lab-bp-saved')?.scrollIntoView({ block: 'nearest' }); }
       }));
     } else root.append(node('p', 'muted', 'The planner did not load.'));
     fresh = '';
     parts.push(root);
-    host.replaceChildren(...parts);
+    mounted = box;
+    box.replaceChildren(...parts);
     artRefresh();
+  }
+
+  function mount() {
+    const box = host();
+    // The planner uses shared parts (shop tiles, pickers) from scripts that load later: wait for load.
+    if (!box || box === mounted || document.readyState !== 'complete') return;
+    render();
   }
 
   let last = '';
   function sync() {
     let hash = location.hash.slice(1);
-    if (!hash.startsWith('builder')) { last = ''; return; }
-    // builder/<id>/queue: open once on the live Quick Buy order, then drop the suffix.
-    if (/^builder\/[^/]+\/queue$/.test(hash)) {
-      fresh = hash.split('/')[1];
-      hash = 'builder/' + fresh;
+    // hero/<id>/planner/queue: open once on the live Quick Buy order, then drop the suffix.
+    const q = /^hero\/([^/]+)\/planner\/queue$/.exec(hash);
+    if (q) {
+      fresh = q[1];
+      hash = 'hero/' + fresh + '/planner';
+      mounted = null;
       location.replace('#' + hash); // (window.history is shadowed by the app's history() view)
+      return;
     }
     if (hash !== last) saved = '';
     last = hash;
-    render();
+    mount();
   }
+  const target = document.getElementById('profileContent');
+  if (target) new MutationObserver(mount).observe(target, { childList: true, subtree: true });
   window.addEventListener('hashchange', () => setTimeout(sync));
   if (document.readyState === 'complete') sync(); else window.addEventListener('load', sync, { once: true });
   window.CompanionBuildPage = { render };

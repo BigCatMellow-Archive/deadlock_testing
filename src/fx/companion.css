@@ -2226,13 +2226,13 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 :is(#profile,#builder) .qb-root .lab-next-purchase .qb-item{min-height:64px}
 #profile .lab-buy-effect{margin:8px 0 3px;font-size:.85rem;line-height:1.4;color:var(--muted)}
 #profile .lab-queue-tail .qb-item{min-height:52px}
-#profile .lab-planner-guide{margin:0;color:var(--muted);font-size:.9rem}
-#profile .lab-planner-workbench{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
-#profile .lab-planner-workbench>.bp-top{display:flex;flex-direction:column;gap:16px;min-width:0}
-#profile .lab-planner-workbench>.bp-top>*{width:100%;min-width:0}
-#profile .lab-planner-workbench>.bp-catalog{min-width:0;border-inline-start:1px solid var(--dispatch-rule);padding-inline-start:20px}
-#profile .lab-planner-workbench .bp-shop .ux-shop-row{grid-template-columns:minmax(0,1fr)}
-#profile .lab-planner-workbench .bp-shop .ux-shop-items{grid-template-columns:repeat(auto-fill,minmax(min(100%,84px),1fr));gap:10px}
+
+
+
+
+
+
+
 #items .lab-item-context[hidden]{display:none}
 #items .lab-item-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--dispatch-rule);margin:0 0 18px}
 #items .lab-item-context strong{font:800 1.25rem/1.1 var(--game-head);color:var(--game-title)}
@@ -2272,9 +2272,9 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 #learn .hb-body>h2,#learn .hb-body>h3{margin-top:1.7em;line-height:1.2}
 #learn .hb-body .hb-worked-example{margin-block:24px}
 #learn .zip-toc button[aria-current="page"]{border-inline-start:3px solid var(--game-title);font-weight:750}
-@media(max-width:1250px){#profile .lab-planner-workbench{grid-template-columns:1fr}#profile .lab-planner-workbench>.bp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.75fr)}#profile .lab-planner-workbench>.bp-catalog{border-inline-start:0;padding:14px 0 0;border-top:1px solid var(--line)}}
+
 @media(max-width:1050px){#home .lab-dispatch{grid-template-columns:1fr}:is(#profile,#builder) .qb-root .qb-layout{grid-template-columns:1fr;grid-template-areas:"next" "counter" "tail"}#profile .lab-queue-tail{border-top:1px solid var(--dispatch-rule);padding-top:10px}#team.lab-team-compact .tb-strip{grid-template-columns:36px minmax(0,1fr)}#team.lab-team-compact .tb-compact-face{width:36px}}
-@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile .lab-field-brief{padding:10px}#profile .lab-planner-workbench>.bp-top{display:flex}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
+@media(max-width:760px){.lab-mobile-edition{display:block;font-size:.65rem;color:var(--muted);margin:0 0 10px;text-align:end;text-transform:uppercase;letter-spacing:.08em}#home .lab-dispatch .hero-banner,#home .lab-dispatch .hero-banner:has(>[data-fx="city-scene"].ready){min-height:240px;height:auto}#home .lab-dispatch{margin-bottom:20px}#heroes[data-lab-roster="index"] #heroGrid{grid-template-columns:1fr}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage{height:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .hero-art.ux-card-portrait{width:88px}#heroes[data-lab-roster="index"] #heroGrid .ux-card-stage .ux-card-name{left:88px}#profile .lab-field-brief{padding:10px}#team.lab-team-compact .tb-board{padding:8px}#team.lab-team-compact .tb-strip{min-height:74px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:center;text-align:center}#team.lab-team-compact .tb-compact-face{grid-row:1;grid-column:1;width:32px}#team.lab-team-compact .tb-compact-name,#team.lab-team-compact .tb-compact-role{grid-column:1}#team.lab-team-compact .tb-strip.is-empty{min-height:74px}#learn .zip-learn-shell{grid-template-columns:1fr;gap:8px}#learn .lab-contents{border-inline-end:0;padding:0 0 8px;border-bottom:1px solid var(--line)}#learn .zip-toc{max-height:220px}#learn .zip-reader .chapter{padding:12px}#compare .lab-compare-panel .ux-compare-table td{padding-block:8px}}
 
 /* Illustrated roster refinement: retain the art-led gallery, share its visual grammar
    with favorites. The dense index remains an opt-in representation. */
@@ -2343,9 +2343,9 @@ html.art-disabled #learn .hb-case-item-art{display:none}
 #profile .lab-alternative-label{display:block;flex-basis:100%;font-size:.74rem;color:var(--muted);margin:4px 0}
 #profile .lab-build-secondary{margin-top:10px;border-top:1px solid var(--game-frame)}
 #profile .lab-build-secondary>details>summary{min-height:44px;align-content:center}
-#profile .lab-planner-guide{padding:8px 12px;border-inline-start:2px solid var(--game-title);line-height:1.4}
-#profile .lab-planner-workbench{gap:var(--refine-space)}
-#profile .lab-planner-workbench>.bp-catalog{padding-inline-start:var(--refine-space)}
+
+
+
 :is(#profile,#builder) .bp-order-list .bp-order-item{border-bottom:1px solid var(--line)}
 :is(#itemGrid,.bp-shop) .lab-tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0 9px;border-bottom:1px solid var(--game-frame);margin-bottom:10px}
 :is(#itemGrid,.bp-shop) .lab-tier-head h2{margin:0!important}
@@ -2397,7 +2397,7 @@ html.art-disabled #learn .hb-case-item-art{display:none}
  
  #profile .lab-match-status{font-size:.78rem}
  #profile .lab-match-tally{gap:8px}
- #profile .lab-planner-workbench>.bp-catalog{padding-inline-start:0}
+ 
  #learn .lab-reading-status{gap:8px}
  #team .lab-team-reason{font-size:.8rem}
 }

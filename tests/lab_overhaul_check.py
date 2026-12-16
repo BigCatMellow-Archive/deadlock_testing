@@ -57,7 +57,6 @@ with sync_playwright() as p:
             expect(page.locator(".lab-im-enemies .mb-team")).to_be_visible()
             expect(page.locator("#profile")).to_have_attribute("data-lab-tab","builds")
             expect(page.locator(".lab-im-counter")).to_have_count(0)
-            expect(page.locator(".qb-root .lab-items-switch button", has_text="Build")).to_be_visible()
             main_buy=page.locator(".lab-im-bought-main") if width>=760 else page.locator(".lab-im-bought-dock")
             expect(main_buy).to_be_visible()
             assert main_buy.bounding_box()["height"]>=52
@@ -91,18 +90,13 @@ with sync_playwright() as p:
             more.locator("> summary").click()
             expect(page.locator(".lab-im-more-panel .qb-bonuses")).to_be_visible()
             more.locator("> summary").click()
-            # The planner is its own page; saving makes the list the hero's Quick Buy.
-            page.locator(".qb-root .lab-items-switch button", has_text="Build").click()
-            page.wait_for_function("location.hash==='#builder/wraith'")
-            expect(page.locator("#builder .bp-root")).to_be_visible()
-            # Same hero picker as Compare.
-            page.locator("#builder .ux-selection").click()
-            expect(page.locator("dialog[open] .ux-pick").first).to_be_visible()
-            page.keyboard.press("Escape")
-            expect(page.locator("#builder .ux-selection")).to_contain_text("Wraith")
+            # The planner is the hero's Build tab; saving makes the list the hero's Quick Buy (the next tab).
+            page.locator("#profile .tabbar [data-tab=planner]").click()
+            page.wait_for_function("location.hash==='#hero/wraith/planner'")
+            expect(page.locator("#profile #builder .bp-root")).to_be_visible()
             page.get_by_role("button",name="Save as Quick Buy").click()
             expect(page.locator("#builder .lab-bp-saved")).to_be_visible()
-            page.locator("#builder .lab-bp-saved button").click()
+            page.locator("#profile .tabbar [data-tab=builds]").click()
             page.wait_for_function("location.hash==='#hero/wraith/builds'")
             expect(page.locator(".lab-im-next .lab-im-name")).to_be_visible()
             page.evaluate("go('team')")
