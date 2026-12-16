@@ -4,6 +4,12 @@
 
 ## Current result
 
+[When is it worth keeping a move in reserve?](options/README.md) examines [54 Rejuvenator claims](options/claims.csv) across eight competitive games. In 16 of 18 sequences, the second claim was recorded in the same second as the first or the next one. That puts a limit on what a response starting after the first claim could accomplish. Three comparison games lacked charts.
+
+**Research decision.** Separate the time a team assigns responsibility from the time a player commits to a particular target. A useful cue has to change the preferred action while that action is still possible. The [timing game](options/README.md#what-if-opponents-recognize-the-hesitation) shows why an opponent who can see the delay may change its value.
+
+## Map pressure
+
 [When does map pressure force a choice?](pressure/README.md) compares 17 Rift captures with Walker losses. In two grand final sequences AUSKR secured the Rift and improved its soul differential. It took the enemy middle Walker in one and lost its own in the other. The [broadcast log](pressure/broadcast.csv) records what changed on the map.
 
 **Research decision.** Check whether a defender could answer both threats in sequence, whether another player could take one job, and what the opponent could gain elsewhere. The [two-lane model](pressure/README.md#a-one-second-change) shows how an individual can create an opening in a teammate's lane. [Interviews with Faker and Oner](pressure/README.md#how-the-same-idea-applies-to-faker) illustrate adding a response for an ally and removing one for an opponent.
@@ -24,6 +30,7 @@ The extra player can make an objective safer by changing the opponent's decision
 
 | Question | Evidence or method | What it cannot settle |
 |---|---|---|
+| When is a later choice still useful? | [Crystal timing](options/README.md#how-much-time-was-actually-available) and [team assignments](options/README.md#who-should-keep-the-option) | Whether a player saw a cue in time |
 | What can the published totals establish? | [Integer optimization and event comparison](credit/README.md#deadlock-results) | Who caused a fight to succeed |
 | How do players make a teammate's next move easier? | [Six Faker cases](../moba-coaching/research/MOBA_Game_Theory.md#2-what-faker-does-differently) and [timing](../moba-coaching/research/Coordination.md) | Whether those opportunities can be reliably reproduced |
 | How does an opponent respond to pressure? | [Signaling, forced responses and commitment](../moba-coaching/research/Strategic_Models.md) | The probability that a particular opponent chooses the strongest reply |
@@ -46,8 +53,10 @@ This project uses the MAPSL [research playbook](https://github.com/BigCatMellow/
 
 ## Evidence and continuation
 
-| Claim or question | Evidence on 15 December 2026 | Confidence and decision |
+| Claim or question | Evidence through 16 December 2026 | Confidence and decision |
 |---|---|---|
+| Taking the first crystal guarantees a majority | [Two contrary splits in one game](options/README.md#an-apparent-rule-that-failed-immediately) | Reject the guarantee. Only six splits have a uniquely earlier side on the displayed clock. |
+| Expert players benefit from delaying commitment | [Information and response model](options/README.md#the-decision-before-the-signal) and [player perspectives needed](options/README.md#how-to-test-deliberate-restraint) | Conditional prediction. The observed claim times cannot establish intent or a skill difference. |
 | Higher average credit implies more majority involvement | [D1–D3 bounds](credit/results.csv) allow either ranking. [L3 events](credit/events.csv) give a reversal. | High for the arithmetic under the stated rules. Retire that inference. |
 | Co-credit establishes a special partnership | [Faker and Oner in game five](credit/README.md#what-the-faker-example-adds) shared the minimum permitted by their totals. | The count alone is insufficient. Inspect order, cost, timing and alternative helpers. |
 | The Rift payout first put Team Focus ahead in the challenger comeback | [20:31–20:43 readings](rifts/crossover.csv) and [two-sided contest](rifts/README.md#the-lead-changed-during-the-fight) | Reject under the observed clock alignment. The prospect of the reward may still have prompted the fight. |

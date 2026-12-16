@@ -8,7 +8,7 @@ In the OT–Team Focus challenger, the spectator display showed **99% for both t
 
 ## What changed across five games?
 
-The sample covers Team Focus's five wins at [Deadlock Night Shift 6 APAC](https://edl.gg/news/dlns-6-apac) on 11 December 2026. We took every Rift marker shown on those five EDL charts. Each of the 17 observations uses the side credited on the chart. Positive change means that side pulled ahead or reduced its deficit. A team can gain souls relative to its opponent and still be behind.
+The sample covers Team Focus's five wins at [Deadlock Night Shift 6 APAC](https://edl.gg/news/dlns-6-apac), with the [qualifier on 9 December](https://edl.gg/events/deadlock-night-shift-6-apac/series/qualifier-1-deadlock-night-shift-6-apac-series-1) and the challenger and final on 11 December 2026. We took every Rift marker shown on those five EDL charts. Each of the 17 observations uses the side credited on the chart. Positive change means that side pulled ahead or reduced its deficit. A team can gain souls relative to its opponent and still be behind.
 
 | Interval relative to marker | Improved | Median change in soul differential |
 |---|---:|---:|
@@ -86,7 +86,7 @@ A fully informed opponent minimizing these payoffs chooses s = 1 and c = 0. Cove
 
 ## Reproduce and audit
 
-Sources inspected 15 December 2026. Recheck by 15 January 2027 or on a mechanics change before applying this to a new patch. Historical rows should remain tied to their match IDs.
+Sources inspected 15 December 2026. Series dates rechecked 16 December. Recheck by 15 January 2027 or on a mechanics change before applying this to a new patch. Historical rows should remain tied to their match IDs.
 
 | EDL series | Game links and IDs | Opponent |
 |---|---|---|
