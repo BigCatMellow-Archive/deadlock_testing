@@ -77,8 +77,21 @@ async function outlined(p, sel, tag, what) {
     await open('compare'); await p.locator('#compare .ux-cmp-name.is-left').click(); await plates(p, tag, 'Compare');
     // Approved 2026-12-16: the Build planner is each hero's Build tab (Abilities | Build | Quick Buy | Overview); old #builder links land there.
     await open('hero/wraith/planner'); check(/#hero\/wraith\/planner$/.test(p.url()) && await p.locator('#profile #builder .bp-root').count() === 1, `${tag} #builder/wraith opens Wraith's Build tab (${p.url()})`);
-    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profile .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'Build', 'Quick Buy', 'Overview']), `${tag} hero tabs are Abilities, Build, Quick Buy, Overview`);
+    check(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#profileContent > .tabbar [data-tab]')].map(b => b.textContent.trim()))) === JSON.stringify(['Abilities', 'Build', 'Quick Buy', 'Overview']), `${tag} hero tabs are Abilities, Build, Quick Buy, Overview`);
     check(await p.locator('#nav a[data-nav="builder"]').count() === 0, `${tag} no Build planner entry in the sidebar`);
+    // Approved 2026-12-16: sticky hero bar (name plate + the four tabs) appears once the portrait card scrolls away, on every hero tab.
+    { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
+        return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
+      for (const t of ['abilities', 'builds', 'planner']) {
+        await open('hero/wraith/' + t); await p.evaluate(() => document.scrollingElement.scrollTo(0, 0) || document.body.scrollTo(0, 0)); await p.waitForTimeout(400);
+        const top = await st(); check(!top.on, `${tag} ${t}: no sticky bar while the portrait card shows`);
+        await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
+        const gone = await p.evaluate(() => document.querySelector('#profileContent > .profile-head').getBoundingClientRect().bottom < 0);
+        if (!gone && t !== 'planner') continue; // page too short to scroll the card away: nothing to stick
+        const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,Build,Quick Buy,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
+      }
+      await p.locator('.lab-hero-sticky [data-tab="builds"]').click(); await p.waitForTimeout(800);
+      check(/#hero\/wraith\/builds$/.test(p.url()) && await p.locator('#profileContent .lab-im-next').count() === 1, `${tag} sticky Quick Buy tab switches to Quick Buy`); }
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
     // Approved 2026-12-14: hero choosers have no search box, and plates are big (desktop >=100px tall, phone one full-width plate per row).
     for (const [route, opener] of [['compare', '#compare .ux-cmp-name.is-left'], ['team', '#team .tb-strip']]) {

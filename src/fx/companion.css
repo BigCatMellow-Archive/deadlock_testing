@@ -2948,3 +2948,16 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 @media(max-width:520px){#compare .ux-cmp-plate{--plate-base:84px}}
 #compare .ux-cmp-caret{width:clamp(10px,1.1vw,18px);height:clamp(10px,1.1vw,18px);border-width:0 clamp(2px,.25vw,4px) clamp(2px,.25vw,4px) 0}
 @media(max-width:520px){#compare .ux-cmp-plate{--plate-base:70px}#compare .ux-cmp-name{gap:6px;padding-inline:4px}}
+
+/* Sticky hero bar (owner choice 2026-12-16): slim name plate + the four hero tabs, after the portrait card scrolls away. */
+.lab-hero-sticky{position:fixed;top:0;z-index:40;display:grid;gap:6px;padding:8px 0;background:#141311;box-shadow:0 6px 18px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
+.lab-hero-sticky.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .16s ease}
+.lab-hero-sticky .lab-hero-sticky-plate.lab-bp-choice{--ph:72px;display:flex;width:100%;min-width:0;margin:0;padding-left:20px!important}
+#profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs{margin:0}
+#profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs button{min-height:40px}
+:is(html,body):has(#profile:not([hidden])){scroll-padding-top:calc(var(--hero-sticky-h,0px) + 8px)}
+@media(max-width:760px){
+  .lab-hero-sticky{padding:6px 8px}
+  .lab-hero-sticky .lab-hero-sticky-plate.lab-bp-choice{--ph:56px;padding-left:12px!important}
+  #profile .lab-hero-sticky .tabbar.lab-hero-sticky-tabs button{min-height:44px;padding:0 4px;font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.lab-hero-sticky,.lab-hero-sticky.is-on{transform:none;transition:opacity .12s ease,visibility 0s}}

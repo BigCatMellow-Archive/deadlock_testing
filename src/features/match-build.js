@@ -963,7 +963,9 @@
       const land = () => {
         const card = root?.isConnected && root.querySelector('.lab-im-next');
         if (!card || (landed >= 0 && Math.abs(window.scrollY-landed) > 2)) return; // the player scrolled: leave them be
-        window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-12),behavior:'instant'});
+        // Land below the sticky hero bar (it shows once the portrait card scrolls away).
+        const bar = window.CompanionUX?.heroSticky?.measure?.() || 0;
+        window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-12-bar),behavior:'instant'});
         landed = window.scrollY;
       };
       // Twice: once now, once after late art and fonts settle the layout.

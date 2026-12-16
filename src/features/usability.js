@@ -690,6 +690,37 @@
   {const pc=byId('profileContent');if(pc){const name=()=>{const t=pc.querySelector('[data-tab="builds"]');if(t&&t.textContent!=='Quick Buy')t.textContent='Quick Buy'};new MutationObserver(name).observe(pc,{childList:true});name()}}
   // Watch for the late sidebar regroup so Quick Buy never ends up above Browse.
   new MutationObserver(()=>{const side=qbLinks[0]?.[0],planner=byId('nav').querySelector('a[data-nav="builder"]');if(side&&planner&&side.nextElementSibling!==planner)planner.before(side)}).observe(byId('nav'),{childList:true});
+  // Sticky hero bar (owner choice 2026-12-16): once the portrait card scrolls away, a slim name-plate
+  // banner (the shared heroPlate) with the four hero tabs sticks to the top on every hero tab.
+  // Its tab buttons are real [data-tab] buttons, so the app's own tab handler does the switching.
+  // One IntersectionObserver, no scroll listeners. Lives after #profileContent so $('[data-tab]') finds the page's own tabs first.
+  {const prof=byId('profile'),pc=byId('profileContent');
+   if(prof&&pc&&'IntersectionObserver' in window){
+    const bar=el('div','lab-hero-sticky');bar.setAttribute('aria-label','Hero');bar.inert=true;
+    const tabs=el('div','tabbar lab-hero-sticky-tabs');tabs.setAttribute('aria-label','Hero sections');
+    let hero='',watched=null,shown=false;
+    const place=()=>{const r=prof.getBoundingClientRect(),cs=getComputedStyle(prof);const l=r.left+parseFloat(cs.paddingLeft),w=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);bar.style.left=l+'px';bar.style.width=w+'px';
+      document.documentElement.style.setProperty('--hero-sticky-h',shown?bar.offsetHeight+'px':'0px')};
+    const show=on=>{if(on===shown)return;shown=on;bar.classList.toggle('is-on',on);bar.inert=!on;place()};
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(!e.isIntersecting&&e.boundingClientRect.bottom<0&&!prof.hidden)},{threshold:0});
+    function sync(){
+      if(!bar.isConnected)prof.append(bar);
+      const h=typeof currentHero!=='undefined'?currentHero:null;if(!h||prof.hidden){show(false);return}
+      if(hero!==h.id){hero=h.id;const b=button('',()=>ux.pickHero(h.id,b,id=>{if(id&&id!==h.id)go('hero/'+id+'/'+profileTab)},'Choose hero'),'ux-selection lab-bp-choice lab-hero-sticky-plate');
+        b.innerHTML=heroArt(h)+'<span class="lab-bp-name">'+esc(h.name)+'</span>';b.setAttribute('aria-label',h.name+', change hero');
+        bar.replaceChildren(b,tabs)}
+      {const b=bar.firstElementChild;if(b&&!b.classList.contains('lab-plate'))ux.heroPlate(b,h.id)} // retried until the hero art layers have loaded
+      const real=pc.querySelector(':scope>.tabbar');
+      if(real)tabs.replaceChildren(...[...real.querySelectorAll('[data-tab]')].map(t=>{const c=el('button','',t.textContent);c.type='button';c.dataset.tab=t.dataset.tab;c.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));return c}));
+      const head=pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
+    }
+    // Switching from the bar: land at the top of the new tab, just under the bar.
+    tabs.addEventListener('click',()=>setTimeout(()=>{const t=pc.querySelector(':scope>.tabbar');(t?.nextElementSibling||t)?.scrollIntoView({block:'start'})}));
+    new MutationObserver(()=>sync()).observe(pc,{childList:true});
+    window.addEventListener('hashchange',()=>setTimeout(sync));window.addEventListener('resize',place);
+    window.addEventListener('load',()=>sync(),{once:true});
+    ux.heroSticky={sync,height:()=>shown?bar.offsetHeight:0,measure:()=>bar.offsetHeight};sync();
+   }}
   // Hero tabs are real routes, so Back and the Quick Buy link land on the tab you were using.
   document.addEventListener('click',e=>{
     const t=e.target.closest?.('#profile [data-tab]');if(!t||!currentHero)return;
