@@ -2,9 +2,13 @@
 
 Source: the game's own ability data (the in-game ability tooltip), read through
 api.deadlock-api.com/v1/assets/heroes and /v1/assets/items (credited in Settings > Sources).
-For each of a hero's four abilities this records the three upgrade lines as the game words
-them: the tier's own tooltip text when the game has one, otherwise the changed numbers
-("-20s Cooldown"). The app reads the snapshot offline; nothing is fetched at run time.
+For each of a hero's four abilities this records the three upgrade lines, kept short (owner
+rule: only the relevant information). Each starts from the tier's own tooltip text, or the
+changed numbers ("-20s Cooldown") when the game has no text; clean() then trims it (rounded
+numbers, no "increased Spirit scaling" filler, commas between stats). Lines that still read
+long have a hand-written short version in tests/ability_upgrades_short.json, keyed by the game
+text it was written for: when a patch changes that text, the short version is skipped and the
+script names it so it can be rewritten. The app reads the snapshot offline.
 
 Usage (needs network access to api.deadlock-api.com):
     python tests/fetch_ability_upgrades.py
@@ -25,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "src" / "data"
 OUT = DATA / "ability-upgrades.json"
+SHORT = ROOT / "tests" / "ability_upgrades_short.json"
 API = "https://api.deadlock-api.com/v1/assets/{}?language=english"
 SCALES = {"ETechPower": "Spirit", "EWeaponPower": "Weapon", "EBaseWeaponDamageIncrease": "Weapon"}
 
@@ -88,6 +93,31 @@ def change(prop_name, upgrade, props):
     return ("+" if value > 0 else "") + ("%g" % value) + unit + " " + label
 
 
+SCALING = re.compile(r"""\s*(?:,|\band\b|\bwith\b|&)?\s*(?:
+    (?:improved|increased|increases?)\s+(?:spirit\s+|damage\s+|spirit\s+damage\s+|barrier\s+|speed\s+|spirit\s+power\s+)?
+        scaling(?:\s+on\s+spirit\s+damage\s+per\s+bullet)?
+  | \+?[\d.]+\s+spirit\s+scaling
+  | (?:barrier\s+)?scales\s+with\s+spirit(?:\s+power)?
+  )\s*\.?(?=\s|$)""", re.I | re.X)
+VERBS = {"Apply", "Applies", "Gain", "Gains", "Deal", "Deals", "Grants", "Reduce", "Reduces", "Heal",
+         "Restore", "Restores", "Refund", "Set", "By", "Of"}
+
+
+def clean(text):
+    """Trim one upgrade line: round numbers, drop scaling filler, comma-separate stats."""
+    s = re.sub(r"(?<![\d.])\d+\.\d+", lambda m: "%g" % round(float(m.group(0)), 2), text)
+    s = SCALING.sub(" ", s)
+    s = re.sub(r"\s+and\s+(?=[+-]\d)", ", ", s)
+    s = re.sub(r"(\b[A-Z][\w/]*|%)\s+(?=[+-]\d)", lambda m: m.group(0) if m.group(1) in VERBS else m.group(1) + ", ", s)
+    s = re.sub(r"(?<=\w) (?:Applies|Apply) (?=[+-]?\d)", ", ", s)
+    s = re.sub(r"\.\s+(?=[A-Z+-])", "; ", s)
+    s = re.sub(r"\s+:", ":", s)
+    s = re.sub(r" for (?=[\d.]+s\b)", " ", s)
+    s = re.sub(r"(\d)ss\b", r"\1s", s)
+    s = re.sub(r"\s{2,}", " ", s).strip(" ,;.")
+    return s or text
+
+
 def tiers(record):
     desc = record.get("description") or {}
     props = record.get("properties") or {}
@@ -110,6 +140,8 @@ def main():
     else:
         load = fetch
     api_heroes, api_items = load("heroes"), load("items")
+    short = json.loads(SHORT.read_text(encoding="utf-8")) if SHORT.exists() else {}
+    used, stale = set(), []
     by_class = {r.get("class_name"): r for r in api_items if r.get("type") == "ability"}
     by_hero = {norm(h["name"]): h for h in api_heroes}
     ours = json.loads((DATA / "heroes.json").read_text(encoding="utf-8"))
@@ -128,6 +160,16 @@ def main():
                 match = slots[i]  # same slot; our name differs from the game's
             lines = tiers(match) if match else None
             if lines:
+                for n, text in enumerate(lines):
+                    key = "%s/%s/%d" % (hero["id"], ability["id"], n + 1)
+                    entry = short.get(key)
+                    if entry and entry.get("game") == text:
+                        used.add(key)
+                        lines[n] = entry["short"]
+                    else:
+                        if entry:
+                            stale.append(key)
+                        lines[n] = clean(text)
                 found[ability["id"]] = lines
             else:
                 missing.append(hero["name"] + " / " + ability["name"])
@@ -139,6 +181,11 @@ def main():
         "heroes": out,
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote {sum(len(v) for v in out.values())} abilities for {len(out)} heroes to {OUT.relative_to(ROOT)}")
+    if stale:
+        print("Game text changed; rewrite these in " + SHORT.name + ": " + ", ".join(stale), file=sys.stderr)
+    long = [f"{h}/{a}/{n + 1}: {t}" for h, v in out.items() for a, ts in v.items() for n, t in enumerate(ts) if len(t) > 48]
+    if long:
+        print("Long lines (consider a short version in " + SHORT.name + "):\n  " + "\n  ".join(long), file=sys.stderr)
     if missing:
         print("No game record for: " + ", ".join(missing), file=sys.stderr)
 
