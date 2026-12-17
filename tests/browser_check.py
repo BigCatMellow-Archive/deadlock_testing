@@ -132,11 +132,7 @@ with sync_playwright() as p:
         page.wait_for_function("location.hash === '#heroes'")
         page.evaluate("go('compare')")
         pair = page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]")
-        swap = page.get_by_role('button', name='Swap heroes', exact=True)
-        assert swap.locator('svg[aria-hidden="true"]').count() == 1
-        swap.locator('svg').click()
-        assert page.evaluate("[document.getElementById('compareA').value,document.getElementById('compareB').value]") == pair[::-1]
-        swap.click()
+        assert page.get_by_role('button', name='Swap heroes', exact=True).count() == 0  # owner decision 2026-12-14
         # Sidebar-only chrome: no top header, search starts in flow then pins at zero.
         def check_sidebar(route, selector, screen_width):
             page.evaluate("(r)=>go(r)", route)
@@ -186,7 +182,7 @@ with sync_playwright() as p:
             page.set_viewport_size({"width":width,"height":height})
         def open_utility(name,desktop_selector):
             if width<=760:
-                page.locator(".ux-mobile-nav button").click()
+                page.locator(".ux-mobile-nav button.lab-more").click()
                 page.locator("#ux-more").get_by_role("button",name=name,exact=True).click()
             else:
                 page.locator(desktop_selector).click()
@@ -195,6 +191,7 @@ with sync_playwright() as p:
         page.keyboard.press("Escape")
         page.evaluate("go('heroes')")
         page.locator("#heroGrid .ux-hero").first.wait_for()
+        page.evaluate("CompanionUX.setRosterView('gallery')")
         assert page.locator("#heroGrid .ux-hero").count() == 44
         card = page.locator('#heroGrid .ux-hero[data-hero="wraith"]')
         assert card.locator(".ux-card-name").text_content() == "Wraith"
@@ -534,7 +531,9 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 2
         page.evaluate("artSet(false)")
 
-        assert page.locator(".ux-weapon-panel, .ux-modebar, .ux-active").count() == 0
+        assert page.locator(".ux-weapon-panel, .ux-modebar").count() == 0
+        assert page.locator("#heroActive").count() == 1
+        # The redesigned roster exposes removable selected filters, but choices remain modal.
         page.locator("#filterToggle").click()
         page.locator("#ux-filters").wait_for(state="visible")
         close = page.get_by_role('button', name='Close Filter heroes', exact=True)
@@ -845,6 +844,9 @@ with sync_playwright() as p:
         queue = page.locator(".qb-shop")
         queue.wait_for()
         assert queue.get_by_role("heading", name="Quick Buy").is_visible()
+        assert page.locator(".lab-next-purchase").is_visible()
+        assert not page.locator(".lab-bonus-details").evaluate("e=>e.open")
+        page.locator(".lab-bonus-details summary").first.click()
         page.evaluate("artSet(true)")
         quick_buy_actions = [
             queue.get_by_role("button", name="Edit queue"),
@@ -894,14 +896,15 @@ with sync_playwright() as p:
         assert button_metrics["top"] in ("auto", "0px"), button_metrics
         assert 0 < button_metrics["faceWidth"] <= button_metrics["buttonWidth"], button_metrics
         assert 0 < button_metrics["faceHeight"] <= button_metrics["buttonHeight"], button_metrics
-        assert button_metrics["buttonWidth"] < button_metrics["rowWidth"]/2, button_metrics
-        assert all(button_metrics[key] >= -1 for key in ("labelGap", "topGap", "bottomGap")), button_metrics
+        assert button_metrics["buttonWidth"] >= button_metrics["rowWidth"]*.9, button_metrics
+        assert button_metrics["buttonHeight"] >= 52, button_metrics
+        assert all(button_metrics[key] >= -1 for key in ("topGap", "bottomGap")), button_metrics
         page.evaluate("artSet(false)")
-        assert queue.locator(".qb-item:visible").count() == 3
+        assert page.locator(".qb-shop .qb-item:visible, .lab-queue-tail .qb-item:visible").count() == 3
         assert queue.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
-        assert queue.locator(".qb-more").count() == 1
-        assert not queue.locator(".qb-more").evaluate("e=>e.open")
-        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") >= 0
+        assert page.locator(".lab-queue-tail .qb-more").count() == 1
+        assert not page.locator(".lab-queue-tail .qb-more").evaluate("e=>e.open")
+        assert page.locator(".qb-bonuses").inner_text().find("Mark a purchase") < 0
         # Old Counters links land on Builds; Overview keeps the hero's tip against opponents.
         page.evaluate("go('hero/wraith/counters')")
         page.wait_for_function("profileTab==='builds'")
@@ -947,6 +950,8 @@ with sync_playwright() as p:
         page.wait_for_function("n => (companionMatchData.get().wraith || []).includes(n)", arg=name)
         assert not tip.is_visible()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extended-magazine"
+        if not page.locator(".lab-bonus-details").evaluate("e=>e.open"):
+            page.locator(".lab-bonus-details summary").first.click()
         assert page.locator(".qb-bonuses dt", has_text="Fire rate").is_visible()
         assert page.locator(".qb-bonuses dd", has_text="+9%").is_visible()
         assert page.locator(".qb-bonuses img.qb-stat-icon").first.get_attribute("src").startswith("data:image/svg+xml")
@@ -965,7 +970,7 @@ with sync_playwright() as p:
         page.get_by_role("button", name="Done editing queue", exact=True).click()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "rapid-rounds"
         first_buy = page.locator(".qb-item.is-next .qb-bought")
-        assert first_buy.inner_text() == "Bought" and first_buy.bounding_box()["height"] >= 44
+        assert first_buy.inner_text() == "Mark bought" and first_buy.bounding_box()["height"] >= 52
         first_buy.click()
         assert page.locator(".qb-item.is-next").get_attribute("data-item-id") == "extra-health"
         page.locator(".qb-item.is-next .qb-bought").click()
@@ -985,7 +990,7 @@ with sync_playwright() as p:
             raise AssertionError({"viewport":width,"errors":errors,"dialogs":page.evaluate("Array.from(document.querySelectorAll('dialog')).map(d=>({id:d.id,open:d.open}))"),"tooltip":tip.is_visible()})
         switch = page.get_by_role("switch", name="Game artwork")
         assert switch.get_attribute("aria-checked") == "false"
-        assert page.locator("#ux-settings .ux-escape-hint").is_visible()
+        assert page.locator("#ux-settings .ux-escape-hint").count() == 0  # no Esc/Back chip (owner decision 2026-12-15)
         motion = page.get_by_role("switch", name="Reduce motion")
         motion.click()
         assert page.evaluate("CompanionUX.exportData().core.reduceMotion === true")
@@ -1021,7 +1026,7 @@ with sync_playwright() as p:
         assert page.locator("#profile [data-learning-key]").count() == 0
         if width == 390:
             assert page.locator(".ux-mobile-nav").is_visible()
-            page.locator(".ux-mobile-nav button").click()
+            page.locator(".ux-mobile-nav button.lab-more").click()
             page.locator("#ux-more").wait_for(state="visible")
             page.keyboard.press("Escape")
         page.evaluate("go('learn/fundamentals-1')")
@@ -1108,17 +1113,17 @@ with sync_playwright() as p:
             }""")
         clear.click()
         goal.get_by_role("button", name="All items").click()
-        # Build mode (on by default): tapping shop tiles adds them in order and lights connections.
-        expect(planner.get_by_role("button", name="Build mode")).to_have_attribute("aria-pressed", "true")
+        # With a mouse a click only looks; right-click adds in order and lights connections.
+        expect(planner.get_by_role("button", name="Build mode")).to_be_hidden()
         search = planner.get_by_role("searchbox", name="Search build items")
         search.fill("Extra Charge")
-        shop.locator('[data-item-tip="Extra Charge"]').click()
+        shop.locator('[data-item-tip="Extra Charge"]').click(button="right")
         panel = page.locator(".ux-rel-panel")
         expect(panel.locator("h3")).to_have_text("Extra Charge")
         expect(panel.get_by_role("button", name="Remove Extra Charge from build")).to_be_visible()
         expect(shop.locator('[data-item-tip="Extra Charge"] .bp-in-build')).to_have_text("1")
         search.fill("Rapid Rounds")
-        shop.locator('[data-item-tip="Rapid Rounds"]').click()
+        shop.locator('[data-item-tip="Rapid Rounds"]').click(button="right")
         expect(planner.locator(".bp-order-item")).to_have_count(2)
         assert planner.locator(".bp-totals dd", has_text="+9%").is_visible()
         expect(planner.locator(".bp-summary strong")).to_have_text("1,600 souls")
@@ -1154,8 +1159,7 @@ with sync_playwright() as p:
         page.keyboard.press("Home")
         page.keyboard.press("Enter")
         expect(cards.first).to_have_attribute("data-bp-name", "Rapid Rounds")
-        # Build mode off: tapping shows the item like the Items tab; the panel can still add it.
-        planner.get_by_role("button", name="Build mode").click()
+        # A plain click shows the item like the Items tab; the panel can still add it.
         search.fill("Extra Spirit")
         shop.locator('[data-item-tip="Extra Spirit"]').click()
         expect(shop.locator('[data-item-tip="Extra Spirit"]')).to_have_class(re.compile(r"\bis-flipped\b"))
