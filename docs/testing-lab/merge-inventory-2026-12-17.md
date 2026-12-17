@@ -7,7 +7,7 @@ This records how `BigCatMellow-Archive/deadlock_testing` (the lab) became part o
 
 | Source | Ref | Files | Missing after merge |
 |---|---|---|---|
-| deadlock `main` (rollback tag `pre-lab-merge-2026-12-17`) | 082c205 | 3,063 | 0 |
+| deadlock `main` (rollback point: commit 082c205) | 082c205 | 3,063 | 0 |
 | Lab `main` (134 commits on top of deadlock 2317294; full history kept) | fd1bd49 | 3,042 | 0 |
 | PR #143 coaching continuity | 50fd74d | 3,068 | 0 |
 | PR #144 item and ability combo research | f72f61c | 3,086 | 0 |
