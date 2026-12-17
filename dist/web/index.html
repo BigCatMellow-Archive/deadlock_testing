@@ -3544,6 +3544,11 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #itemDialogBody .item-links{flex-wrap:wrap}
 #itemDialogBody .item-dialog-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.85rem}
 
+/* + on every Build tab shop card (owner request 2026-12-17), same corner button as Suggested items; front only. */
+:is(#profile,#builder) .bp-shop-cell{position:relative;display:block;min-width:0}
+:is(#profile,#builder) .bp-shop-cell>.ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-shop-cell:has(>.ux-shop-tile:is(.is-flipped,.is-in-build,[aria-pressed=true])) .bp-shop-add{display:none}
+
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
    Temporary layer only; nothing here touches the hero page. Motion is driven by
@@ -10155,7 +10160,21 @@ window.CompanionQuickBuyData = {
         if (links?.selected===item.name && links.host===shop) { links.flip(); return; }
         connect(item.name);
       });
-      return tile;
+      // + in the corner on every shop card, the same as Suggested items (owner request 2026-12-17).
+      // Front only: hidden while the card is turned over, picked (✕ shows) or already in the build.
+      const cell = node('span','bp-shop-cell');
+      const add = node('button','bp-remove bp-sug-add bp-shop-add','+');
+      add.type = 'button';
+      add.title = 'Add '+item.name;
+      add.setAttribute('aria-label','Add '+item.name+' to build');
+      add.addEventListener('click',e=>{
+        e.stopPropagation();
+        if (saved.order.includes(item.name)) return;
+        toggleItem(item.name);
+        connect(item.name,{flip:false,animate:false});
+      });
+      cell.append(tile,add);
+      return cell;
     }
     // Mark the shop tiles that are in the build with their buy position.
     function markShop() {
@@ -12518,7 +12537,9 @@ window.CompanionQuickBuyData = {
     const place=()=>{const r=prof.getBoundingClientRect(),cs=getComputedStyle(prof);const l=r.left+parseFloat(cs.paddingLeft),w=r.width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);bar.style.left=l+'px';bar.style.width=w+'px';
       document.documentElement.style.setProperty('--hero-sticky-h',shown?bar.offsetHeight+'px':'0px')};
     const show=on=>{if(on===shown)return;shown=on;bar.classList.toggle('is-on',on);bar.inert=!on;place()};
-    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(!e.isIntersecting&&e.boundingClientRect.bottom<0&&!prof.hidden)},{threshold:0});
+    // Show as soon as the card starts scrolling off the top (5%), not only when it is fully gone:
+    // on big monitors most tabs are too short to scroll the whole card away (owner report 2026-12-17).
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(e.boundingClientRect.top<0&&e.intersectionRatio<0.95&&!prof.hidden)},{threshold:[0,.2,.4,.6,.8,.9,.95,1]});
     function sync(){
       if(!bar.isConnected)prof.append(bar);
       const h=typeof currentHero!=='undefined'?currentHero:null;if(!h||prof.hidden){show(false);return}

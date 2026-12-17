@@ -3004,3 +3004,8 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #itemDialogBody .item-scale{font-size:.72rem;font-weight:700;color:#c9a2f2;margin-left:4px}
 #itemDialogBody .item-links{flex-wrap:wrap}
 #itemDialogBody .item-dialog-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:18px;font-size:.85rem}
+
+/* + on every Build tab shop card (owner request 2026-12-17), same corner button as Suggested items; front only. */
+:is(#profile,#builder) .bp-shop-cell{position:relative;display:block;min-width:0}
+:is(#profile,#builder) .bp-shop-cell>.ux-shop-tile{width:100%}
+:is(#profile,#builder) .bp-shop-cell:has(>.ux-shop-tile:is(.is-flipped,.is-in-build,[aria-pressed=true])) .bp-shop-add{display:none}

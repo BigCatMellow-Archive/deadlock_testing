@@ -6,6 +6,8 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-17 | Build tab shop | Every shop card has the + in the top-right corner (same button as Suggested items): front only, hidden when the card is turned over, picked or already in the build | (this change) |
+| 2026-12-17 | Hero page sticky bar | Bar appears as soon as the portrait card starts scrolling off the top (was: only once fully gone, which short tabs on big monitors never reached) | (this change) |
 | 2026-12-16 | Item Details | Details (from any item card, Quick Buy or tooltip) shows the item's own in-game numbers: Stats / Passive / Active sections with effect text, value tiles (cooldown, duration, range, Spirit scaling), Upgrades from / into, shortlists only when any. Data from tests/fetch_item_details.py | a1e58d7 |
 | 2026-12-16 | Heroes top | No search box (44 heroes, same reasoning as the hero choosers), no Build mix legend and no Gallery/Index row. Filters is a button on the title row beside the count (a full-width bar felt too big); Gallery/Index moved into the Filters dialog as a Layout group. Explore / Compare stays | e0b1fa6 |
 | 2026-12-16 | Filter by need on phones | Compact 4 x 2 block (all 8 visible, icon above caps label, no "Filter by need" kicker on Items) on Items, Quick Buy and Quick build. Replaces "2 per row on phones". No sideways-scrolling rows: owner dislikes hidden side scroll | e0b1fa6 |

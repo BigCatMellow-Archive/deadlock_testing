@@ -97,13 +97,18 @@ async function outlined(p, sel, tag, what) {
     { const st = () => p.evaluate(() => { const b = document.querySelector('.lab-hero-sticky'), r = b?.getBoundingClientRect(), s = b && getComputedStyle(b);
         return { on: !!b && s.visibility === 'visible' && +s.opacity > 0.9, top: Math.round(r?.top ?? -1), plate: !!b?.querySelector('.lab-plate .lab-plate-closeup'), tabs: [...(b?.querySelectorAll('[data-tab]') || [])].map(t => t.textContent.trim()) }; });
       for (const t of ['abilities', 'builds', 'planner']) {
-        await open('hero/wraith/' + t); await p.evaluate(() => document.scrollingElement.scrollTo(0, 0) || document.body.scrollTo(0, 0)); await p.waitForTimeout(400);
+        await open('hero/wraith/' + t); await p.evaluate(() => { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; }); await p.waitForTimeout(400);
         const top = await st(); check(!top.on, `${tag} ${t}: no sticky bar while the portrait card shows`);
         await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
-        const gone = await p.evaluate(() => document.querySelector('#profileContent > .profile-head').getBoundingClientRect().bottom < 0);
-        if (!gone && t !== 'planner') continue; // page too short to scroll the card away: nothing to stick
+                const canScroll = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
+        if (!canScroll) continue; // page too short to scroll even a little of the card away
         const r = await st(); check(r.on && r.top === 0 && r.plate && r.tabs.join() === 'Abilities,Build,Quick Buy,Overview', `${tag} ${t}: sticky name plate + tabs after scrolling (${JSON.stringify(r)})`);
       }
+      // 2026-12-17 regression: on a big monitor the card never scrolls fully away; the bar must still appear.
+      if (desk) { await p.setViewportSize({ width: 2560, height: 1440 }); await open('hero/wraith/builds'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600);
+        const big = await st(), part = await p.evaluate(() => { const h = document.querySelector('#profileContent > .profile-head').getBoundingClientRect(); return h.top < -h.height * 0.06; });
+        check(!part || big.on, `${tag} 2560px Quick Buy: sticky bar shows once the card is partly scrolled away (${JSON.stringify(big)})`);
+        await p.setViewportSize({ width: w, height: h }); await open('hero/wraith/planner'); await p.evaluate(() => { document.scrollingElement.scrollTo(0, 1e6); document.body.scrollTo(0, 1e6); }); await p.waitForTimeout(600); }
       await p.locator('.lab-hero-sticky [data-tab="builds"]').click(); await p.waitForTimeout(800);
       check(/#hero\/wraith\/builds$/.test(p.url()) && await p.locator('#profileContent .lab-im-next').count() === 1, `${tag} sticky Quick Buy tab switches to Quick Buy`); }
     await open('team'); await p.locator('#team .tb-strip').first().click(); await plates(p, tag, 'Team builder');
@@ -305,6 +310,13 @@ async function outlined(p, sel, tag, what) {
       await p.locator('#builder .bp-sug-item .ux-shop-tile').first().click(); await p.waitForTimeout(300);
       const before = await p.locator('#builder .bp-order-list > li').count(); await p.locator('#builder .bp-sug-add').first().click(); await p.waitForTimeout(500);
       check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} suggested + adds the item to the build`); }
+    // Approved 2026-12-17: every shop card in the Build tab has the + (front only, hidden once in the build).
+    { const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#builder .bp-shop .bp-shop-cell')], out = c.filter(x => !x.querySelector('.ux-shop-tile.is-in-build'));
+        return { cells: c.length, plus: out.filter(x => { const b = x.querySelector('.bp-shop-add'); return b && getComputedStyle(b).display !== 'none'; }).length, out: out.length,
+          inPlus: c.filter(x => x.querySelector('.ux-shop-tile.is-in-build') && getComputedStyle(x.querySelector('.bp-shop-add')).display !== 'none').length }; });
+      check(r.cells > 100 && r.plus === r.out && r.inPlus === 0, `${tag} every Build tab shop card not in the build has a + (${JSON.stringify(r)})`);
+      const before = await p.locator('#builder .bp-order-list > li').count(); const b = p.locator('#builder .bp-shop .bp-shop-cell:not(:has(.is-in-build)) .bp-shop-add').first(); await b.scrollIntoViewIfNeeded(); await b.click(); await p.waitForTimeout(500);
+      check(await p.locator('#builder .bp-order-list > li').count() === before + 1, `${tag} shop + adds the item to the build`); }
     const tiles = await p.evaluate(() => document.querySelectorAll('#builder .bp-shop .ux-shop-tile').length);
     check(tiles >= 156, `${tag} Build planner shows all 156 shop items (${tiles})`);
 

@@ -497,7 +497,21 @@
         if (links?.selected===item.name && links.host===shop) { links.flip(); return; }
         connect(item.name);
       });
-      return tile;
+      // + in the corner on every shop card, the same as Suggested items (owner request 2026-12-17).
+      // Front only: hidden while the card is turned over, picked (✕ shows) or already in the build.
+      const cell = node('span','bp-shop-cell');
+      const add = node('button','bp-remove bp-sug-add bp-shop-add','+');
+      add.type = 'button';
+      add.title = 'Add '+item.name;
+      add.setAttribute('aria-label','Add '+item.name+' to build');
+      add.addEventListener('click',e=>{
+        e.stopPropagation();
+        if (saved.order.includes(item.name)) return;
+        toggleItem(item.name);
+        connect(item.name,{flip:false,animate:false});
+      });
+      cell.append(tile,add);
+      return cell;
     }
     // Mark the shop tiles that are in the build with their buy position.
     function markShop() {
