@@ -147,7 +147,14 @@
           const artField=make('div','proto-ability-art-field');artField.append(trigger);
           const number=make('span','ab-num',String(i+1));number.setAttribute('aria-hidden','true');artField.append(number);
           artField.prepend(caption);
-          header.append(artField,copy);row.replaceChildren(header);cards.append(row);
+          header.append(artField,copy);row.replaceChildren(header);
+          // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
+          if(ability.upgrades?.length===3){
+            const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
+            ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
+            row.append(list);
+          }
+          cards.append(row);
         });
       }
       if(profileTab==='overview'){

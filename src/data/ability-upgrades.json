@@ -1,0 +1,974 @@
+{
+ "source": "Deadlock in-game ability data via api.deadlock-api.com",
+ "fetchedOn": "2026-12-17",
+ "heroes": {
+  "abrams": {
+   "siphon-life": [
+    "-20s Cooldown",
+    "+2s Duration",
+    "+2m Radius and +22.0 DPS with improved Spirit scaling"
+   ],
+   "shoulder-charge": [
+    "Applies +32.0% Slow for 3s",
+    "On Wall Hit: +0.8s Stun Duration",
+    "-18s Cooldown On Hero Collide: +1.5 Weapon Damage for 6s"
+   ],
+   "infernal-resilience": [
+    "+200 Max Health",
+    "+18% Melee Lifesteal",
+    "+20% Debuff Resist and +9% Damage Regenerated"
+   ],
+   "seismic-impact": [
+    "-30s Cooldown",
+    "+0.8s Stun Duration",
+    "On cast, become Unstoppable for 5s and +6m Impact Radius"
+   ]
+  },
+  "apollo": {
+   "disengaging-sigil": [
+    "Gain +25% Fire Rate and +25% Bullet Speed for 8s",
+    "On Player Hit: +1 stamina restored and resets Air Jump/Dash limit",
+    "Can be Recast within 4s"
+   ],
+   "riposte": [
+    "-9s Cooldown",
+    "+100 Damage +1.25s Debuff Duration",
+    "Gain 75% Bullet, Spirit & Melee Lifesteal against the Riposte target for 13s"
+   ],
+   "flawless-advance": [
+    "Perfect Hit on Hero: Heal 35",
+    "-12s Cooldown. Gain +60% Bullet Resist during lunge",
+    "+65 Perfect Damage with improved Spirit scaling. Increased lunge speed & distance."
+   ],
+   "itani-lo-sahn": [
+    "+8m Dash Range",
+    "-35s Cooldown",
+    "+60% Bonus Damage"
+   ]
+  },
+  "baba": {
+   "threadsap": [
+    "+8 Spirit Damage Per Bullet",
+    "-12s Cooldown +6s Debuff Duration",
+    "+1 Charge On Hit: Pull enemies 7m"
+   ],
+   "granny-long-legs": [
+    "+2.5m Move Speed",
+    "-7.0s Cooldown",
+    "+15% Resists +50% Melee Lifesteal"
+   ],
+   "baba-s-brew": [
+    "+3m Radius",
+    "-14s Cooldown",
+    "+33.33% Brew Effectiveness"
+   ],
+   "feed-the-birds": [
+    "+5m Cast Range +32% Max Slow",
+    "-55s Cooldown",
+    "+125 Max Damage +125 Spirit Scaling +0.5s Max Duration"
+   ]
+  },
+  "bebop": {
+   "exploding-uppercut": [
+    "-11s Cooldown",
+    "On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s",
+    "On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health"
+   ],
+   "sticky-bomb": [
+    "-8s Cooldown",
+    "+85 Damage",
+    "On Cast: +5m Move Speed and +25% Debuff Resistance for 6s"
+   ],
+   "grapple-arm": [
+    "+20% weapon damage against victims for 6s",
+    "+30m Cast Range",
+    "-11.5s Cooldown"
+   ],
+   "hyper-beam": [
+    "-20s Cooldown",
+    "+108 Damage Per Second",
+    "Hyper Beam heals Bebop for 65% of its damage on Heroes. 20% on non-hero"
+   ]
+  },
+  "billy": {
+   "bashdown": [
+    "-10s Cooldown",
+    "+1 Charge and +2m Radius",
+    "-3.0s Charge Time Now deals 50% Heavy Melee Damage"
+   ],
+   "rising-ram": [
+    "On Impact: +25.0% weapon damage for 5s",
+    "+0.4s Duration",
+    "+15% Max Health, +20s Duration, -13s Cooldown"
+   ],
+   "blasted": [
+    "While Blasted: +2.25m/s bonus move speed",
+    "+1 Bashdown Charge on use and +7% Wrecked Bullet Amp",
+    "+50 Melee Bonus Health and increases spirit scaling"
+   ],
+   "chain-gang": [
+    "+40% spirit resist & bullet resist",
+    "-40s Cooldown",
+    "+5m Range +1.3s of Unstoppable Per Hero pulled in"
+   ]
+  },
+  "calico": {
+   "gloom-bombs": [
+    "-3s Cooldown",
+    "Per Bomb Touch : -6% Melee Resist for 6s",
+    "+3 Bomb Count"
+   ],
+   "leaping-slash": [
+    "+25 Heal Amount",
+    "Heroes killed within 3s grant +200 souls",
+    "+100 Damage & On Hero Hit: 60% Cooldown Refund"
+   ],
+   "ava": [
+    "+15s Buff Duration",
+    "+15 Health Regen & +40% Max Move Speed",
+    "Gain Damage Amp over time, up to 18%. Lingers for 8s"
+   ],
+   "return-to-shadows": [
+    "-20s Cooldown",
+    "+75 Damage and +20% Move Speed",
+    "On Completion: Heal for 450 and refund all ability cooldowns"
+   ]
+  },
+  "celeste": {
+   "light-eater": [
+    "+15% Spirit Lifesteal",
+    "-10s Cooldown and +3m Cast Range",
+    "+22 Damage and Increased Spirit Scaling"
+   ],
+   "dazzling-trick": [
+    "+3.5m/s Move Speed",
+    "+70 Barrier and Increased Barrier Spirit Scaling",
+    "+0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce."
+   ],
+   "radiant-daggers": [
+    "+2 Charges",
+    "+70 Impact Damage, -22s Cooldown, +5m Cast Range",
+    "+5% Spirit Amp per Stack, +9% Fire Rate per Stack"
+   ],
+   "shining-wonder": [
+    "-14% Move Speed and -14% Dash Distance",
+    "+90 Damage and Increased Spirit Scaling",
+    "+6 Max Bounces and -30s Cooldown"
+   ]
+  },
+  "deadman-danny": {
+   "strix-salvo": [
+    "-12s Cooldown",
+    "+30 Damage +45 Marked Damage",
+    "+2 Missiles, Longer Range, and Improved Spirit Scaling"
+   ],
+   "chimera-mk1": [
+    "Heat vents faster while grounded",
+    "On Hero Hit: Heal and take no self damage",
+    "On Hero Hit: -50% Cooldown and +120 Spirit Damage"
+   ],
+   "jettison-fuel": [
+    "-8s Cooldown",
+    "+60 Burst Damage On Backblast Hit: +18% Fire Rate for 7s",
+    "-10% Bullet Resist Shred On Backblast Hit: Apply a Mark"
+   ],
+   "close-the-deal": [
+    "+90 Damage",
+    "-35s Cooldown",
+    "+0.5s Stun +8.0 Damage / Meter"
+   ]
+  },
+  "drifter": {
+   "rend": [
+    "+40 Damage",
+    "-8.0s Cooldown",
+    "Deals 55% Heavy Melee Damage Silences enemies for 2s if close range"
+   ],
+   "stalker-s-mark": [
+    "-8% Bullet Resist",
+    "-10s Cooldown and +3s Duration",
+    "+1.5% Bleed and -40.0% Incoming Healing"
+   ],
+   "bloodscent": [
+    "+3m/s Move Speed when around an isolated enemy hero",
+    "On isolated hero death: Heal 24% of your missing health and restores 2 Stamina",
+    "+12% Amplified Damage"
+   ],
+   "eternal-night": [
+    "+10m/s Sprint Speed",
+    "-40s Cooldown",
+    "+2.75s Duration and +1 Max Target."
+   ]
+  },
+  "dynamo": {
+   "kinetic-pulse": [
+    "+1 Charge",
+    "On Hit: -15% Bullet Resist and -24% Move Speed for 4s",
+    "+135.0 Damage and +20m Cast Range"
+   ],
+   "quantum-entanglement": [
+    "+6m Cast Range",
+    "-6s Cooldown",
+    "Reduces non-ult debuffs by 50% Replenishes 1 Charge"
+   ],
+   "rejuvenating-aurora": [
+    "Aura provides +4m Move Speed during channel",
+    "-20.0s Cooldown and +1.0s Duration",
+    "Full move and ability use and additionally heals +2.5% of Max Health per second"
+   ],
+   "singularity": [
+    "+2m Singularity Radius",
+    "+0.75s Channel Duration",
+    "+6% Max Health as Damage"
+   ]
+  },
+  "graves": {
+   "jar-of-dead": [
+    "Collecting death heals 5 health per pickup",
+    "On Hit: Apply 24% Slow for 1s",
+    "+2 Deadheads +4s Deadhead Lifetime"
+   ],
+   "grasping-hands": [
+    "+2s Duration",
+    "+90 Damage and +10m Wall Length",
+    "+1 Ghouls Raised -14s Cooldown +0.75s Immobilize Duration"
+   ],
+   "essence-theft": [
+    "+5% Max Spirit Resist Stolen",
+    "+20% Max Weapon Damage Stolen",
+    "+1 Max Steal Targets All Summons now apply Essence Theft"
+   ],
+   "borrowed-decree": [
+    "+25% Ghoul Speed -15s Cooldown",
+    "+10s Duration",
+    "On Death: Deal +5% Current Health as Damage -0.3s Time To Spawn"
+   ]
+  },
+  "grey-talon": {
+   "charged-shot": [
+    "+1 Charges",
+    "+54.0 Damage and -2s Charge Delay",
+    "Improved damage scaling Ricochets once off walls, floors, and ceilings"
+   ],
+   "rain-of-arrows": [
+    "While airborne, +3 Weapon Damage and weapon damage applies 24% movement slow for 1.5s",
+    "-12s Cooldown",
+    "While airborne, +30% Bullet Lifesteal, +30% Spirit Lifesteal and +30% Bullet Evasion"
+   ],
+   "spirit-snare": [
+    "-20s Cooldown",
+    "Applies -15% Bullet Resist for 10s",
+    "+1s Curse Duration and +1.5m Radius"
+   ],
+   "guided-owl": [
+    "+85 Damage",
+    "-40s Cooldown",
+    "After hit, kills enemies that are below 22% Health"
+   ]
+  },
+  "haze": {
+   "sleep-dagger": [
+    "-10.0% Bullet Resist Reduction for 6.0s on wake-up",
+    "+1s Sleep Duration Applies 15.0 Fixation Stacks",
+    "-17.0s Cooldown -40% Move and Dash Speed for 3s on wake-up"
+   ],
+   "smoke-bomb": [
+    "+7m/s Invis Sprint Speed",
+    "Enable 2 Ability Charges",
+    "Dispels non-ult debuffs Grants +50% Bullet Lifesteal for 5s"
+   ],
+   "fixation": [
+    "40.0 Spirit damage and 12% slow for 2s to target every 20 stacks",
+    "+40 Max Stacks and +5s Duration",
+    "+0.11/ per Stack Scales with Weapon Damage"
+   ],
+   "bullet-dance": [
+    "+7 Bullet Damage",
+    "+10.0% Fire Rate +3m Movespeed",
+    "+40.0% Evasion -65s Cooldown"
+   ]
+  },
+  "holliday": {
+   "powder-keg": [
+    "-10s Cooldown",
+    "+1 Charges",
+    "+40 Impact Damage +13.3333 Burn Damage per Second -5s Charge Time Improved Spirit Scaling"
+   ],
+   "bounce-pad": [
+    "-10s Cooldown",
+    "You and allies gain a +4m/s move speed bonus for 4s on landing",
+    "+0.7s Stomp Stun"
+   ],
+   "crackshot": [
+    "-20% Fading Move Speed",
+    "+49.5 Damage and -6% Bullet Resist for 5s",
+    "-6s Cooldown on Hero Headshots. -3s on NPC Headshots"
+   ],
+   "spirit-lasso": [
+    "+80 Damage",
+    "+0.75s Duration",
+    "-40s Cooldown"
+   ]
+  },
+  "infernus": {
+   "napalm": [
+    "+1 Charges",
+    "Napalm Effect: +20% Lifesteal",
+    "Napalm Effect: +17% Damage Taken and -33% Healing"
+   ],
+   "flame-dash": [
+    "-12s Cooldown",
+    "+1.0s Trail Duration and +20.0 DPS",
+    "Enable 2 Ability Charges with 14s Recharge time"
+   ],
+   "afterburn": [
+    "+16 Damage Per Second",
+    "Burn Effect: -35% Spirit Damage",
+    "+3.0s Max Burn Duration"
+   ],
+   "concussive-combustion": [
+    "+100 Damage",
+    "-65.0s Cooldown and +100.0% Explosion Lifesteal",
+    "+0.9s Stun Duration and +10m Radius Increased Spirit Scaling"
+   ]
+  },
+  "ivy": {
+   "entangling-thorns": [
+    "+1 Charges",
+    "+2m Radius and increased DPS Spirit scaling",
+    "Enemies caught in thorns for 2.0s are Immobilized for +1.6s"
+   ],
+   "kudzu-connection": [
+    "+2m/s Move Speed",
+    "+8% Fire Rate and +8% Bullet Lifesteal",
+    "Ability is always active"
+   ],
+   "stone-form": [
+    "+6% Max Health Heal",
+    "+0.75s Stun Duration",
+    "-25s Cooldown and increased Damage spirit scaling"
+   ],
+   "air-drop": [
+    "+32% Slow for 3s on enemies hit",
+    "On Fly End : 300 Barrier to Ivy and ally that scales with Spirit",
+    "Silence for 3s on enemies hit. Increases damage and barrier scaling."
+   ]
+  },
+  "kelvin": {
+   "frost-grenade": [
+    "+30 Damage and +30 Heal Amount",
+    "-10 Cooldown and debuff now freezes Stamina Regen",
+    "+2m Radius. Damage and Heal Spirit Scaling increased."
+   ],
+   "ice-path": [
+    "+2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path",
+    "-25s Cooldown",
+    "+30% Spirit and +20 Spirit for Kelvin while on Ice Path"
+   ],
+   "arctic-beam": [
+    "-20.0% to Fire Rate and Move Speed",
+    "+20.0 DPS and increased Spirit Scaling",
+    "-13s Cooldown and Fires 2 additional Arctic Beams within 10m of the last target hit."
+   ],
+   "frozen-shelter": [
+    "-30s Cooldown",
+    "+1.5s Duration Applies -20% Fire Rate",
+    "Purges non-ult debuffs for you and your allies. +75 Health Regen and increased Spirit Scaling"
+   ]
+  },
+  "lady-geist": {
+   "essence-bomb": [
+    "-5s Cooldown",
+    "+2m Radius and +45.0 Damage.",
+    "Bombs leave a toxic mess on the ground, dealing 30.0% of the original damage per second, for 6s."
+   ],
+   "life-drain": [
+    "+13 Damage Per Second",
+    "+2.5s Duration",
+    "Enables and Grants +2 Charges. Increases spirit scaling."
+   ],
+   "malice": [
+    "-3s Cooldown",
+    "+25.199999 Damage and +4 Blood Shards",
+    "+8% Damage Amp"
+   ],
+   "soul-exchange": [
+    "-50s Cooldown",
+    "Silence enemies within 25m for 3s",
+    "On cast, +60 Spirit Power, +40% Fire Rate and +50% Spirit Resistance for 8s."
+   ]
+  },
+  "lash": {
+   "ground-strike": [
+    "-10s Cooldown",
+    "Struck enemies are knocked up and slowed by 40% for 3s",
+    "Damage Per Meter +120% and improved scaling"
+   ],
+   "grapple": [
+    "-17s Cooldown",
+    "+20m Cast Range and gain +7.0 Weapon Damage for 6s",
+    "+1 Charges OnCast : +1 Stamina and +60% Air Control +4m Jump Velocity"
+   ],
+   "flog": [
+    "Apply -28% Move speed for 3s",
+    "Apply -30% Fire Rate -16.0s Cooldown",
+    "+80.0 Damage +25.0 Attack angle +15.0% Heal"
+   ],
+   "death-slam": [
+    "+12m Max Throw Distance",
+    "-35s Cooldown",
+    "Stun enemies in Radius for 1.2s +6m Cast Range"
+   ]
+  },
+  "mcginnis": {
+   "mini-turret": [
+    "+10 Turret DPS and +10m Attack Range",
+    "+2 Charges",
+    "+25% Turret Fire Rate and +12s Turret Lifetime"
+   ],
+   "medicinal-specter": [
+    "+1.5s Duration",
+    "-20.0s Cooldown and provides +100.0% Stamina Recovery",
+    "+2.0% Max HP Regen +3m Heal Radius +40% Spirit Resist"
+   ],
+   "spectral-wall": [
+    "Amplifies McGinnis's damage by +20% on hit enemies for 7s",
+    "-20.0s Cooldown and +2.0s Duration",
+    "Deploy 2 Mini Turrets near the wall for 8s +24% Slow"
+   ],
+   "heavy-barrage": [
+    "Applies 24% movement and dash slow for 1s",
+    "-45.0s Cooldown and +6.0s Duration",
+    "+2m Radius and +15.0 Damage per Rocket with increased spirit scaling"
+   ]
+  },
+  "mina": {
+   "rake": [
+    "+60 Damage",
+    "+30.0 Heal per Kill -8.0s Cooldown",
+    "+7.0% Missing health damage and increased Heal per Kill Spirit scaling"
+   ],
+   "sanguine-retreat": [
+    "On Cast: Gain +25% Fire Rate for 8s and add 8 bullets",
+    "-10s Cooldown",
+    "+1 Recast +3m Range"
+   ],
+   "love-bites": [
+    "On Proc: +24% Slow for 3s",
+    "+3.0 Spirit Damage per Bullet & +45.0 Bonus Damage with increased Spirit scaling",
+    "-5 Cooldown On Proc: +25% Fire Rate for 5s"
+   ],
+   "nox-nostra": [
+    "+1.9 Damage",
+    "-45s Cooldown",
+    "On Hit: Deal +0.5% Current Health as Damage"
+   ]
+  },
+  "mirage": {
+   "fire-scarabs": [
+    "+7 Health Steal Per Sec",
+    "+1 Charge +2s Duration",
+    "-15% Damage Penalty Increased Spirit scaling"
+   ],
+   "dust-devil": [
+    "+60 Damage",
+    "-12s Cooldown +30% Evasion",
+    "Recast within 6s. Increases spirit scaling."
+   ],
+   "djinn-s-mark": [
+    "On Proc: Apply a fading 48% Slow for 0.8s",
+    "+20 Base Damage and +3s Multiplier Duration",
+    "-0.75s Cooldown +1 Max Marks Stun Victim for 0.5s on Max Marks"
+   ],
+   "traveler": [
+    "+3m Move Speed and +20% Fire Rate",
+    "-65s Cooldown",
+    "Cannot be interrupted by damage Barrier gains Spirit Scaling"
+   ]
+  },
+  "mo-krill": {
+   "scorn": [
+    "+30 Damage",
+    "-5.0s Cooldown +1m Radius",
+    "Adds a debuff to enemies that lets Mo & Krill deal +15% Damage to them. Stacks and lasts 16s."
+   ],
+   "burrow": [
+    "+45.0 Spin DPS",
+    "+4s Burrow time and +2m radius",
+    "-20.0 Cooldown and +4m/s Move Speed"
+   ],
+   "sand-blast": [
+    "+45 Damage and +5m Range",
+    "Slow targets by -28% and reduces dash distances by -28%",
+    "+1.5s Duration and -25.0 Cooldown"
+   ],
+   "combo": [
+    "+100% lifesteal",
+    "-30.0s Cooldown and +50.0% Bullet Resist",
+    "+0.7s Duration and +35.0 Damage Per Second and increased scaling"
+   ]
+  },
+  "nurse-harrow": {
+   "leech-therapy": [
+    "Leeches drain stamina and restore it to you on pickup",
+    "-10s Cooldown +4 Spirit Power Per Leech",
+    "+1m Radius +0.3 Spirit Scaling +8 Max Leech Stacks"
+   ],
+   "wretched-vapors": [
+    "-15s Cooldown +7m Cast Range",
+    "+1s Duration +20% Incoming Healing",
+    "+20% Rush Speed Dispels non-ult debuffs"
+   ],
+   "healing-needles": [
+    "+1 Max Charge",
+    "+16 Heal Per Shot Shots restore 0.6 stamina",
+    "+0.4 Spirit Scaling Shots extend non-ultimate buff durations by 6%, up to their max duration"
+   ],
+   "lurking-terrors": [
+    "-50s Cooldown",
+    "-20% Move Speed and Fire Rate +30 DPS",
+    "+3.0s Channel Time +0.5 Spirit Scaling Takes 50% Reduced Damage while channeling"
+   ]
+  },
+  "paige": {
+   "bookwyrm": [
+    "-12s Cooldown",
+    "+1.0 Charge +2s Trail Duration +1m Radius",
+    "+12m Travel Range +100.0 Damage +30.0 DPS"
+   ],
+   "plot-armor": [
+    "On Barrier: +14% Fire Rate",
+    "+100 Barrier and +2s Duration",
+    "Affects up to 2 additional allies. Increases barrier scaling."
+   ],
+   "captivating-read": [
+    "-14s Cooldown",
+    "+1s Immobilize Duration",
+    "+2m Radius On Hit: Reduce Spirit Resist by -18% for 6s"
+   ],
+   "rallying-charge": [
+    "+150 Heal Amount",
+    "Increase width by +4 Steeds -45 Cooldown",
+    "+160.0 Damage +0.5s Stun Duration +70% Max Amp"
+   ]
+  },
+  "paradox": {
+   "pulse-grenade": [
+    "-12s Cooldown",
+    "+20.0 Pulse Damage and increased Spirit scaling",
+    "+4.0% Damage Amp and +1.6s Duration"
+   ],
+   "time-wall": [
+    "+3.5s Duration +3m Width +1m Height",
+    "Silences enemies for 2.3s +35.0% Weapon Damage",
+    "+2 Ability Charges"
+   ],
+   "kinetic-carbine": [
+    "+0.4s Max Time-Stop",
+    "-12.0s Cooldown Increases Speed Scaling",
+    "+2s Charge Hold Duration and +40% Damage Scaling"
+   ],
+   "paradoxical-swap": [
+    "200 Barrier for 8s. Barrier scales with Spirit",
+    "-30s Cooldown and +13m Cast Range",
+    "Swaps all enemies within 7m of hit target and +10% Max Health Damage"
+   ]
+  },
+  "pocket": {
+   "barrage": [
+    "+16 Damage Per Projectile",
+    "-16s Cooldown",
+    "+4% Amp Per Stack and 3m Radius"
+   ],
+   "flying-cloak": [
+    "+70 Damage",
+    "+5.0 Weapon Damage for 6s",
+    "+1.6s Lifetime and -10s Cooldown."
+   ],
+   "enchanter-s-satchel": [
+    "-5s Cooldown",
+    "+90 Damage",
+    "+1.5s Duration +4m Radius -32% Move Speed and Fire Rate for 4.0s"
+   ],
+   "affliction": [
+    "-35s Cooldown",
+    "+3s Duration and +4m Radius",
+    "Prevents all healing +13.0 DPS with increased Spirit scaling"
+   ]
+  },
+  "rat-king": {
+   "scrap-grenade": [
+    "-8s Cooldown",
+    "+60 Detonation Damage",
+    "Add an additional final Bigger Detonation"
+   ],
+   "rat-swarm": [
+    "+1 Charges",
+    "Increased Swarm Size +4s Debuff Duration",
+    "+8 Damage and -1% Bullet Resist per Bite"
+   ],
+   "royal-pestments": [
+    "+4s Duration",
+    "-8s Cooldown +20% Bullet Return Chance",
+    "Reduce all damage to a max of 250 +10% Max Health as Barrier"
+   ],
+   "rule-ratannia": [
+    "+2m Move Speed -25s Cooldown",
+    "+5s Flag Duration +8m Radius",
+    "+150 Damage and +10% Damage Reduction"
+   ]
+  },
+  "rem": {
+   "pillow-toss": [
+    "-7s Cooldown",
+    "+2m Radius and applies -35% Fire Rate",
+    "+100 Damage and +1 Charge"
+   ],
+   "tag-along": [
+    "-8s Cooldown",
+    "35% Bonus Item Range, Duration, and Barrier Effectiveness while napping",
+    "+15% Spirit Power and +35 Spirit Power while napping and for 10s after napping Improved Spirit Scaling"
+   ],
+   "lil-helpers": [
+    "+1 Helper +1.5m/s Move Speed",
+    "+1 Helper +15% Trooper Damage and Resist",
+    "+1 Helper +15% Spirit Resist"
+   ],
+   "naptime": [
+    "-1 Stamina On Wake and no Stamina Regen while sleeping",
+    "+3m Radius and +0.75s Sleep Duration",
+    "-55s cooldown Reduced damage and unstoppable while channeling"
+   ]
+  },
+  "seven": {
+   "lightning-ball": [
+    "+1 Charges",
+    "-28% move speed on hit targets and +1s Lifetime",
+    "+58.5 DPS and +1.75m radius"
+   ],
+   "static-charge": [
+    "-20s Cooldown",
+    "+7m Radius +5m Cast range",
+    "+1.1s Stun Duration +160 Damage"
+   ],
+   "power-surge": [
+    "-18s Cooldown",
+    "+3m Move Speed +8 Damage and increased scaling",
+    "+10s Duration Applies -15% Spirit Resist"
+   ],
+   "storm-cloud": [
+    "+55% Bullet Resist while channeling Storm Cloud",
+    "+7s Channel Time +10m Final Radius +5m Initial Radius",
+    "+65.0 DPS +4m Flight Speed"
+   ]
+  },
+  "shiv": {
+   "serrated-knives": [
+    "+2s Bleed Duration",
+    "+2 Charges",
+    "+12.0 Bleed DPS with increased Spirit scaling"
+   ],
+   "slice-and-dice": [
+    "-6s Cooldown",
+    "+50 Impact Damage +2m Dash Range",
+    "-4% Spirit Resist -2s Cooldown per Hero hit."
+   ],
+   "bloodletting": [
+    "-15s Cooldown",
+    "+40% Deferred Damage Cleared",
+    "+15% Incoming Damage Deferred"
+   ],
+   "killing-blow": [
+    "+6 m Range +2 m/s in Full Rage.",
+    "+16% Full Rage Bonus Damage -25s Cooldown",
+    "+8% Enemy Health Threshold"
+   ]
+  },
+  "silver": {
+   "slam-fire": [
+    "+15% Weapon Damage",
+    "-10s Cooldown",
+    "If you hit all shots, deal +7% current health as damage"
+   ],
+   "boot-kick": [
+    "-6s Cooldown",
+    "On Hero Hit: Restore 2 Stamina",
+    "+80 Bonus Damage and kicked enemies deal -35% Damage for 5s"
+   ],
+   "entangling-bola": [
+    "+20% Move Speed",
+    "-8s Cooldown",
+    "+0.75s Debuff Duration. Bola ricochets to 2 additional targets"
+   ],
+   "lycan-curse": [
+    "+15% Bullet & Spirit Resistance",
+    "+4 m/s Move Speed and 200 Bonus Health",
+    "On Hero Kill: Refresh abilities and duration"
+   ]
+  },
+  "sinclair": {
+   "vexing-bolt": [
+    "Bolts apply -25% Fire Rate for 5s.",
+    "-13s Cooldown",
+    "+126.0 Max Damage. +50.0% Assistant Damage."
+   ],
+   "spectral-assistant": [
+    "-10s Cooldown",
+    "+7s Duration & 5m Range",
+    "+60% Fire Rate and +12.599999 Assistant Damage"
+   ],
+   "rabbit-hex": [
+    "-10s Cooldown",
+    "+1s Hex Duration",
+    "+7% Damage Amp and +2m Radius"
+   ],
+   "audience-participation": [
+    "Upgrade the Copy.",
+    "Upgrade the Copy AGAIN!",
+    "Upgrade the Copy ONCE AGAIN!"
+   ]
+  },
+  "solomon": {
+   "setup-bishop": [
+    "+5m Move Distance +25% Fading Slow",
+    "+1 Max Pieces Can Recast within 8s",
+    "+1 Square Range Impacts reduce Spirit Resist by -5%, stacking 5 times"
+   ],
+   "kingside-knight": [
+    "-8s Cooldown",
+    "+80 Barrier +1 Stamina",
+    "Can target two allies within radius. On Self: Remove all debuffs after a move"
+   ],
+   "rook-battery": [
+    "On Hit: Reduce 25% Fire Rate for 5s",
+    "On Hit: 5% Current Health as Damage",
+    "+1 Wall Reflects -10s Cooldown +0.5s Immobilize Duration"
+   ],
+   "develop-queen": [
+    "-40s Cooldown",
+    "+15% Slow +150 Checkmate Threshold",
+    "+2 Moves +1 Square Range"
+   ]
+  },
+  "the-doorman": {
+   "call-bell": [
+    "+1 Charge",
+    "+30 Impact Damage +40 Explosion Damage",
+    "+4.5m Radius +26s Bell Lifetime Improved Scaling"
+   ],
+   "doorway": [
+    "+20s Duration",
+    "Grants a Barrier first time traveling through doors",
+    "+30m Cast Range. +40m Doorway Distance and scales with Spirit Power."
+   ],
+   "luggage-cart": [
+    "+80 Cart Damage",
+    "+25m Cast Range +90 Damage on wall impact",
+    "-18s Cooldown and 1.25s stun on wall impact"
+   ],
+   "hotel-guest": [
+    "1 Stamina Drain and -20 Cooldown",
+    "+150 Damage +1.5s Stun on Failure to Check Out",
+    "Unstoppable while the Baroness is occupied. 15s Cooldown on Failure to Check Out."
+   ]
+  },
+  "venator": {
+   "consecrating-grenade": [
+    "-5s Cooldown",
+    "+1.5m Radius & +1.0s Burn Duration",
+    "-20% Incoming Healing and allow Charges"
+   ],
+   "gutshot": [
+    "+25 Damage",
+    "-10s Ability Cooldown and +0.4s Stun Duration",
+    "On Wall Stun: Your next heavy melee is blessed"
+   ],
+   "hex-lined-snap-trap": [
+    "-11s Cooldown",
+    "+1s Immobilize Duration",
+    "+1 Charge Deal +30% damage against revealed targets"
+   ],
+   "ira-domini": [
+    "While Active: Gain 1.2 m/s Move Speed",
+    "-15s Ability Cooldown and +65 Bonus Damage",
+    "All Stakes are Blessed"
+   ]
+  },
+  "victor": {
+   "pain-battery": [
+    "On Hit: Apply 32% Slow for 2ss",
+    "+50 Damage",
+    "On Hero Hit: Heal for 15% of your missing health and increased Spirit scaling"
+   ],
+   "jumpstart": [
+    "+3m/s Move Speed",
+    "+70 Total HP Regen and -8s Cooldown",
+    "+1 Charge +50% Debuff Resistance Increases spirit scaling"
+   ],
+   "aura-of-suffering": [
+    "Enemies receive 20% Move and Dash Slow",
+    "+6 Min DPS and +34.0 Max DPS",
+    "+1m Radius Enemies take +16% Damage"
+   ],
+   "shocking-reanimation": [
+    "While On Cooldown: Gain +15% Fire Rate and 6.0 Spirit Damage per Bullet",
+    "+50% Rebirth Health",
+    "+175 Damage +1.5 Stun -95.0s Cooldown"
+   ]
+  },
+  "vindicta": {
+   "stake": [
+    "+45 Damage",
+    "-22s Cooldown",
+    "+0.75s Tether Duration and +2m Capture Radius"
+   ],
+   "flight": [
+    "+50% base Ammo while flying",
+    "+10s Duration",
+    "Hero Kills Refresh Duration. +10.0 Spirit Damage with increased Spirit scaling"
+   ],
+   "crow-familiar": [
+    "Reduces Incoming Healing by -35%",
+    "+0.5% Bleed Damage -16.0s Cooldown",
+    "+2s Duration -8% Bullet Resist -8% Spirit Resist"
+   ],
+   "assassinate": [
+    "-15s Cooldown",
+    "+80 Max Bonus Damage",
+    "+4% Weapon Damage Per Kill"
+   ]
+  },
+  "violet": {
+   "living-ink": [
+    "-4s Cooldown +15m Max Drawing Distance",
+    "On Empower: Gain +10% Fire Rate for 10s, stacking 5 times",
+    "+45% Bullet Damage +1s Cooldown Reduction Per Hit Increased Spirit Damage Scaling"
+   ],
+   "flow-state": [
+    "On Slide: +150% Stamina Regeneration",
+    "-6s Cooldown +8m Flick Range +4s Trail Duration",
+    "On Slide: Gain Damage Amp over time, up to 20% for 6s"
+   ],
+   "still-life": [
+    "While Drawing: Gain 15 Health Regen, refreshed for 4s on pickup",
+    "While Drawing: Subjects deal -35% Damage",
+    "+20% Move Speed -11s Cooldown +0.45s Stun Duration"
+   ],
+   "abstract-landscape": [
+    "-20s Cooldown",
+    "On Buff: +25% Spirit Lifesteal +15 Spirit Power",
+    "+1.25s Silence Duration +4s Ability Duration"
+   ]
+  },
+  "viscous": {
+   "splatter": [
+    "+45.0 Damage and +1.5m Radius",
+    "-14s Cooldown",
+    "+1 Bounce and improved Spirit Scaling"
+   ],
+   "the-cube": [
+    "Increases Move Speed and Stamina Recovery",
+    "+25 Health Regen and +1s Duration",
+    "Removes all non-ult Debuffs and -20.0s Cooldown"
+   ],
+   "puddle-punch": [
+    "+1 Charge and +20 Damage",
+    "+1.5m Radius and +60% Lifesteal",
+    "-14.0s Cooldown and now deals Heavy Melee Damage"
+   ],
+   "goo-ball": [
+    "-25s Cooldown",
+    "+70 Damage and +20% Resists",
+    "+7s Duration, +0.3s Stun Duration, and +0.2 Spirit Scaling"
+   ]
+  },
+  "vyper": {
+   "screwjab-dagger": [
+    "+1 Charges",
+    "On Hit: -8% Bullet Resist and -6% Bullet Resist per Stack",
+    "+2 Max Stacks -2s Charge Delay On Hit: Refund 55% Charge Cooldown"
+   ],
+   "lethal-venom": [
+    "+31.5 Max Venom Damage",
+    "-40% Incoming Healing and -12s Cooldown",
+    "Bullets also build up Lethal Venom"
+   ],
+   "slither": [
+    "+20% Slide Distance",
+    "+2 Stamina",
+    "On Slide: Gain 180 barrier for 4s"
+   ],
+   "petrifying-bola": [
+    "+49.5 Petrify Damage",
+    "-20s Cooldown",
+    "+1.0s Petrify Duration. Petrifies all enemies in the area."
+   ]
+  },
+  "warden": {
+   "alchemical-flask": [
+    "Hit enemies lose 1 Stamina",
+    "+35 Damage and -25% Weapon Damage",
+    "-7s Cooldown and +2m Radius Applies -30% Fire Rate"
+   ],
+   "willpower": [
+    "+20% Move Speed and +50 Barrier",
+    "-24s Cooldown and +2s Duration",
+    "+30% Debuff Resistance and improved Barrier scaling"
+   ],
+   "binding-word": [
+    "Warden deals +20% more Bullet Damage to trapped Heroes for 5s",
+    "+0.75s Duration",
+    "-14s Cooldown Silences enemies until they escape or are immobilized"
+   ],
+   "last-stand": [
+    "+4m Radius",
+    "+40.0 DPS -40.0s Cooldown +20% Hero Lifesteal",
+    "+4s Duration Unstoppable and +30% Resists while channeling"
+   ]
+  },
+  "wraith": {
+   "card-trick": [
+    "+2 Charges",
+    "+40 Damage and increased Spirit Scaling",
+    "All suits are improved and higher chance for Jokers +8% Card Summon Rate"
+   ],
+   "project-mind": [
+    "+15m Cast Range",
+    "300 Barrier for 5s. Barrier scales with Spirit Power.",
+    "-32s Cooldown"
+   ],
+   "full-auto": [
+    "-20s Cooldown",
+    "+10% Fire Rate and +3s Duration",
+    "Unlimited Ammo and Increased Scaling on Spirit Damage Per Bullet"
+   ],
+   "telekinesis": [
+    "+100 Damage",
+    "-45s Cooldown",
+    "+1.5s Debuff Duration and +6m Throw and Cast Range"
+   ]
+  },
+  "yamato": {
+   "power-slash": [
+    "+32% Movement Slow for 3s",
+    "-4s Ability Cooldown",
+    "+8m Cast Range +150.0 Damage and Increases Spirit Power scaling"
+   ],
+   "flying-slash": [
+    "-18s Cooldown",
+    "Gain +35 Spirit Power for 6s",
+    "Alt-Cast to Grapple allies +8m Cast Range Gains 1 extra charge"
+   ],
+   "crimson-slash": [
+    "On Hit : +30% Melee Damage for 4s",
+    "On Hero Hit : +6% Max Health Heal",
+    "-10s Cooldown and increases scaling"
+   ],
+   "shadow-transformation": [
+    "+7 Weapon Damage",
+    "+4m Move Speed and -30 Cooldown",
+    "+3.0s Duration +30% Bullet Resist +30% Spirit Resist"
+   ]
+  }
+ }
+}

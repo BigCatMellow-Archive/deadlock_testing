@@ -126,6 +126,7 @@ def load():
                     raise ValueError(f"{context}: {stage['label']} references unknown item {item!r}")
     meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
     attach_item_details(items, ids)
+    attach_ability_upgrades(heroes)
     return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
 
 
@@ -150,6 +151,26 @@ def attach_item_details(items, item_ids):
                 if not isinstance(row, list) or len(row) not in (2, 3) or not all(isinstance(t, str) and t for t in row):
                     raise ValueError(f"item-details.json: {item['id']}: stats must be [value, label(, scaling)]")
         item["details"] = {"sections": record["sections"], "fetchedOn": snapshot.get("fetchedOn", "")}
+
+
+def attach_ability_upgrades(heroes):
+    """Optional snapshot of in-game ability upgrade text (tests/fetch_ability_upgrades.py), shown on Abilities."""
+    path = SOURCE / "ability-upgrades.json"
+    if not path.exists():
+        return
+    found = json.loads(path.read_text(encoding="utf-8")).get("heroes", {})
+    known = {hero["id"]: hero for hero in heroes}
+    unknown = sorted(set(found) - set(known))
+    if unknown:
+        raise ValueError(f"ability-upgrades.json: unknown heroes {unknown}")
+    for hero_id, abilities in found.items():
+        by_id = {ability["id"]: ability for ability in known[hero_id]["abilities"]}
+        for ability_id, tiers in abilities.items():
+            if ability_id not in by_id:
+                raise ValueError(f"ability-upgrades.json: {hero_id}: unknown ability {ability_id!r}")
+            if not isinstance(tiers, list) or len(tiers) != 3 or not all(isinstance(t, str) and t for t in tiers):
+                raise ValueError(f"ability-upgrades.json: {hero_id}/{ability_id}: expected three upgrade texts")
+            by_id[ability_id]["upgrades"] = tiers
 
 
 def load_meta_builds(hero_ids, item_ids):

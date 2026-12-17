@@ -3009,3 +3009,12 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 :is(#profile,#builder) .bp-shop-cell{position:relative;display:block;min-width:0}
 :is(#profile,#builder) .bp-shop-cell>.ux-shop-tile{width:100%}
 :is(#profile,#builder) .bp-shop-cell:has(>.ux-shop-tile:is(.is-flipped,.is-in-build,[aria-pressed=true])) .bp-shop-add{display:none}
+
+/* Ability upgrades: T1/T2/T3 lines under each ability card, in the game's own words.
+   Subgrid keeps the cream bands and the upgrade lists lined up across a row of cards. */
+#profile .proto-ability-cards{grid-auto-rows:auto}
+#profile .proto-ability-cards>.ability:has(.proto-ability-upgrades){grid-row:span 2;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:0}
+#profile .proto-ability-upgrades{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+#profile .proto-ability-upgrades li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 10px;border-radius:3px;background:rgba(233,223,203,.05);border:1px solid #e9dfcb26;font-size:.9rem;line-height:1.35;color:var(--fg);overflow-wrap:break-word}
+#profile .proto-ability-upgrades .ab-tier{min-width:2.2em;padding:3px 5px;border-radius:2px;background:var(--ab-line);color:#292622;font:800 .78rem/1 var(--game-head,inherit);letter-spacing:.04em;text-align:center}
+@media(max-width:760px){#profile .proto-ability-upgrades li{font-size:.95rem}}
