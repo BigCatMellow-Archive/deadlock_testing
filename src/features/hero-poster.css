@@ -43,8 +43,8 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-stamps{position:absolute;z-index:3;right:calc(-2% + 29%);bottom:5%;transform:translateX(50%);display:flex;gap:10px;white-space:nowrap}
 /* Stamps sit in the left column under the discs on every screen size. */
 .hp-stamps:not(.hp-stamps-copy){display:none}
-.hp-copy .hp-stamps-copy{position:static;transform:none;justify-content:center;margin-top:2px}
-#profile .hp-stamps .proto-stamp{font-size:1.05rem;padding:8px 12px 7px;box-shadow:inset 0 0 0 1.5px #202327,inset 0 0 0 2.5px var(--ink),0 4px 14px #000a}
+.hp-copy .hp-stamps-copy{position:static;transform:none;justify-content:center;gap:14px;margin-top:6px}
+#profile .hp-stamps .proto-stamp{font-size:1.45rem;padding:10px 16px 9px;box-shadow:inset 0 0 0 1.5px #202327,inset 0 0 0 2.5px var(--ink),0 4px 14px #000a}
 .hp-more{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);color:#f2ede2;font:800 .75rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;opacity:.8;text-align:center}
 .hp-more::after{content:"";display:block;margin:6px auto 0;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}
 .hp-poster .hp-grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
@@ -68,7 +68,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
   .hp-poster .hp-scene{position:relative;height:58vh}
   .hp-poster .hp-left,.hp-poster .hp-scene-mirror{display:none}
   .hp-poster .hp-art{top:0;bottom:auto;height:58vh;width:100%;right:0}
-  .hp-poster .hp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:14px 16px 56px;gap:14px}
+  .hp-poster .hp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:14px 16px 66px;gap:14px}
   .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,#121211)}
   .hp-kicker{font-size:.95rem}
   .hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -76,7 +76,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-mark{display:block;max-height:96px}
   .hp-disc{width:54px;height:54px}
   /* Phone: same place as desktop, under the ability discs (owner, 2026-12-21). */
-  #profile .hp-stamps .proto-stamp{font-size:.8rem;padding:6px 9px 5px}
+  #profile .hp-stamps .proto-stamp{font-size:1.1rem;padding:8px 12px 7px}
   .hp-actions{width:100%}.hp-actions button{flex:1}
 }
 

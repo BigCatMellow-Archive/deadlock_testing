@@ -17,12 +17,6 @@
   const img = (c, src) => { const i = el('img', c); i.alt = ''; i.decoding = 'async'; i.referrerPolicy = 'no-referrer'; i.src = src; return i; };
   const artOff = () => html.classList.contains('art-disabled') || (typeof artOn !== 'undefined' && artOn === false);
   const hero = () => (typeof currentHero !== 'undefined' ? currentHero : null);
-  const tab = name => pc.querySelector(':scope>.tabbar [data-tab="' + name + '"]');
-  function goTab(name) {
-    const t = tab(name);
-    if (t && t.getAttribute('aria-pressed') !== 'true') t.click();
-    setTimeout(() => pc.querySelector(':scope>.tabbar')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 340);
-  }
   let layers = { id: '', value: null };
   function build(h) {
     const look = window.CompanionHeroSplash, head = pc.querySelector(':scope>.profile-head');
@@ -54,17 +48,10 @@
     const inkRow = el('div', 'hp-stamps hp-stamps-copy'); inkRow.setAttribute('aria-hidden', 'true');
     head?.querySelectorAll('.proto-stamp').forEach(s => inkRow.append(s.cloneNode(true)));
     copy.append(inkRow);
-    const actions = el('div', 'hp-actions');
-    const main = el('button', 'hp-main', 'Plan a build'), alt = el('button', 'hp-alt', 'Quick Buy');
-    main.type = alt.type = 'button';
-    main.addEventListener('click', () => goTab('planner')); alt.addEventListener('click', () => goTab('builds'));
-    actions.append(main, alt); copy.append(actions);
-    const stamps = el('div', 'hp-stamps'); stamps.setAttribute('aria-hidden', 'true');
-    // Same ink stamps as the banner (owner: keep them ink-stamped, under the character).
-    head?.querySelectorAll('.proto-stamp').forEach(s => stamps.append(s.cloneNode(true)));
+    // No Plan a build / Quick Buy buttons: the tabs right under the poster do that (owner, 2026-12-21).
     const more = el('span', 'hp-more', 'Abilities and builds'); more.setAttribute('aria-hidden', 'true');
     const fav = head?.querySelector('.star');
-    poster.append(scene, el('div', 'hp-left'), art, copy, stamps, more, el('div', 'hp-grain'));
+    poster.append(scene, el('div', 'hp-left'), art, copy, more, el('div', 'hp-grain'));
     if (fav) { const f = fav.cloneNode(true); f.addEventListener('click', () => { fav.click(); f.textContent = fav.textContent; f.setAttribute('aria-pressed', fav.getAttribute('aria-pressed')); }); f.classList.add('hp-star'); poster.append(f); }
     const fill = a => {
       if (!a) return;
