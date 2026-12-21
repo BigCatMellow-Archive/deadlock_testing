@@ -90,11 +90,16 @@ def web_page(out):
     # Repository-relative fallbacks (../docs/...) do not exist next to the hosted page; every layer
     # it needs is in art/ above, so nothing else changes. Offer the complete offline file instead of
     # re-packing artwork in the browser.
+    # Item combo notes are a big block only Details reads: load them as their own file.
+    combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
+    assert combos, "item-combos block missing"
+    combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
+    out = out[:combos.start()] + '<script src="item-combos.js" defer></script>' + out[combos.end():]
     meta = '<meta name="companion-offline-file" content="../Deadlock_Companion.html?offline">'
     out = out.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>' + meta, 1)
     assert meta in out
     audio = {f.name: f.read_bytes() for f in (SRC / "audio").glob("*.mp3")}
-    return out, files, audio
+    return out, files, audio, combos_js
 
 
 DIST.mkdir(exist_ok=True)
@@ -103,7 +108,8 @@ dst = DIST / "Deadlock_Companion.html"
 dst.write_text(standalone, encoding="utf-8")
 print(f"built {dst} ({dst.stat().st_size:,} bytes)")
 
-web, art, audio = web_page(page(audio_inline=False))
+web, art, audio, combos_js = web_page(page(audio_inline=False))
+(WEB / "item-combos.js").write_text(combos_js, encoding="utf-8")
 sync(WEB / "art", art)
 sync(WEB / "audio", audio)
 (WEB / "index.html").write_text(web, encoding="utf-8")

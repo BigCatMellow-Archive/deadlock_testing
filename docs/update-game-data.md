@@ -20,6 +20,7 @@ Edit the shared JSON, rebuild the app and Wiki references, and verify the change
 | Hero role tags and colour (hero banner, introduction, hero chooser) | Run `python tests/fetch_hero_tags.py`. It rewrites [hero-tags.json](../src/data/hero-tags.json) from the game's hero data. Do not edit it by hand. |
 | Level-up order, item buy/sell minutes, soul curve (Abilities tab, item Details, Build planner phases) | Run `python tests/fetch_game_insights.py`. It rewrites [game-insights.json](../src/data/game-insights.json) from match data (needs `api.deadlock-api.com`). Do not edit it by hand. |
 | Item Details numbers (stats, passive/active text, cooldowns, Spirit scaling) | Run `python tests/fetch_item_details.py`. It rewrites [item-details.json](../src/data/item-details.json) from the in-game item data via `api.deadlock-api.com`. Do not edit it by hand. |
+| Item Details combo notes ("With <hero>", "Works with") | Re-run the [item × ability combo pipeline](item-ability-combos/README.md), then `python tests/build_item_combos.py`. It rewrites [item-combos.json](../src/data/item-combos.json). Do not edit it by hand. |
 | Ability upgrade text (T1/T2/T3 on each hero's Abilities tab) | Run `python tests/fetch_ability_upgrades.py`. It rewrites [ability-upgrades.json](../src/data/ability-upgrades.json) from the in-game ability data via `api.deadlock-api.com`. Do not edit it by hand. |
 | Strategy or advice | The authored guide text outside the generated Wiki blocks. See the [clear-writing rules](clear-writing.md). |
 

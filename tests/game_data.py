@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src" / "data"
 DATA_BLOCK = re.compile(r'(<script id="data" type="application/json">).*?(</script>)', re.S)
+COMBOS_BLOCK = re.compile(r'(<script id="item-combos" type="application/json">).*?(</script>)', re.S)
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 
 
@@ -126,10 +127,12 @@ def load():
                     raise ValueError(f"{context}: {stage['label']} references unknown item {item!r}")
     meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
     attach_item_details(items, ids)
+    combos = load_item_combos(ids, heroes)
     attach_ability_upgrades(heroes)
     attach_hero_tags(heroes)
     insights = attach_game_insights(heroes, items)
-    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {}), **({"insights": insights} if insights else {})}
+    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {}), **({"insights": insights} if insights else {}),
+            **({"itemCombos": combos} if combos else {})}
 
 
 def attach_item_details(items, item_ids):
@@ -153,6 +156,29 @@ def attach_item_details(items, item_ids):
                 if not isinstance(row, list) or len(row) not in (2, 3) or not all(isinstance(t, str) and t for t in row):
                     raise ValueError(f"item-details.json: {item['id']}: stats must be [value, label(, scaling)]")
         item["details"] = {"sections": record["sections"], "fetchedOn": snapshot.get("fetchedOn", "")}
+
+
+def load_item_combos(item_ids, heroes):
+    """Optional combo notes from the item x ability research (tests/build_item_combos.py), shown by Details.
+
+    Kept out of the main data block: the page carries them in their own block (#item-combos), which the
+    hosted web build moves into a separate file so the page stays light."""
+    path = SOURCE / "item-combos.json"
+    if not path.exists():
+        return None
+    found = json.loads(path.read_text(encoding="utf-8")).get("items", {})
+    abilities = {hero["id"]: {a["id"] for a in hero["abilities"]} for hero in heroes}
+    unknown = sorted(set(found) - item_ids)
+    if unknown:
+        raise ValueError(f"item-combos.json: unknown items {unknown}")
+    for item_id, record in found.items():
+        for other, kind, text in record.get("chains", []):
+            if other not in item_ids or kind not in ("boost", "trigger", "clash") or not text:
+                raise ValueError(f"item-combos.json: {item_id}: bad chain {other!r}")
+        for hero_id, rows in record.get("heroes", {}).items():
+            if hero_id not in abilities or any(row[0] not in abilities[hero_id] or not row[1] for row in rows):
+                raise ValueError(f"item-combos.json: {item_id}: unknown hero or ability under {hero_id!r}")
+    return found
 
 
 def attach_ability_upgrades(heroes):
@@ -264,8 +290,13 @@ def render(html, snapshot=None):
             **{k: v for k, v in b.items() if k != "sections"}, "items": [names[key] for key in b["items"]],
             **({"notes": {names[k]: v for k, v in b["notes"].items()}} if b.get("notes") else {}),
         } for b in meta["builds"]]}
-    data = json.dumps({**snapshot, "heroes": heroes, **extra}, ensure_ascii=False).replace("</", r"<\/")
+    main = {k: v for k, v in snapshot.items() if k != "itemCombos"}
+    data = json.dumps({**main, "heroes": heroes, **extra}, ensure_ascii=False).replace("</", r"<\/")
     result, count = DATA_BLOCK.subn(lambda match: match[1] + data + match[2], html)
     if count != 1:
         raise ValueError(f"Expected one game data block in src/index.html, found {count}")
+    combos = json.dumps(snapshot.get("itemCombos", {}), ensure_ascii=False, separators=(",", ":")).replace("</", r"<\/")
+    result, count = COMBOS_BLOCK.subn(lambda match: match[1] + combos + match[2], result)
+    if count != 1:
+        raise ValueError(f"Expected one item combos block in src/index.html, found {count}")
     return result
