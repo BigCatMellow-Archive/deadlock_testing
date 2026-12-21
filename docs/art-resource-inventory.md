@@ -85,6 +85,7 @@ Use genuine concept art as references or editorial illustrations; do not label e
 ### Existing asset pipeline
 
 - [Deadlock API documentation](https://api.deadlock-api.com/docs/): hero assets, versioned asset indices and map metadata. The current app already uses API art hosts.
+- [Deadlock API hero data](https://api.deadlock-api.com/v1/assets/heroes): each hero's official role tags (the three words on the in-game "Introducing <hero>" splash, field `tags`) and accent colour (field `colors.style`), saved to `src/data/hero-tags.json` by `tests/fetch_hero_tags.py`. Text and colour data only, no images. Credit: Valve Corporation; permission basis [SSA 2.D](https://store.steampowered.com/subscriber_agreement/#2).
 - [deadlock-open-assets](https://github.com/0xThiagoAmaral/deadlock-open-assets): existing app source for hero card and item assets; icons and manifests are useful fallbacks, not verified full-body cutouts. Tooling licence does not license game art.
 - [Steam store](https://store.steampowered.com/app/1422450/Deadlock/): official shared art used by the existing runtime loader.
 
