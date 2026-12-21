@@ -3704,6 +3704,11 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 /* Hero gallery on big desktops (owner, 2026-12-21): bigger portraits, about 5-6 across
    instead of a 9-wide wall. Min card width grows with the screen; phones unchanged. */
 @media(min-width:701px){#heroes:not([data-lab-roster="index"]) #heroGrid,#homeHeroes{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(220px,12.5vw,420px)),1fr));gap:clamp(20px,1.3vw,32px)}}
+/* Hero gallery cards in the hero's colour, like the hero pages (owner, 2026-12-21). */
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent{border-color:color-mix(in srgb,var(--hero-accent) 55%,transparent)!important;box-shadow:inset 0 3px 0 var(--hero-accent)}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover{border-color:var(--hero-accent)!important}
+:is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-stage{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hero-accent) 38%,transparent) 0 46%,transparent 47%),repeating-radial-gradient(circle at 50% 42%,transparent 0 22px,rgba(255,255,255,.04) 23px 24px),#141413!important}
+:is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-portrait{background:transparent!important}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
@@ -12602,7 +12607,9 @@ window.CompanionQuickBuyData = {
     const metadata=roster?'<span class="ux-stamps"><span class="ux-stamp '+(rosterInk[fire.toLowerCase()]||'')+'">'+esc(fire)+'</span>'+(range?'<span class="ux-stamp range">'+esc(range)+'</span>':'')+'</span><span class="ux-decoline">'+playstyle.map(v=>'<span>'+esc(v)+'</span>').join('<i aria-hidden="true">◆</i>')+'</span>':'<span class="ux-card-strips">'+strip('weapon-strip',handling)+strip('style-strip',playstyle)+'</span>';
     // Use the original image key and fallback; existing art loader handles all candidates.
     const portrait='<span class="hero-art ux-card-portrait"><span class="art-fallback" aria-hidden="true">'+esc(h.name[0])+'</span><img data-art="'+(roster?'roster:':'')+artKey('hero',h.name)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>';
-    return '<article class="tile ux-hero" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div><div class="ux-hero-actions"><button data-ux-quick="'+esc(h.id)+'" aria-label="Quick view '+esc(h.name)+'">Quick view</button><button data-go="hero/'+esc(h.id)+'/builds" aria-label="Open '+esc(h.name)+'’s Quick Buy">Quick Buy</button></div></article>';
+    // Hero colour ring + edge like the hero pages; no Quick view / Quick Buy buttons, the card opens the hero (owner, 2026-12-21).
+    const accent=/^#[0-9a-f]{6}$/i.test(h.accent||'')?';--hero-accent:'+h.accent:'';
+    return '<article class="tile ux-hero'+(accent?' has-accent':'')+'" data-hero="'+esc(h.id)+'" style="--card-ink:'+cardInk(h.id)+accent+'"><button class="ux-hero-open" data-go="hero/'+esc(h.id)+'" aria-label="Open '+esc(h.name)+' profile"><span class="ux-card-stage">'+portrait+'<span class="ux-card-name">'+heroName(h)+'</span></span>'+metadata+'</button>'+star(h)+'<div class="ux-mix" role="img" title="'+esc('Suggested build mix: '+h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'" aria-label="'+esc(h.ratio.map((n,i)=>cats[i]+' '+n+'%').join(', '))+'">'+h.ratio.map((v,i)=>'<span class="'+colors[i].toLowerCase()+'" style="width:'+v+'%"></span>').join('')+'</div></article>';
   };
   function quick(h,opener){
     modal('quick',h.name,(body,footer)=>{

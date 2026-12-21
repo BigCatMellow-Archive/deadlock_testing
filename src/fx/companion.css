@@ -3165,3 +3165,8 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 /* Hero gallery on big desktops (owner, 2026-12-21): bigger portraits, about 5-6 across
    instead of a 9-wide wall. Min card width grows with the screen; phones unchanged. */
 @media(min-width:701px){#heroes:not([data-lab-roster="index"]) #heroGrid,#homeHeroes{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(220px,12.5vw,420px)),1fr));gap:clamp(20px,1.3vw,32px)}}
+/* Hero gallery cards in the hero's colour, like the hero pages (owner, 2026-12-21). */
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent{border-color:color-mix(in srgb,var(--hero-accent) 55%,transparent)!important;box-shadow:inset 0 3px 0 var(--hero-accent)}
+:is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover{border-color:var(--hero-accent)!important}
+:is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-stage{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hero-accent) 38%,transparent) 0 46%,transparent 47%),repeating-radial-gradient(circle at 50% 42%,transparent 0 22px,rgba(255,255,255,.04) 23px 24px),#141413!important}
+:is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-portrait{background:transparent!important}

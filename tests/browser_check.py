@@ -237,7 +237,7 @@ with sync_playwright() as p:
         # The play-style line uses the same condensed uppercase type as the hero banner.
         deco_style = card.locator(".ux-decoline").evaluate("(e)=>{const s=getComputedStyle(e);return [s.fontFamily,s.textTransform]}")
         assert not deco_style[0].startswith("Georgia") and deco_style[1] == "uppercase", deco_style
-        # Every card in a row has the same height, so Quick view / Builds line up.
+        # Every card in a row has the same height.
         assert page.evaluate("""()=>{const rows={};for(const c of document.querySelectorAll('#heroGrid .ux-hero')){const r=c.getBoundingClientRect();(rows[Math.round(r.top)]??=[]).push(r.height)}return Object.values(rows).every(v=>Math.max(...v)-Math.min(...v)<=1.5)}""")
         assert card.evaluate("(e)=>getComputedStyle(e,'::before').display") == "none"
         assert card.evaluate("(e)=>getComputedStyle(e).borderLeftWidth") == "1px"
@@ -245,9 +245,10 @@ with sync_playwright() as p:
         assert card.locator(".ux-mix [style]").count() == 3
         assert card.locator(".ux-card-portrait img").get_attribute("data-art") == "roster:hero:wraith"
         assert card.locator(".ux-card-name").evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
-        assert card.locator(".ux-hero-actions button").first.evaluate("(e)=>getComputedStyle(e).textTransform") == "uppercase"
+        # No Quick view / Quick Buy buttons on gallery cards (owner, 2026-12-21); the card is in the hero's colour.
+        assert card.locator(".ux-hero-actions").count() == 0
+        assert card.evaluate("(e)=>e.classList.contains('has-accent')")
         assert card.locator(".star").bounding_box()["width"] >= 44
-        assert card.locator(".ux-hero-actions button").first.bounding_box()["height"] >= 44
         columns = page.locator("#heroGrid").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
         assert columns >= (4 if width == 1440 else 2), columns
         # Wraith is a default favorite. Normalize the initial state before testing both transitions.
@@ -297,8 +298,7 @@ with sync_playwright() as p:
         # The hero-colour theme spaces the tabs apart, so measure the span, not the sum.
         span = boxes[3]["x"] + boxes[3]["width"] - boxes[0]["x"]
         assert max(widths) - min(widths) < 1.5 and span > bar["width"] - 8, (widths, bar)
-        page.evaluate("go('heroes')")
-        card.locator('[data-go="hero/wraith/builds"]').click()
+        page.evaluate("go('hero/wraith/builds')")
         page.locator(".mb-root").wait_for()
         assert page.locator("#profile .profile-head .hero-art img").get_attribute("data-art") == "profile:wraith"
         page.evaluate("go('hero/wraith')")
@@ -588,9 +588,6 @@ with sync_playwright() as p:
         page.locator("#filterToggle").click()
         hero_filters.get_by_role("button", name="Reset", exact=True).click()
         hero_filters.get_by_role("button", name="Show "+str(page.evaluate("heroes.length"))+" heroes", exact=True).click()
-        page.locator("#heroGrid [data-ux-quick]").first.click()
-        page.locator("#ux-quick").wait_for(state="visible")
-        page.keyboard.press("Escape")
         page.evaluate("go('items')")
         assert page.locator(".ux-shop-filter").count() == 0
         page.locator("#itemFilterToggle").click()
