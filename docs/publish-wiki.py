@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 from wiki_art import Artwork
 
-REMOTE = "https://github.com/BigCatMellow/deadlock.wiki.git"
+REMOTE = "https://github.com/BigCatMellow-Archive/deadlock_testing.wiki.git"  # Lab only; never target upstream.
 MARKER = "<!-- deadlock-companion: managed gameplay wiki page -->"
 ROOT = Path(__file__).resolve().parent
 PAGE_DIR = ROOT / "wiki"
@@ -131,6 +131,8 @@ def main():
     parser.add_argument("--art-only", action="store_true")
     parser.add_argument("--fundamentals-only", action="store_true")
     args = parser.parse_args()
+    if args.push:
+        parser.error('Wiki publishing is disabled in the testing fork. Use local previews.')
     pages = {p.stem: p.read_text(encoding="utf-8") for p in PAGE_DIR.glob("Gameplay-*.md")}
     assert len(pages) == 67 and "Gameplay-Guide" in pages
     assert sum(n.startswith("Gameplay-Hero-") for n in pages) == 44

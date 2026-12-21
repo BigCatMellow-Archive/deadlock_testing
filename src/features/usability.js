@@ -790,7 +790,9 @@
   const heroTitle=byId('heroCount')?.parentElement;
   if(heroTitle){heroTitle.classList.add('lab-hero-title');byId('heroCount').before(byId('filterToggle'))}
   setRosterView('gallery');
-  // The lab's "Testing lab · Refined edition" label was dropped when the lab merged into the main site.
+  const edition=el('div','lab-edition','Testing lab · Refined edition');
+  byId('nav').querySelector('.ux-sidebar-brand').after(edition);
+  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Refined edition'));
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;

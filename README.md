@@ -1,4 +1,6 @@
-# Deadlock Companion
+# Deadlock Companion — Testing Lab
+
+**Experimental fork, not the production application.** Start at the [lab guide](docs/testing-lab/README.md) and [December 13 design research](docs/design-research/2026-12-13/README.md). Stable upstream: [BigCatMellow/deadlock](https://github.com/BigCatMellow/deadlock). No automatic promotion to production. The inherited app documentation below describes the baseline; check current experiment notes for deviations.
 
 An unofficial, personal companion app for the game **Deadlock**. It's a single web page with no
 install and no account. It covers heroes, items, a Street Brawl draft helper, hero comparison,
@@ -11,6 +13,8 @@ Use the help controls next to build mixes, weapon labels, and other mechanics. N
 follow the [clear-writing standard](docs/clear-writing.md).
 
 ## Use it
+
+**[Open the testing app](https://bigcatmellow-archive.github.io/deadlock_testing/).** GitHub Pages serves `main` from `/(root)`. The source and generated app live together on `main`; rebuild both HTML outputs before publication. This is an experimental preview, not a production release.
 
 - **Easiest:** download `dist/Deadlock_Companion.html` and open it in a browser. It's one
   self-contained file with manifest-verified game images embedded, plus 132 hero-introduction layers (44 heroes × character, background, name logo). Distinct profile artwork retains the existing fallback behavior.

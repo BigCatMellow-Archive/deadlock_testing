@@ -1,8 +1,9 @@
-# deadlock-companion — agent contract
+# deadlock-companion — agent contract (testing fork)
 
-## Testing lab history
+## Testing-fork boundary
 
-The experimental work from `BigCatMellow-Archive/deadlock_testing` (the "lab") was merged into this repository on 2026-12-17. Its records are kept here: [lab guide](docs/testing-lab/README.md), [experiment logs](docs/testing-lab/experiments/README.md), [owner decisions](docs/testing-lab/owner-decisions.md) and [December 13 design research](docs/design-research/2026-12-13/README.md). Existing push and publish approval rules below still apply.
+This is `BigCatMellow-Archive/deadlock_testing`, established at the owner's request on 2026-12-13 as an isolated experimental environment. Start with [the lab guide](docs/testing-lab/README.md) and [research index](docs/design-research/2026-12-13/README.md). Visual and structural alternatives are open for discussion; existing design is evidence, not a mandatory template. The inherited product constraints, rights policy, authority envelope and file ownership below still apply. For owner-requested lab design iterations, work directly on lab `main` and keep the generated application current. No separate experimental branch, PR or approval ceremony is necessary for those requested changes. This does not authorize unrelated pushes, upstream changes, spending, or product-scope changes. Keep experiments and review evidence here. Do not push or merge to upstream or publish its Wiki or site without separate explicit owner approval. The manual Wiki publisher is guarded in this fork. Never use production credentials or automate upstream promotion. Use MAPS_L at the smallest useful depth; if local team files or `maps` are unavailable, use the accessible repository records and report the gap, do not invent approvals.
+
 
 Created 2026-12-07 by duma, at bigboss's request. Separate from Breakpoint.
 
