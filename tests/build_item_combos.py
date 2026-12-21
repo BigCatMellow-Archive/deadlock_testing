@@ -1,10 +1,12 @@
-"""Write src/data/item-combos.json: the short combo notes shown in item Details.
+"""Write src/data/item-combos.json: the combo notes shown in item Details, the Build tab and Abilities.
 
 Source: the item x ability combo research in docs/item-ability-combos/output/combos.json
 (re-run that pipeline after a patch, see its README). This keeps only what Details shows:
 
 * chains: other items this one works with (stat boosts, triggers) and the few that clash.
 * heroes: for each hero, the abilities this item helps most, one plain line each.
+* links (top level): every item pair that works together, with its score, for "Pairs with your build".
+* abilities (top level): for each hero ability, the few items it scales with best ("Scales with").
 
 Usage:
     python tests/build_item_combos.py
@@ -24,6 +26,12 @@ OUT = DATA / "item-combos.json"
 CHAINS_PER_ITEM = 4      # best "works with" items, clashes are always kept
 ABILITIES_PER_HERO = 2   # best abilities per hero for one item
 MIN_PAIR_SCORE = 0.1     # below this the change is too small to mention
+SCALES_PER_ABILITY = 3   # items in an ability's "Scales with" row
+# Items that help almost every ability (Ballistic Enchantment, Frostbite Charm...) would fill every
+# row. Their score is cut by how many abilities they top, so each row says something about that ability.
+COMMON_PENALTY = 0.6
+# One plain word per kind of gain, from the research's own families.
+GAIN = {"Item chain": "", "Clash": "", "Gun": "Gun buff"}
 
 
 def short(text, ability):
@@ -67,6 +75,36 @@ def main():
         for own, other in ((a, b), (b, a)):
             chains[item_id[names[own]]].append((kind == "anti", score, item_id[names[other]], kind, text))
 
+    shop = {i["id"] for i in items if i["tier"] < 5}  # tier 5 is Street Brawl only
+    family = combos["meta"]["family"]
+
+    # "Scales with": best items per ability, common all-rounders discounted.
+    per_ability = defaultdict(list)
+    for ab, it, score, _imbued, lines in combos["pairs"]:
+        if score >= MIN_PAIR_SCORE and item_id.get(names[it]) in shop:
+            per_ability[ab].append((score, it, lines))
+    tops = defaultdict(int)
+    for rows in per_ability.values():
+        for _, it, _ in sorted(rows, key=lambda r: -r[0])[:SCALES_PER_ABILITY]:
+            tops[it] += 1
+    share = {it: n / max(1, len(per_ability)) for it, n in tops.items()}
+    scales = defaultdict(dict)
+    forced = set()  # (item, hero, ability) that Details must also list under "With <hero>"
+    for ab, rows in per_ability.items():
+        ability = abilities[ab]
+        rows.sort(key=lambda r: -r[0] * (1 - COMMON_PENALTY * share.get(r[1], 0)))
+        picked = []
+        for score, it, lines in rows[:SCALES_PER_ABILITY]:
+            line = max(lines, key=lambda l: (l[4], l[3]))
+            word = family.get(line[0], "")
+            picked.append([item_id[names[it]], GAIN.get(word, word)])
+            forced.add((item_id[names[it]], hero_id[ability["h"]], ability_id[(ability["h"], ability["n"])]))
+        scales[hero_id[ability["h"]]][ability_id[(ability["h"], ability["n"])]] = picked
+
+    # "Pairs with your build": every working pair, both ways, with its score.
+    links = sorted({(min(item_id[names[a]], item_id[names[b]]), max(item_id[names[a]], item_id[names[b]])): round(score, 2)
+                    for a, b, score, kind, _c, _t in combos["chains"] if kind != "anti" and score > 0}.items())
+
     by_hero = defaultdict(lambda: defaultdict(list))
     for ab, it, score, _imbued, lines in combos["pairs"]:
         if score < MIN_PAIR_SCORE:
@@ -95,7 +133,8 @@ def main():
         hero_rows = {}
         for hero, entries in sorted(by_hero.get(key, {}).items()):
             entries.sort(key=lambda e: -e[0])
-            hero_rows[hero] = [[ability, text, behaviour] for _, ability, text, behaviour in entries[:ABILITIES_PER_HERO]]
+            keep = [e for i, e in enumerate(entries) if i < ABILITIES_PER_HERO or (key, hero, e[1]) in forced]
+            hero_rows[hero] = [[ability, text, behaviour] for _, ability, text, behaviour in keep]
         if hero_rows:
             record["heroes"] = hero_rows
         if record:
@@ -105,6 +144,8 @@ def main():
         "source": "docs/item-ability-combos (Deadlock game data via api.deadlock-api.com; stacking rules from deadlock.wiki)",
         "generated": combos["meta"].get("generated", ""),
         "items": out,
+        "links": [[a, b, score] for (a, b), score in links if a in shop and b in shop],
+        "abilities": {hero: dict(sorted(rows.items())) for hero, rows in sorted(scales.items())},
     }
     OUT.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} items, {OUT.stat().st_size:,} bytes")

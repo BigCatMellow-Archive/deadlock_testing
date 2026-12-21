@@ -564,41 +564,44 @@
       // Suggested items are shop cards, like the tiers (owner request 2026-12-15): tap to turn the
       // card over and read what it does, + in the corner adds it. The reason stays in the tooltip.
       const row = node('ul','bp-sug-list');
-      for (const {item,reason} of picks) {
-        const li = node('li','bp-sug-item');
-        const tile = ux.shopTile(item);
-        tile.removeAttribute('data-item-tip');
-        tile.title = reason;
-        tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
-        tile.addEventListener('click',()=>{
-          const show = !tile.classList.contains('is-flipped');
-          for (const other of row.querySelectorAll('.ux-shop-tile.is-flipped')) if (other!==tile) other.classList.remove('is-flipped');
-          if (show && !tile.querySelector('.ux-shop-back')) {
-            const back = node('span','ux-shop-back');
-            const fx = node('span','ux-shop-effect',item.effect||'');
-            if (fx.textContent.length>56) fx.classList.add('is-long');
-            back.append(fx);
-            if (item.tier<5) back.append(node('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
-            tile.querySelector('.ux-shop-mat').append(back);
-          }
-          tile.classList.toggle('is-flipped',show);
-          tile.setAttribute('aria-pressed',String(show));
-        });
-        const addOne = () => {
-          toggleItem(item.name);
-          connect(item.name,{flip:false});
-          suggestions.querySelector('.bp-sug-add')?.focus();
-        };
-        tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOne(); });
-        const add = node('button','bp-remove bp-sug-add','+');
-        add.type = 'button';
-        add.title = 'Add '+item.name;
-        add.setAttribute('aria-label','Add '+item.name+' to build');
-        add.addEventListener('click',addOne);
-        li.append(tile,add);
-        row.append(li);
-      }
+      for (const {item,reason} of picks) row.append(suggestionCard(item,reason,row,()=>suggestions.querySelector('.bp-sug-add')?.focus()));
       suggestions.append(row);
+    }
+    // One suggestion: a shop card that turns over to show what it does, + in the corner adds it.
+    // Shared by Suggested items and Pairs with your build.
+    function suggestionCard(item, reason, row, refocus) {
+      const li = node('li','bp-sug-item');
+      const tile = ux.shopTile(item);
+      tile.removeAttribute('data-item-tip');
+      tile.title = reason;
+      tile.setAttribute('aria-label',tile.getAttribute('aria-label')+'. '+reason+'. Show what it does');
+      tile.addEventListener('click',()=>{
+        const show = !tile.classList.contains('is-flipped');
+        for (const other of row.querySelectorAll('.ux-shop-tile.is-flipped')) if (other!==tile) other.classList.remove('is-flipped');
+        if (show && !tile.querySelector('.ux-shop-back')) {
+          const back = node('span','ux-shop-back');
+          const fx = node('span','ux-shop-effect',item.effect||'');
+          if (fx.textContent.length>56) fx.classList.add('is-long');
+          back.append(fx);
+          if (item.tier<5) back.append(node('span','ux-shop-cost',[800,1600,3200,6400][item.tier-1].toLocaleString()+' souls'));
+          tile.querySelector('.ux-shop-mat').append(back);
+        }
+        tile.classList.toggle('is-flipped',show);
+        tile.setAttribute('aria-pressed',String(show));
+      });
+      const addOne = () => {
+        toggleItem(item.name);
+        connect(item.name,{flip:false});
+        refocus();
+      };
+      tile.addEventListener('contextmenu',e=>{ e.preventDefault(); addOne(); });
+      const add = node('button','bp-remove bp-sug-add','+');
+      add.type = 'button';
+      add.title = 'Add '+item.name;
+      add.setAttribute('aria-label','Add '+item.name+' to build');
+      add.addEventListener('click',addOne);
+      li.append(tile,add);
+      return li;
     }
     function drawShop() {
       for (const button of group.querySelectorAll('button')) {
@@ -831,10 +834,37 @@
         list.append(li);
       }
       order.append(list);
+      drawSynergy();
       sortable(list,box,{announce,commit(next,name,keyboard) {
         changeOrder(next,name+' moved to position '+(next.indexOf(name)+1)+'.');
         if (keyboard) order.querySelector(`[data-bp-name="${CSS.escape(name)}"] .bp-grip`)?.focus();
       }});
+    }
+    // From the item combo research: items that work with what the build has, and pairs that clash.
+    function drawSynergy() {
+      const syn = window.CompanionSynergy;
+      if (!syn) return;
+      // The hosted page loads the combo data after the page; draw once it arrives.
+      if (!syn.ready()) { addEventListener('companion-combos',()=>{ if (order.isConnected) drawOrder(); },{once:true}); return; }
+      const build = saved.order.map(resolve);
+      const box = node('div','bp-synergy');
+      for (const {a,b,text} of syn.clashes(build)) {
+        const warn = node('p','bp-clash');
+        warn.append(node('strong','','Clash: '+a.name+' + '+b.name),document.createTextNode(' '+text));
+        box.append(warn);
+      }
+      const picks = syn.pairs(book.held.map(resolve),3,build);
+      if (picks.length) {
+        box.append(node('h4','qb-title bp-suggested-title','Pairs with your build'));
+        const row = node('ul','bp-sug-list');
+        for (const {item,with:partners} of picks) {
+          const li = suggestionCard(item,'Pairs with '+partners[0].name,row,()=>order.querySelector('.bp-synergy .bp-sug-add')?.focus());
+          li.append(node('small','bp-pair-with','+ '+partners[0].name));
+          row.append(li);
+        }
+        box.append(row);
+      }
+      if (box.childNodes.length) order.append(box);
     }
     function drawLibrary() {
       const builds = savedBuilds(hero.id);

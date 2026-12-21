@@ -94,7 +94,7 @@ def web_page(out):
     combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
     assert combos, "item-combos block missing"
     combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
-    out = out[:combos.start()] + '<script src="item-combos.js" defer></script>' + out[combos.end():]
+    out = out[:combos.start()] + '<script src="item-combos.js" defer onload="window.dispatchEvent(new Event(\'companion-combos\'))"></script>' + out[combos.end():]
     meta = '<meta name="companion-offline-file" content="../Deadlock_Companion.html?offline">'
     out = out.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>' + meta, 1)
     assert meta in out

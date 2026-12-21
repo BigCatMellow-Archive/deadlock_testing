@@ -187,6 +187,7 @@
             ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
             row.append(list);
           }
+          row.dataset.scalesHero=h.id;row.dataset.scalesAbility=ability.id;scalesRow(row);
           cards.append(row);
         });
       }
@@ -197,5 +198,23 @@
     }
     artRefresh();
   }
+  // "Scales with": the shop items this ability gets most from (item combo research, item-synergy.js),
+  // as small item chips with one word for the gain. Tapping one opens its Details, which says how.
+  function scalesRow(card){
+    if(card.querySelector('.proto-ability-scales'))return;
+    const picks=window.CompanionSynergy?.scales(card.dataset.scalesHero,card.dataset.scalesAbility)||[];
+    if(!picks.length)return;
+    const box=make('div','proto-ability-scales');box.append(make('h4','ab-scales-title','Scales with'));
+    const list=make('ul','ab-scales-list');
+    for(const {item,gain} of picks){
+      const li=make('li'),b=make('button','ab-scale');b.type='button';b.dataset.color=item.color;
+      b.setAttribute('aria-label',item.name+(gain?', '+gain:'')+'. Show item details');
+      b.innerHTML=itemArt(item);b.append(make('span','ab-scale-name',item.name));if(gain)b.append(make('small','ab-scale-gain',gain));
+      b.onclick=()=>openItem(item.name);li.append(b);list.append(li);
+    }
+    box.append(list);card.append(box);artRefresh();
+  }
+  // The hosted page loads the combo data after first paint.
+  addEventListener('companion-combos',()=>document.querySelectorAll('[data-scales-ability]').forEach(scalesRow));
   if(profile){new MutationObserver(enhance).observe(profile,{childList:true});enhance()}
 })();

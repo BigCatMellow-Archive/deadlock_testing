@@ -166,7 +166,8 @@ def load_item_combos(item_ids, heroes):
     path = SOURCE / "item-combos.json"
     if not path.exists():
         return None
-    found = json.loads(path.read_text(encoding="utf-8")).get("items", {})
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    found = snapshot.get("items", {})
     abilities = {hero["id"]: {a["id"] for a in hero["abilities"]} for hero in heroes}
     unknown = sorted(set(found) - item_ids)
     if unknown:
@@ -178,7 +179,16 @@ def load_item_combos(item_ids, heroes):
         for hero_id, rows in record.get("heroes", {}).items():
             if hero_id not in abilities or any(row[0] not in abilities[hero_id] or not row[1] for row in rows):
                 raise ValueError(f"item-combos.json: {item_id}: unknown hero or ability under {hero_id!r}")
-    return found
+    links = snapshot.get("links", [])
+    for a, b, score in links:
+        if a not in item_ids or b not in item_ids or not isinstance(score, (int, float)):
+            raise ValueError(f"item-combos.json: bad link {a!r} {b!r}")
+    scales = snapshot.get("abilities", {})
+    for hero_id, rows in scales.items():
+        for ability_id, picks in rows.items():
+            if hero_id not in abilities or ability_id not in abilities[hero_id] or any(p[0] not in item_ids for p in picks):
+                raise ValueError(f"item-combos.json: abilities: bad entry {hero_id}/{ability_id}")
+    return {"items": found, "links": links, "abilities": scales}
 
 
 def attach_ability_upgrades(heroes):
