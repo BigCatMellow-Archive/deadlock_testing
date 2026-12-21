@@ -50,7 +50,7 @@
       discs.append(d);
     });
     copy.append(discs);
-    // Desktop: the ink stamps sit under the ability discs (owner, 2026-12-21). Phone keeps them under the art.
+    // The ink stamps sit under the ability discs on every screen size (owner, 2026-12-21).
     const inkRow = el('div', 'hp-stamps hp-stamps-copy'); inkRow.setAttribute('aria-hidden', 'true');
     head?.querySelectorAll('.proto-stamp').forEach(s => inkRow.append(s.cloneNode(true)));
     copy.append(inkRow);

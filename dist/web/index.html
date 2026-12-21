@@ -4121,7 +4121,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-actions .hp-alt{background:#4a4843;color:#e9dfcb;box-shadow:0 3px 0 #000}
 /* Ink stamps (the banner's .proto-stamp) sit under the character, centred on the art. */
 .hp-stamps{position:absolute;z-index:3;right:calc(-2% + 29%);bottom:5%;transform:translateX(50%);display:flex;gap:10px;white-space:nowrap}
-/* Desktop: stamps in the left column under the discs; the art copy is for phones only. */
+/* Stamps sit in the left column under the discs on every screen size. */
 .hp-stamps:not(.hp-stamps-copy){display:none}
 .hp-copy .hp-stamps-copy{position:static;transform:none;justify-content:center;margin-top:2px}
 #profile .hp-stamps .proto-stamp{font-size:1.05rem;padding:8px 12px 7px;box-shadow:inset 0 0 0 1.5px #202327,inset 0 0 0 2.5px var(--ink),0 4px 14px #000a}
@@ -4155,8 +4155,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-name-text{font:900 clamp(3rem,6vw,5.5rem)/1 var(--game-head);color:#f2ede2;text-transform:uppercase}
 .hp-mark{display:block;max-height:96px}
   .hp-disc{width:54px;height:54px}
-  .hp-stamps:not(.hp-stamps-copy){display:flex;top:calc(58vh - 22px);bottom:auto;right:50%}
-  .hp-copy .hp-stamps-copy{display:none}
+  /* Phone: same place as desktop, under the ability discs (owner, 2026-12-21). */
   #profile .hp-stamps .proto-stamp{font-size:.8rem;padding:6px 9px 5px}
   .hp-actions{width:100%}.hp-actions button{flex:1}
 }
@@ -15621,7 +15620,7 @@ window.DeadlockHandbookSources={
       discs.append(d);
     });
     copy.append(discs);
-    // Desktop: the ink stamps sit under the ability discs (owner, 2026-12-21). Phone keeps them under the art.
+    // The ink stamps sit under the ability discs on every screen size (owner, 2026-12-21).
     const inkRow = el('div', 'hp-stamps hp-stamps-copy'); inkRow.setAttribute('aria-hidden', 'true');
     head?.querySelectorAll('.proto-stamp').forEach(s => inkRow.append(s.cloneNode(true)));
     copy.append(inkRow);
