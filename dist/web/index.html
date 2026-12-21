@@ -3698,6 +3698,9 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 :is(#profile,#builder) .bp-bundle .bp-sug-item.is-in-build{opacity:.55}
 :is(#profile,#builder) .bp-bundle-gains{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.35}
 :is(#profile,#builder) .bp-bundle-gains li+li{margin-top:3px}
+/* Hero page tabs: bigger labels that grow with the screen (owner, 2026-12-21). */
+#profile > .tabbar button,#profile .tabbar:not(.lab-hero-sticky-tabs) button{font-size:clamp(.9rem,calc(.62rem + 1.25vw),1.5rem);min-height:clamp(46px,calc(30px + 2vw),64px);letter-spacing:.03em}
+@media(max-width:600px){#profile.hero-themed .tabbar:not(.lab-hero-sticky-tabs){gap:6px}#profile .tabbar:not(.lab-hero-sticky-tabs) button{font-size:clamp(.8rem,3.75vw,1rem);letter-spacing:0;padding-inline:2px}}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
