@@ -4151,8 +4151,12 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 @media(max-width:700px),(orientation:portrait){
   /* Phone and portrait screens (owner, 2026-12-21): the poster is one card that fits the screen between the top line
      and the bottom bar. Full-body figure on top takes the space left; name, tags, discs, stamps below. */
-  .hp-poster{margin:-16px -16px 20px;height:calc(100svh - 84px);min-height:470px;max-height:820px;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
-  .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
+  /* Art area: the screen height left after the copy, but never taller than the figure needs at full card
+     width (--fig-ar from hero-poster.js), so wide poses don't leave an empty band above. */
+  .hp-poster{--copy-h:228px;--chrome-h:84px;container-type:inline-size;margin:-16px -16px 20px;height:auto;min-height:0;max-height:none;display:grid;grid-template-rows:auto auto;grid-template-columns:100%;--scene-h:max(260px,min(calc(100svh - var(--chrome-h) - var(--copy-h)),calc(92cqw / var(--fig-ar,.62) + 24px)))}
+  .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{height:var(--scene-h)!important;min-height:0}
+  .hp-poster .hp-scene{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%}
+  .hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
   .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
   .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}
   .hp-poster .hp-copy{position:relative;grid-row:2;grid-column:1;left:auto;top:auto;transform:none;width:auto;padding:4px 14px 16px;gap:9px}
@@ -4167,7 +4171,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 }
 /* Portrait desktop or tablet (owner, 2026-12-21): same stacked card, no bottom bar, larger type. */
 @media(min-width:701px) and (orientation:portrait){
-  .hp-poster{margin:-32px -40px 26px;height:calc(100svh - 24px);max-height:1500px}
+  .hp-poster{--copy-h:330px;--chrome-h:24px;margin:-32px -40px 26px}
   .hp-poster .hp-art.is-full{padding-top:28px}
   .hp-poster .hp-copy{padding:8px 24px 30px;gap:14px}
   .hp-intro{font-size:.9rem}
@@ -15649,6 +15653,8 @@ window.DeadlockHandbookSources={
       const tryFull = i => {
         if (i >= full.length) { art.classList.remove('is-full'); if (a.figure) art.replaceChildren(img('', a.figure)); return; }
         const f = img('', full[i]); f.addEventListener('error', () => tryFull(i + 1), { once: true });
+        // The figure's shape lets the stacked (portrait) card size its art area to fit, with no empty band above.
+        f.addEventListener('load', () => { if (f.naturalWidth && f.naturalHeight) poster.style.setProperty('--fig-ar', (f.naturalWidth / f.naturalHeight).toFixed(3)); }, { once: true });
         art.classList.add('is-full'); art.replaceChildren(f);
       };
       tryFull(0);

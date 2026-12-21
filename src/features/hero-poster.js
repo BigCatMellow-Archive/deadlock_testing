@@ -63,6 +63,8 @@
       const tryFull = i => {
         if (i >= full.length) { art.classList.remove('is-full'); if (a.figure) art.replaceChildren(img('', a.figure)); return; }
         const f = img('', full[i]); f.addEventListener('error', () => tryFull(i + 1), { once: true });
+        // The figure's shape lets the stacked (portrait) card size its art area to fit, with no empty band above.
+        f.addEventListener('load', () => { if (f.naturalWidth && f.naturalHeight) poster.style.setProperty('--fig-ar', (f.naturalWidth / f.naturalHeight).toFixed(3)); }, { once: true });
         art.classList.add('is-full'); art.replaceChildren(f);
       };
       tryFull(0);
