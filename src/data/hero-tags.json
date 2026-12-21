@@ -1,0 +1,358 @@
+{
+ "source": "https://api.deadlock-api.com/v1/assets/heroes",
+ "fetchedOn": "2026-12-20",
+ "heroes": {
+  "abrams": {
+   "tags": [
+    "Tank",
+    "Brawler",
+    "Bull-Headed"
+   ],
+   "color": "#2092ae"
+  },
+  "apollo": {
+   "tags": [
+    "Finesse",
+    "Mobility",
+    "A Cut Above"
+   ],
+   "color": "#ff3333"
+  },
+  "baba": {
+   "tags": [
+    "Cackling",
+    "Beady",
+    "Hexing"
+   ],
+   "color": "#46689b"
+  },
+  "bebop": {
+   "tags": [
+    "Hook",
+    "Bomb",
+    "Punch"
+   ],
+   "color": "#9f4734"
+  },
+  "billy": {
+   "tags": [
+    "Punk",
+    "Chaotic",
+    "G.O.A.T."
+   ],
+   "color": "#a43c87"
+  },
+  "calico": {
+   "tags": [
+    "Tricksy",
+    "Slippery",
+    "Burst Damage"
+   ],
+   "color": "#620fd6"
+  },
+  "celeste": {
+   "tags": [
+    "Performer",
+    "Disruptive",
+    "Dazzling"
+   ],
+   "color": "#983952"
+  },
+  "deadman-danny": {
+   "tags": [
+    "Reckless",
+    "High-flying",
+    "Explosive"
+   ],
+   "color": "#983952"
+  },
+  "drifter": {
+   "tags": [
+    "Stalker",
+    "Bloodthirsty",
+    "Cruel"
+   ],
+   "color": "#a43c87"
+  },
+  "dynamo": {
+   "tags": [
+    "Teamplay",
+    "Initiator",
+    "Clutch"
+   ],
+   "color": "#cfb945"
+  },
+  "graves": {
+   "tags": [
+    "Morbid",
+    "Area Denial",
+    "Necromancer"
+   ],
+   "color": "#983952"
+  },
+  "grey-talon": {
+   "tags": [
+    "Precision",
+    "Hunter",
+    "Area Denial"
+   ],
+   "color": "#5eb083"
+  },
+  "haze": {
+   "tags": [
+    "Assassin",
+    "Stealthy",
+    "Lethal"
+   ],
+   "color": "#ac6133"
+  },
+  "holliday": {
+   "tags": [
+    "Crackshot",
+    "Explosive",
+    "Apprehender"
+   ],
+   "color": "#8e4c31"
+  },
+  "infernus": {
+   "tags": [
+    "Arsonist",
+    "Explosive",
+    "Burn Rubber"
+   ],
+   "color": "#ff462d"
+  },
+  "ivy": {
+   "tags": [
+    "Team-up",
+    "Disruptor",
+    "Rock Solid"
+   ],
+   "color": "#b373d9"
+  },
+  "kelvin": {
+   "tags": [
+    "Protector",
+    "Explorer",
+    "Ice Cold"
+   ],
+   "color": "#74abbc"
+  },
+  "lady-geist": {
+   "tags": [
+    "Lifesteal",
+    "Self Damage",
+    "Fatale"
+   ],
+   "color": "#098959"
+  },
+  "lash": {
+   "tags": [
+    "Initiator",
+    "High-Flying",
+    "Arrogant"
+   ],
+   "color": "#424b56"
+  },
+  "mcginnis": {
+   "tags": [
+    "Inventor",
+    "Support",
+    "Disruption"
+   ],
+   "color": "#46689b"
+  },
+  "mina": {
+   "tags": [
+    "Harasser",
+    "Nimble",
+    "Vexing"
+   ],
+   "color": "#983952"
+  },
+  "mirage": {
+   "tags": [
+    "Bodyguard",
+    "Traveller",
+    "Focused"
+   ],
+   "color": "#84673c"
+  },
+  "mo-krill": {
+   "tags": [
+    "Tag-Team",
+    "Initiator",
+    "Burrower"
+   ],
+   "color": "#684b85"
+  },
+  "nurse-harrow": {
+   "tags": [
+    "Strict",
+    "Terrifying",
+    "Savior"
+   ],
+   "color": "#9ccdec"
+  },
+  "paige": {
+   "tags": [
+    "Helpful",
+    "Protector",
+    "Booksmart"
+   ],
+   "color": "#9ccdec"
+  },
+  "paradox": {
+   "tags": [
+    "Calculated",
+    "Disruptor",
+    "Tactician"
+   ],
+   "color": "#983952"
+  },
+  "pocket": {
+   "tags": [
+    "Trickster",
+    "Burst Damage",
+    "Frogs"
+   ],
+   "color": "#545f95"
+  },
+  "rat-king": {
+   "tags": [
+    "Scrappy",
+    "Regal",
+    "Tenacious"
+   ],
+   "color": "#684b85"
+  },
+  "rem": {
+   "tags": [
+    "Helpful",
+    "Tiny",
+    "zZzzZ"
+   ],
+   "color": "#983952"
+  },
+  "seven": {
+   "tags": [
+    "High Voltage",
+    "Merciless",
+    "Area Denial"
+   ],
+   "color": "#ed953c"
+  },
+  "shiv": {
+   "tags": [
+    "Rage",
+    "Bleed",
+    "Repeat"
+   ],
+   "color": "#a43c87"
+  },
+  "silver": {
+   "tags": [
+    "Feral",
+    "Hot Mess",
+    "Transformation"
+   ],
+   "color": "#9ccdec"
+  },
+  "sinclair": {
+   "tags": [
+    "Trickster",
+    "Copycat",
+    "Versatile"
+   ],
+   "color": "#ed953c"
+  },
+  "solomon": {
+   "tags": [
+    "Strategist",
+    "Focused",
+    "Checkmate"
+   ],
+   "color": "#9ccdec"
+  },
+  "the-doorman": {
+   "tags": [
+    "Disorienting",
+    "Map Control",
+    "Mind Games"
+   ],
+   "color": "#9ccdec"
+  },
+  "venator": {
+   "tags": [
+    "Devout",
+    "Arms Expert",
+    "Tactical"
+   ],
+   "color": "#556178"
+  },
+  "victor": {
+   "tags": [
+    "You",
+    "Can't",
+    "Kill Me"
+   ],
+   "color": "#556178"
+  },
+  "vindicta": {
+   "tags": [
+    "Sniper",
+    "Soaring",
+    "One Shot Kill"
+   ],
+   "color": "#9ccdec"
+  },
+  "violet": {
+   "tags": [
+    "Ambitious",
+    "Nimble",
+    "Creative"
+   ],
+   "color": "#9ccdec"
+  },
+  "viscous": {
+   "tags": [
+    "Evasive",
+    "Disruptor",
+    "Gooey"
+   ],
+   "color": "#88c363"
+  },
+  "vyper": {
+   "tags": [
+    "Gunner",
+    "Slippery",
+    "Rat-a-Tat"
+   ],
+   "color": "#b373d9"
+  },
+  "warden": {
+   "tags": [
+    "Initiator",
+    "Fearless",
+    "One Man Army"
+   ],
+   "color": "#556178"
+  },
+  "wraith": {
+   "tags": [
+    "Duelist",
+    "Isolator",
+    "Telekinetic"
+   ],
+   "color": "#944d78"
+  },
+  "yamato": {
+   "tags": [
+    "Relentless",
+    "Acrobatics",
+    "Pursuer"
+   ],
+   "color": "#6e9080"
+  }
+ }
+}
