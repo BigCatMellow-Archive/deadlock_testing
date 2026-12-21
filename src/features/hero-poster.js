@@ -62,7 +62,8 @@
     if (fav) { const f = fav.cloneNode(true); f.addEventListener('click', () => { fav.click(); f.textContent = fav.textContent; f.setAttribute('aria-pressed', fav.getAttribute('aria-pressed')); }); f.classList.add('hp-star'); poster.append(f); }
     const fill = a => {
       if (!a) return;
-      if (a.scene) scene.replaceChildren(img('', a.scene));
+      // The game's scene art only covers the right side; a dimmed mirror copy fills the left (owner: background fills the space).
+      if (a.scene) scene.replaceChildren(img('hp-scene-mirror', a.scene), img('', a.scene));
       if (a.figure) art.replaceChildren(img('', a.figure));
       if (a.mark) { name.prepend(img('hp-mark', a.mark)); poster.classList.add('has-mark'); }
       const cfg = window.CompanionHeroIntro?.HEROES?.[String(h.name).toLowerCase().replace(/[^a-z0-9]/g, '')] || {};
