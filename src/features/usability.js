@@ -716,7 +716,9 @@
     const show=on=>{if(on===shown)return;shown=on;bar.classList.toggle('is-on',on);bar.inert=!on;place()};
     // Show as soon as the card starts scrolling off the top (5%), not only when it is fully gone:
     // on big monitors most tabs are too short to scroll the whole card away (owner report 2026-12-17).
-    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show(e.boundingClientRect.top<0&&e.intersectionRatio<0.95&&!prof.hidden)},{threshold:[0,.2,.4,.6,.8,.9,.95,1]});
+    // The hero poster is taller than the screen and already holds the same options, so with it the bar
+    // waits until the poster has almost left the screen (owner report 2026-12-21).
+    const io=new IntersectionObserver(es=>{for(const e of es)if(e.target===watched)show((e.target.classList.contains('hp-poster')?e.boundingClientRect.bottom<120:e.boundingClientRect.top<0&&e.intersectionRatio<0.95)&&!prof.hidden)},{threshold:[0,.02,.05,.1,.15,.2,.4,.6,.8,.9,.95,1]});
     function sync(){
       if(!bar.isConnected)prof.append(bar);
       const h=typeof currentHero!=='undefined'?currentHero:null;if(!h||prof.hidden){show(false);return}
