@@ -23,6 +23,9 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-poster .hp-scene img.hp-scene-mirror{transform:scaleX(-1);filter:brightness(.62) saturate(.9)}
 .hp-poster .hp-art{position:absolute;right:-2%;bottom:0;z-index:2;height:100%;width:58%}
 .hp-poster .hp-art img{width:100%;height:100%;object-fit:contain;object-position:var(--hp-focus,60% 100%);filter:drop-shadow(0 18px 40px #0008)}
+/* Full-body figure: whole hero standing in the right half, feet on the bottom edge. */
+.hp-poster .hp-art.is-full{top:4%;height:96%;width:46%;right:3%}
+.hp-poster .hp-art.is-full img{object-position:50% 100%}
 .hp-poster .hp-copy{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);width:38%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .hp-kicker{display:inline-block;padding:8px 16px 6px;background:#0b0b0a;color:#f2ede2;font:900 clamp(1rem,1.6vw,1.5rem)/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:0 4px 0 #000}
 .hp-intro{color:#cfc8b8;font:800 .85rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:-8px}
@@ -68,6 +71,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
   .hp-poster .hp-scene{position:relative;height:58vh}
   .hp-poster .hp-left,.hp-poster .hp-scene-mirror{display:none}
   .hp-poster .hp-art{top:0;bottom:auto;height:58vh;width:100%;right:0}
+  .hp-poster .hp-art.is-full{top:3vh;height:55vh;width:100%;right:0}
   .hp-poster .hp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:14px 16px 66px;gap:14px}
   .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,#121211)}
   .hp-kicker{font-size:.95rem}

@@ -125,6 +125,20 @@ def pack_weapons(root):
 
 SVG_ACTIVE = r"<script|<foreignObject|\son\w+\s*=|javascript:|(?:xlink:)?href\s*=\s*[\"'](?!#)|@import|url\(\s*['\"]?(?!#)"
 
+def pack_fullbody(root):
+    """Full-body hero figures for the hero page poster (fullbody: keys), hash-verified."""
+    directory = root / "docs/wiki/art/hero-fullbody"
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    packed = {}
+    for asset in manifest["assets"]:
+        path = (root / asset["path"]).resolve()
+        assert path.is_relative_to(directory.resolve()) and path.suffix == ".webp"
+        raw = path.read_bytes()
+        assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
+        assert asset["key"] == "fullbody:" + norm(asset["hero"]) and asset["key"] not in packed
+        packed[asset["key"]] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    return packed
+
 def pack_splash(root):
     """Startup splash layers (splash-bg:, splash-emblem, splash-wordmark) from their web manifest, hash-verified."""
     directory = root / "docs/wiki/art/startup-splash/web"
@@ -198,6 +212,9 @@ def embed(root, html):
     weapons = pack_weapons(root)
     assert not weapons.keys() & packed.keys()
     packed.update(weapons)
+    fullbody = pack_fullbody(root)
+    assert not fullbody.keys() & packed.keys()
+    packed.update(fullbody)
     splash = pack_splash(root)
     assert not splash.keys() & packed.keys()
     packed.update(splash)
@@ -210,6 +227,6 @@ def embed(root, html):
     pattern = r'(<script id="art-embedded" type="application/json">).*?(</script>)'
     result, n = re.subn(pattern, lambda m: m[1] + json.dumps(packed, sort_keys=True, separators=(",", ":")) + m[2], html, flags=re.S)
     assert n == 1
-    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(splash) - len(quick_buy) - len(native_ui)} verified game images and {len(intro)} introduction layers.")
-    print(f"Embedded {len(weapons)} verified weapon illustrations and {len(splash)} startup splash layers.")
+    print(f"Embedded {len(packed) - len(intro) - len(weapons) - len(fullbody) - len(splash) - len(quick_buy) - len(native_ui)} verified game images and {len(intro)} introduction layers.")
+    print(f"Embedded {len(weapons)} verified weapon illustrations, {len(fullbody)} full-body figures and {len(splash)} startup splash layers.")
     return result

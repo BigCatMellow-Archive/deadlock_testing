@@ -57,7 +57,15 @@
       if (!a) return;
       // The game's scene art only covers the right side; a dimmed mirror copy fills the left (owner: background fills the space).
       if (a.scene) scene.replaceChildren(img('hp-scene-mirror', a.scene), img('', a.scene));
-      if (a.figure) art.replaceChildren(img('', a.figure));
+      // Full-body figure (owner, 2026-12-21; reviewed set in docs/wiki/art/hero-fullbody), else the intro cutout.
+      const key = 'fullbody:' + String(h.name).toLowerCase().replace(/[^a-z0-9]/g, '');
+      const full = [...new Set([...(typeof artCandidates === 'function' ? artCandidates(key) : []), '../docs/wiki/art/hero-fullbody/' + h.id + '.webp'])];
+      const tryFull = i => {
+        if (i >= full.length) { art.classList.remove('is-full'); if (a.figure) art.replaceChildren(img('', a.figure)); return; }
+        const f = img('', full[i]); f.addEventListener('error', () => tryFull(i + 1), { once: true });
+        art.classList.add('is-full'); art.replaceChildren(f);
+      };
+      tryFull(0);
       if (a.mark) { name.prepend(img('hp-mark', a.mark)); poster.classList.add('has-mark'); }
       const cfg = window.CompanionHeroIntro?.HEROES?.[String(h.name).toLowerCase().replace(/[^a-z0-9]/g, '')] || {};
       art.style.setProperty('--hp-focus', (cfg.x || '60%') + ' ' + (cfg.y || '100%'));
