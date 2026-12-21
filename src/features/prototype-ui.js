@@ -164,11 +164,17 @@
           artField.prepend(caption);
           header.append(artField,copy);row.replaceChildren(header);
           // What each upgrade tier does, as the game words it (src/data/ability-upgrades.json).
+          // Upgrades and "Scales with" fold away under one toggle per card (owner, 2026-12-21).
+          // All cards open and close together, so cards side by side stay level; remembered.
+          const more=make('details','proto-ability-more');more.open=moreOpen();
+          const sum=make('summary','proto-ability-more-toggle','Upgrades and items');more.append(sum);
+          more.addEventListener('toggle',()=>{if(syncing)return;moreOpen(more.open);syncing=true;document.querySelectorAll('#profile .proto-ability-more').forEach(d=>{d.open=more.open});syncing=false});
           if(ability.upgrades?.length===3){
             const list=make('ol','proto-ability-upgrades');list.setAttribute('aria-label',ability.name+' upgrades');
             ability.upgrades.forEach((text,t)=>{const li=make('li');const tier=make('span','ab-tier','T'+(t+1));li.append(tier,make('span','',text));list.append(li)});
-            row.append(list);
+            more.append(list);
           }
+          row.append(more);
           row.dataset.scalesHero=h.id;row.dataset.scalesAbility=ability.id;scalesRow(row);
           cards.append(row);
         });
@@ -180,6 +186,8 @@
     }
     artRefresh();
   }
+  let syncing=false;const MORE='deadlock-ability-more-open';
+  function moreOpen(v){try{if(v===undefined)return localStorage.getItem(MORE)==='1';localStorage.setItem(MORE,v?'1':'0')}catch(_){return false}}
   // "Scales with": the shop items this ability gets most from (item combo research, item-synergy.js),
   // as small item chips with one word for the gain. Tapping one opens its Details, which says how.
   function scalesRow(card){
@@ -194,7 +202,7 @@
       b.innerHTML=itemArt(item);b.append(make('span','ab-scale-name',item.name));if(gain)b.append(make('small','ab-scale-gain',gain));
       b.onclick=()=>openItem(item.name);li.append(b);list.append(li);
     }
-    box.append(list);card.append(box);artRefresh();
+    box.append(list);(card.querySelector(':scope>.proto-ability-more')||card).append(box);artRefresh();
   }
   // The hosted page loads the combo data after first paint.
   addEventListener('companion-combos',()=>document.querySelectorAll('[data-scales-ability]').forEach(scalesRow));
