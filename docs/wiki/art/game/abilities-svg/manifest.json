@@ -10,9 +10,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_drain.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3949,
-   "sha256": "f6f343ba29648f64cf05280ccff76b3802b0744e18eabd24c821e1519911838d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20862,
+   "sha256": "57ed779ba3616d95980c5d535bf86a4251b471e58e77b491665ff7f66d551554"
   },
   {
    "key": "abilities/abrams/2-shoulder-charge",
@@ -24,9 +24,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_charge.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5275,
-   "sha256": "da2517bdf669c09b6605346afbfbd43ac4fa7f7c31f843ff66716d88383bcdbd"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 25182,
+   "sha256": "0a110aeb6fb7f76cc1ff9ced9b76ef6f4bf169bad730a8eb784c508ef6dbff20"
   },
   {
    "key": "abilities/abrams/3-infernal-resilience",
@@ -38,9 +38,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_beef.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7206,
-   "sha256": "b9440d0fd4cbf6e557983504cca1ede4cb30281d3be54ca25008f68484da62ad"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 36172,
+   "sha256": "95b63289ab32fa8d6c50b4f58e13e4c30a9cb5d8d6b8a06867393836d9962c23"
   },
   {
    "key": "abilities/abrams/4-seismic-impact",
@@ -52,9 +52,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bull_jump.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5964,
-   "sha256": "870e7cc017e0e00107406f8464f1db1462d458df195dc5ccb8e51fd6b51abfdc"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28155,
+   "sha256": "b4c42653fbf2c8174597f670c9f5d22ec8e4e87719bfceb8bbf1f3f627716560"
   },
   {
    "key": "abilities/apollo/1-disengaging-sigil",
@@ -66,9 +66,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_sigil.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6804,
-   "sha256": "91c9a19174a225fbad771f0a7f2c63c26ddc52941df16cc84cdb9b3223401377"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33705,
+   "sha256": "d8954260a46ddf8d685b4d6f96142210ad846efb7ce5f01b1886d6b5d43ef401"
   },
   {
    "key": "abilities/apollo/2-riposte",
@@ -80,9 +80,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_riposte.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7985,
-   "sha256": "e0be81fe6f87645ef321230cfcee0f0a00f7621d65cf40baf60aa215e1f5e5f1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 37650,
+   "sha256": "2341836727e54afe7540fad1605f2e800851bce66cba14fef3d5422c0ad42ff2"
   },
   {
    "key": "abilities/apollo/3-flawless-advance",
@@ -94,9 +94,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_lungingstab.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 13817,
-   "sha256": "cf1a4f187ee257d0611f99bdb8510a6620237da3d8f4340b47d70a84e6591ae4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 58606,
+   "sha256": "2475a8605f2faab836869d45ae0b724f129c4422e7134959a32ae8e69ddf2b63"
   },
   {
    "key": "abilities/apollo/4-itani-lo-sahn",
@@ -108,9 +108,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/fencer/fencer_ult.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3713,
-   "sha256": "15519d378370e4ab9d9ad45a1d12357bc83cd134e24b046db5b2e296fdce1fe4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 18109,
+   "sha256": "4dc72e95eb5d29457432ad07146a3b093368c4a734e1697e077150ef80e8e719"
   },
   {
    "key": "abilities/baba/1-threadsap",
@@ -122,9 +122,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/threadsap.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9504,
-   "sha256": "b737c3809f95e6261237aeb19e5d637a17fdb00199a98ab2a7278ef2c69ced1d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23785,
+   "sha256": "9acaabaf39bb2379f47eeed0e33873afb27f51bb5a9a57523c2ef223fa746f91"
   },
   {
    "key": "abilities/baba/2-granny-long-legs",
@@ -136,9 +136,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/strafing_run.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8068,
-   "sha256": "4d2f3b433a130dbabed906254f65b853fbb49421827e46f32ba5e8b47df40afc"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35530,
+   "sha256": "66c7cbbb57a37c1400726ea81d7ea638af93fb9a29e5fdf8cd53c1755c5f2ca2"
   },
   {
    "key": "abilities/baba/3-baba-s-brew",
@@ -150,9 +150,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/teapot_brew.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4028,
-   "sha256": "d80bcfe8830726d1ef76ff9fda12d6a2210fa258ae06d7999868963e4bee9241"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23320,
+   "sha256": "e7f0c96ea3e74feb3097512d7564eaad4c5dfc06f335921bc08902a05882acb3"
   },
   {
    "key": "abilities/baba/4-feed-the-birds",
@@ -164,9 +164,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/baba/pigeon_launcher.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6873,
-   "sha256": "9196e084d4329e8c6916d1b60b354940b0e13ed10471878b3ec28b88138468ac"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33221,
+   "sha256": "34c9ea9b9a07b4665d69331787cce8544c0c5ea47bbe1ab751c26627e76aa874"
   },
   {
    "key": "abilities/bebop/1-exploding-uppercut",
@@ -178,9 +178,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_uppercut.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5507,
-   "sha256": "19c2a2587797833b4e063895aedce9e3c0e7a3a09f3e2cafa249eeebc0b56a94"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26044,
+   "sha256": "def62969634deb557e627dbd927f22c19f3da99d233102655d140c2b14705576"
   },
   {
    "key": "abilities/bebop/2-sticky-bomb",
@@ -192,9 +192,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_sticky_bomb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3733,
-   "sha256": "5a2470e5f5eaba84353a579c8e70ca93c8d2199272ee9fa5773506c3dd7c3dcb"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 15235,
+   "sha256": "43b50ca64ada62cbbdddabf7f3c67b891450a71fead2d0023ac26c942280da63"
   },
   {
    "key": "abilities/bebop/3-grapple-arm",
@@ -206,9 +206,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hook.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4457,
-   "sha256": "82b73f45a15f99aeea10b50e93361c44d13ba8c2fd0dc74928dd7ccec25bc990"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19442,
+   "sha256": "8b941e16e09cc6326cd69c822a7f560eb1f82f5eca7ab680f88a35618ae422d5"
   },
   {
    "key": "abilities/bebop/4-hyper-beam",
@@ -220,9 +220,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hyper_beam.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6128,
-   "sha256": "845becc34045cf6be61916f07f10c605629fc17dca67b6f9d63ce7effabb55fc"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31648,
+   "sha256": "f434be953ddffcad9eaa369cb2f39f3764b1c980f7061c1aa3605db3c9665d03"
   },
   {
    "key": "abilities/billy/1-bashdown",
@@ -234,9 +234,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_sigilslam.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3129,
-   "sha256": "91ad0d44b39471a02df420a5910a3bf7ec92a532441a1f4c4df18271449819c8"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 15806,
+   "sha256": "007ab9e2987e753d37d5cedbb98ec7382891569ea4e8166611b473638148009b"
   },
   {
    "key": "abilities/billy/2-rising-ram",
@@ -248,9 +248,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_risingram.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4366,
-   "sha256": "b8bddc46ca1c4962bdcd5417451c0e24b01b86f3d6e96b64e8c4fc2dac2611f4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23458,
+   "sha256": "2a94d52a6835c1483ff193659739e42f581667ae8a8de88682e8d16fb540f517"
   },
   {
    "key": "abilities/billy/3-blasted",
@@ -262,9 +262,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_blasted.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5543,
-   "sha256": "b2c206a123f4d05ebb0c6e6345fa1f5ff7213186439adcb0289b2ed625cca12a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23573,
+   "sha256": "7cac6395ddbeea2d1ac17d3b7b8f7cdaaa968c0cf3b39559b56ab7644d8b9855"
   },
   {
    "key": "abilities/billy/4-chain-gang",
@@ -276,9 +276,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/punkgoat/goat_chaingang.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7039,
-   "sha256": "78524912f5912a9dd874b1276274ec061c0ab7d2c3022ae17ce0e7e3971bb42c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 29785,
+   "sha256": "2f14b8be3463c93945ad0a43be5410414187a573a00a6090c9445faeadfe893b"
   },
   {
    "key": "abilities/calico/1-gloom-bombs",
@@ -290,9 +290,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_clustergrenade.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2833,
-   "sha256": "89d6a8d1a28fbc0346d414f08361b627a206c9f877c82ac172e81cc1e59c1796"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12655,
+   "sha256": "94afe33faa8bcc141d4b5d35f8be94d832c98978cd929dc289dfa4bf02b51712"
   },
   {
    "key": "abilities/calico/2-leaping-slash",
@@ -304,9 +304,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_dash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2260,
-   "sha256": "6abf34fb74905bc9c60fde3144538308fe3ae476e002f451596e68a8684fd434"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 9514,
+   "sha256": "47975e95da75877f08fcdbc16faf3bb2c2e4d4e3e994b3547ee37431f90b90cc"
   },
   {
    "key": "abilities/calico/3-ava",
@@ -318,9 +318,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_catform.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3495,
-   "sha256": "9bc34c8fe8197742242ae70b631153823b82c283ed616e7d7e5c082835e6f367"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 13121,
+   "sha256": "a5177a597e88dc3529b7aaaffe285c56b70bcc31641d4bbacca0c02ff269eb0c"
   },
   {
    "key": "abilities/calico/4-return-to-shadows",
@@ -332,9 +332,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nano/nano_shadow_pulse.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8481,
-   "sha256": "1af55b89a34512ef0eba824a74f82c2f2c23ea3312941021f040305b251b7687"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35697,
+   "sha256": "1a2bd00749d581f9a515776342ee5f82084e0b998d2c58ffb1fe5425b6bbca51"
   },
   {
    "key": "abilities/celeste/1-light-eater",
@@ -346,9 +346,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_flare.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6023,
-   "sha256": "dbee354f0ad1962a427ba95a4b69d681bcffd2150dcc27c49f60bff1c0f84f31"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 38696,
+   "sha256": "d7aa502db506ec2cf5b805c98542a5a1eb9f3343de051a52355ae083b00057d1"
   },
   {
    "key": "abilities/celeste/2-dazzling-trick",
@@ -360,9 +360,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_shield.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 15887,
-   "sha256": "3742e046b5e9571d9324658857b321f1e0e421817a718e0affd076d5acd14dfa"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 57036,
+   "sha256": "21a25c5a00141ac1e26831ffc8444923eb5ff2987fca95cbe86016f243588815"
   },
   {
    "key": "abilities/celeste/3-radiant-daggers",
@@ -374,9 +374,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_luminousflux.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 13930,
-   "sha256": "cb5172ca07ba7fa9bad9c1571be6cf02e0c31a822d8b2816ae830962ca60df5b"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 66221,
+   "sha256": "c8355fac591b48f9916957de2a131c313f0283d7c7c73bd5d2e9e21d8ff316c1"
   },
   {
    "key": "abilities/celeste/4-shining-wonder",
@@ -388,9 +388,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/unicorn/unicorn_orb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9891,
-   "sha256": "d4442862bb88239197792582a94f83768a6487273ffafe6c0ec3329e6630c5c4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 58147,
+   "sha256": "e08f16efb4be694efce5a63916cb3a625064b85b90b44327084093631bbeadce"
   },
   {
    "key": "abilities/deadman-danny/1-strix-salvo",
@@ -402,9 +402,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_salvo.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5790,
-   "sha256": "0a16d837defecdccbd08e796b91f7b8602c5aa62494eb71f1a50d5fc0e84eb84"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28657,
+   "sha256": "549f4584fc9ea6efcf8d038ecaad9b4e159aacd1b5c61929703540d10dbf9a67"
   },
   {
    "key": "abilities/deadman-danny/2-chimera-mk1",
@@ -416,9 +416,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_chimera.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5812,
-   "sha256": "c4d2b6ef2d10f02343a813f9e0a0b33ca0905f886bcc76050dff7325d5354d2d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31565,
+   "sha256": "3ee642e0084d0269a1c067a5c2db60bc540131cc4a29f7cdf5bbbdbe9a84cc32"
   },
   {
    "key": "abilities/deadman-danny/3-jettison-fuel",
@@ -430,9 +430,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_thermalmass.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4395,
-   "sha256": "41c732c63f73f03caa876c45481ca173b85e64ceb766f314a8c57554f030fafa"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23270,
+   "sha256": "a0bd1be89a5440e9c1a3bb31a12e1469f88420894a8986ccb158b315ed8c2ef3"
   },
   {
    "key": "abilities/deadman-danny/4-close-the-deal",
@@ -444,9 +444,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/deadpack/deadpack_flight.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5812,
-   "sha256": "52b25cf29df9d75810b8618cda56292bdf30dea56fb44f7f45b3dd3c08243642"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26405,
+   "sha256": "cab1f309ff477225a4e7e7bca5f7fdd821d269ef3b3aedb7386e36308c1df9b3"
   },
   {
    "key": "abilities/drifter/1-rend",
@@ -458,9 +458,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_claw.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8117,
-   "sha256": "61df9fe7275918b26e0e14010b07062bc0ff33501c32793f0f6e0f7f268aa399"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35636,
+   "sha256": "051493a7bac5bf6b89b0dff4faaf7d1158acea9f4b8785c54e43769042a4a347"
   },
   {
    "key": "abilities/drifter/2-stalker-s-mark",
@@ -472,9 +472,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_stalkersmark.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5268,
-   "sha256": "df4d247f5742d4c93cc7418b28ef7ddee0acea212f9de3c29aac215d02518b90"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22588,
+   "sha256": "da14adf46b770b2f9f1652eb50a4f5e8e3c00ee2300e5fdf400330703a9ecc89"
   },
   {
    "key": "abilities/drifter/3-bloodscent",
@@ -486,9 +486,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/drifter_thehunger.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4024,
-   "sha256": "98b32cff30f77309160844c8839a88e9e1e3289ceced9b8b75ceca35f54303a5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21327,
+   "sha256": "2b00d1fe78354ec002b6b6d57366b493b53460ba6b09313e4584f95737be0a92"
   },
   {
    "key": "abilities/drifter/4-eternal-night",
@@ -500,9 +500,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/drifter/darkness.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6557,
-   "sha256": "8ad970c507d9a3474ed66c079abf52a0b26e04470805f8b79ab96cf206fee17f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 29352,
+   "sha256": "37f3adc535926d384c48288f136e781254dd501d34d3ff38207c4dc4b39f6360"
   },
   {
    "key": "abilities/dynamo/1-kinetic-pulse",
@@ -514,9 +514,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_stomp.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7987,
-   "sha256": "ab437ad4918ed5d1cdb156a46955261723ffb09e7d4c6aabe66a338d04d1f95f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35148,
+   "sha256": "16f20f8612ee7c1e15300790977ca789aa3c5940aafc4718c77b52c0ff72c622"
   },
   {
    "key": "abilities/dynamo/2-quantum-entanglement",
@@ -528,9 +528,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_quantum.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7809,
-   "sha256": "c275fc38452ebef288cbbb54005543a13491891a16c14bd9a0ef13d1aef7d161"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 41588,
+   "sha256": "025df2ab2746cc8239e6fbaff58a8e44d45770645eea2a3f611167aa8229ef0b"
   },
   {
    "key": "abilities/dynamo/3-rejuvenating-aurora",
@@ -542,9 +542,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_pork_bun.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4366,
-   "sha256": "7e0a5fc293aa081179bbccbf600b898d13f05cf3a4110adad49609457f7fd534"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21399,
+   "sha256": "9cbb2d17a5e2bad7edc8759f07e887b578484de48e01c79ed4e1eceb5b86cbc3"
   },
   {
    "key": "abilities/dynamo/4-singularity",
@@ -556,9 +556,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/sumo/sumo_vacuum.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 11982,
-   "sha256": "e38564f071694bc364e4a0f2ce211bba48f1129b321fd6621796aeebb0535b82"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 59101,
+   "sha256": "aa6ca1eb6a10fffec0fe71ac252a51116efdc667b6077a186f3ad4e357f811b2"
   },
   {
    "key": "abilities/graves/1-jar-of-dead",
@@ -570,9 +570,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_skull.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5414,
-   "sha256": "115d7e5656a6df160685b0976c8121736ece54ecc7288aced4b3dbf3e8229023"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28145,
+   "sha256": "09b5df636f2c803b5acafdaa9f6b0465cb0b293c41a2ebaff9c7cf290837115b"
   },
   {
    "key": "abilities/graves/2-grasping-hands",
@@ -584,9 +584,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_hands.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9404,
-   "sha256": "f2082017858f853a4cd9869633131b0cea1a612bffec321439521de09fb9cf39"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 44931,
+   "sha256": "cb56ccbb62645d130f0b4f964f081db694704db67d32a50e948ed088076e2612"
   },
   {
    "key": "abilities/graves/3-essence-theft",
@@ -598,9 +598,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_siphon.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7767,
-   "sha256": "e88ed04d50dfc1629297ebd8752b5f3ea5abdd379f49ddd32ab26a421056af8c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 39413,
+   "sha256": "d356514b249dcd36e6cb2a32659d8134ae3bffeea26caccf297ad23e61829105"
   },
   {
    "key": "abilities/graves/4-borrowed-decree",
@@ -612,9 +612,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/necro/necro_gravestone.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 11005,
-   "sha256": "15d543ddcd2bde2ab2a6ae5fd8744306b32c4adef96a5f8a1565be839b1da46f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 53300,
+   "sha256": "bc88f82397dd6492762b8536626b85dc6c0b5bbde1d593035937cfc0bbf78e91"
   },
   {
    "key": "abilities/grey-talon/1-charged-shot",
@@ -626,9 +626,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_charged_shot.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6566,
-   "sha256": "d0c33b75d569eb46669c6f01d19b1e47239be50f7b3cda18a256e09c68285ec4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33027,
+   "sha256": "8d011b74fa63382bcc59bbeeb34f51d575e668491a5770b2f148bcdbfaccc2a0"
   },
   {
    "key": "abilities/grey-talon/2-rain-of-arrows",
@@ -640,9 +640,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_power_jump.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6893,
-   "sha256": "0cceb320ff0ee4169bedef9328d220b738481255cc59ecc0a2e4c0a26dc54d1f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 32856,
+   "sha256": "5b49d28e638ff12549056218adda6b7bfbab2529e078af11abadee33662a2f4e"
   },
   {
    "key": "abilities/grey-talon/3-spirit-snare",
@@ -654,9 +654,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/imobolize_trap.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3651,
-   "sha256": "30255847953690affda081372460433d7a56dea4726895b67848aea832529118"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19760,
+   "sha256": "1acc349712a6df7536ae11f6a6bcc4ce8fc9e2a12fb3730df6733271117e0748"
   },
   {
    "key": "abilities/grey-talon/4-guided-owl",
@@ -668,9 +668,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/archer/archer_guided_arrow.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8363,
-   "sha256": "971a32a056b6f770d22e53e734841a8f5db994c21b66058fc60ceeff0be6cf59"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 42695,
+   "sha256": "9ee69fb2f5d31402bbe71c0bddb6cd63e142bb89be8ee7855d16ea7e508d1710"
   },
   {
    "key": "abilities/haze/1-sleep-dagger",
@@ -682,9 +682,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_sleep_dagger.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2744,
-   "sha256": "ae29ed5dc351529bceaf3b7757897752e218a5f1dc2302a76e49d2f9b9d7facb"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12184,
+   "sha256": "94529d4f594b93782302743bcaf27545dfb71a8760da880710993de3e968ec49"
   },
   {
    "key": "abilities/haze/2-smoke-bomb",
@@ -696,9 +696,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_smoke_bomb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5640,
-   "sha256": "419c821f296ac40f3f2472c37bffacaf7af850936f677a1582d9e6c544fa12b7"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 27506,
+   "sha256": "ee40558e66ab25be4830dc84b9674b218ae0df23ec7203de9c55ecfb6341498b"
   },
   {
    "key": "abilities/haze/3-fixation",
@@ -710,9 +710,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_fixation.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3307,
-   "sha256": "0e51a0e3a67502fe7d03862258e9917d72a71f71d4197b57c714d1eb1e68a0a5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 14476,
+   "sha256": "5ac9c11fac12e58d3d4775322a94cddebf7304f81f237cf513352f2a4348b621"
   },
   {
    "key": "abilities/haze/4-bullet-dance",
@@ -724,9 +724,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/haze/haze_bullet_flurry.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8019,
-   "sha256": "3c5825b5eabb9ca5a0398882b6415e7f069d86e45e9746a81945bdc2167ff77d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 38267,
+   "sha256": "28a97dca4846d34827d30c6c3ca5a30f6c04ac1099557385b796988996b35750"
   },
   {
    "key": "abilities/holliday/1-powder-keg",
@@ -738,9 +738,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_powder_keg.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5280,
-   "sha256": "fa4045088689c121b7345534ddf182403494fa4c37acb1864be307bc700b570f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 25658,
+   "sha256": "af013e9120355defe4780715b617d4dc7b559fa7d9e5125b8607818624cdf928"
   },
   {
    "key": "abilities/holliday/2-bounce-pad",
@@ -752,9 +752,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_bounce_pad.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7081,
-   "sha256": "4df314f290585aaa0432c4803739b87ff7c2483e5413d2b82ab2215b4bcd3833"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 34519,
+   "sha256": "c1edc30c4bb7e8c210735fd3d034a7243671167ba0cdc056fa3af7dc499fd142"
   },
   {
    "key": "abilities/holliday/3-crackshot",
@@ -766,9 +766,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_crackshot.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3494,
-   "sha256": "cc0abacb82a58e1c8a9b9673d778e8b12983e4748fa819e8f3bafdf7c6141716"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 18244,
+   "sha256": "8a5ae77e85889ad2bb4f40ad86fd9ba604d7b3a071e490033d178161a412edff"
   },
   {
    "key": "abilities/holliday/4-spirit-lasso",
@@ -780,9 +780,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/astro/holliday_spirit_lasso.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9121,
-   "sha256": "97171f9024ecc5fba9e7d240caa68719719fb91b136d32c9feff353e24c7bd1c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 41594,
+   "sha256": "a43b0f90eed0f2d50f9432f0b29307fb9d0c9945deefd5164e6549e525b806cb"
   },
   {
    "key": "abilities/infernus/1-napalm",
@@ -794,9 +794,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_molotov.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5827,
-   "sha256": "b9d1eb4a8f9eb0c40be36933abb082aa9111f1c57d648da76125da5e36fe021f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23881,
+   "sha256": "724b6760790c27de5e2a7170ff4c2dbd1e5a07af5750bb3155a7a1ce19d17d29"
   },
   {
    "key": "abilities/infernus/2-flame-dash",
@@ -808,9 +808,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_dash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5869,
-   "sha256": "57a8b6f7a71e52cea8af58b9e4bb2a063dbf6a6c590beb4548c54c6a2c38f061"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28957,
+   "sha256": "b1347cd634b8660722d0120749fb340f185a7c22d3cf9574133d7d59550c665f"
   },
   {
    "key": "abilities/infernus/3-afterburn",
@@ -822,9 +822,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_deflect.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3511,
-   "sha256": "87e602c932c06a837a3c3ef6590369d47f5c8dc22adf07cc28980bccd85ea832"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 17805,
+   "sha256": "32d95c6c4493501de419234c54992d004932ecf94b45317cf1ee589bfd9dca97"
   },
   {
    "key": "abilities/infernus/4-concussive-combustion",
@@ -836,9 +836,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/inferno_bomb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7193,
-   "sha256": "0ee3ae3712c2484c094d3c7d0ac465c5c884a6b0ea185597ad4437d14e36a931"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 32351,
+   "sha256": "7e29b3c883b518ec80c04b10967c60431cdf8fe35e43cdfad50738d800196d1b"
   },
   {
    "key": "abilities/ivy/1-entangling-thorns",
@@ -850,9 +850,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_storm_flask.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9445,
-   "sha256": "fa5928d9351c31e6bd380c0897ac2a5db0e5932b6d5d8d3d1d24c0f6bbd0e992"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 48771,
+   "sha256": "9830e046c47ffe9110bd70e8fcffe71904eee46b3be955b9bf41f867f7623cc0"
   },
   {
    "key": "abilities/ivy/2-kudzu-connection",
@@ -864,9 +864,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_tether.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4747,
-   "sha256": "add9cd2be67005cfda1c4a93ade8ede878654324e20a2d789d6bf742c5d889ba"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21901,
+   "sha256": "12e785c64504d165f29e67236f39251d0787229d68dcb2dae98b48d26f9516fa"
   },
   {
    "key": "abilities/ivy/3-stone-form",
@@ -878,9 +878,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_stone_form.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6088,
-   "sha256": "54cc2d71785bdc81937f7812c5f05348dce20e5bf4caccf7622668c75d4e1c81"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 29749,
+   "sha256": "ece0066d98bdc0d57c211979ee23376d7176d8ae4fa1098dd9c285eb36963044"
   },
   {
    "key": "abilities/ivy/4-air-drop",
@@ -892,9 +892,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/tengu/tengu_lightning_crash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6809,
-   "sha256": "3929ea3e708b660d7e320f36facbecd8cf63ffc389816ff9bf04b666b03431a3"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 34476,
+   "sha256": "3bf2622fb72408a385d31b25a658bf4c2ea7cc1e612168bd4a589037b7218b4f"
   },
   {
    "key": "abilities/kelvin/1-frost-grenade",
@@ -906,9 +906,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/freezing_grenade.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7229,
-   "sha256": "244b2dd916dd96383fcb2959ef21f581142bd53ac30cbb89eed2a0329a6e56d1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 34363,
+   "sha256": "3b833e3e96dca359499e01a569c958bfe77510371d570949ec9e45cc9aab4ac4"
   },
   {
    "key": "abilities/kelvin/2-ice-path",
@@ -920,9 +920,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_path.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8162,
-   "sha256": "e7594aeb1effddebf373c48e1ba797462a3cee7e0f34652bd0c20a43493746e5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 36893,
+   "sha256": "30b70d3469bd2c1996dc2804cdde89f4f7cd4b818d709a5c85499219d7bc2dc5"
   },
   {
    "key": "abilities/kelvin/3-arctic-beam",
@@ -934,9 +934,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/ice_beam.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6836,
-   "sha256": "4040eb94c68a1bd2c7d7ecb0d3028d552f980c724ac1fc49c77b4e1251656aa5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 30943,
+   "sha256": "ef957042ec2a63a505034d30186f37826c50f5a86fd092ceb88a20e91227ec4c"
   },
   {
    "key": "abilities/kelvin/4-frozen-shelter",
@@ -948,9 +948,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/kelvin/frozen_shelter.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8900,
-   "sha256": "7152b18177a6a829426941157ff875a95a4ae209e72b56b348d95459a098c6b2"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 71337,
+   "sha256": "15ebd9e7f07054f9e37c3fdcc3659eb38bd802b12bfffc0ffc612fffb9bcde2a"
   },
   {
    "key": "abilities/lady-geist/1-essence-bomb",
@@ -962,9 +962,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/blood_bomb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4382,
-   "sha256": "d0ef30e81ac4a3fc987888596600d359f66d26e839acfcbd93109308eec5ae71"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22739,
+   "sha256": "6d13d13e13cb6a90394cca4cef71e3cbc4fa12685b7f7aa8692513a5dcd57ed8"
   },
   {
    "key": "abilities/lady-geist/2-life-drain",
@@ -976,9 +976,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/life_drain.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 1871,
-   "sha256": "4f1b76e2a4878d7f6554c5d5571ea151a26add0ac7d2fb5a83275e7b8e80754a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 8962,
+   "sha256": "a01538dfba765eb6edbbae7e8489b8400cfad897911b3e1b78be9bd981530966"
   },
   {
    "key": "abilities/lady-geist/3-malice",
@@ -990,9 +990,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/geist_dagger.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3849,
-   "sha256": "ef3e3f617f28513964389bf213fe8219d59dfd8820f0d73bfd584121e335d361"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 16364,
+   "sha256": "bf54b4cfeb063fb721e1ae61978210ec189bb68d56b2e63ab687860a37a0ae2e"
   },
   {
    "key": "abilities/lady-geist/4-soul-exchange",
@@ -1004,9 +1004,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/spectre/blood_exchange.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5209,
-   "sha256": "2a77398262ea35a48e01fdb0dce99e07aecf3b1dc2c58b4812f394e160fb3479"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24699,
+   "sha256": "a4465b5f91e5b2a060547f8bc64d8dbeff762d17ebf709844c9b5f4782999ff5"
   },
   {
    "key": "abilities/lash/1-ground-strike",
@@ -1018,9 +1018,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_death_slam.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4875,
-   "sha256": "24140c48c56bc8d6b9a0dab2c5c0a272f3c92820b686030cee28928b3cd943b1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22166,
+   "sha256": "d1444102c69b33715218d47587651766927db642d06295a8333fe9db2ea6174f"
   },
   {
    "key": "abilities/lash/2-grapple",
@@ -1032,9 +1032,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_lash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4906,
-   "sha256": "0f2bfa3070753148578177068474b9d58f67d8996af5054677bf3c62eb32a99d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19773,
+   "sha256": "4e8083c305070f1058f0db2c570406a879c608091b6537a69be9a2cfbf519de1"
   },
   {
    "key": "abilities/lash/3-flog",
@@ -1046,9 +1046,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_flog.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5459,
-   "sha256": "0b784c2f02a232d0986da7ae1d27cb466cea0dbc46cdabfce492acaf623cc46e"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22528,
+   "sha256": "4727729764be86690476c819eb3f3c3956884644b17bc690deae21c5b0e5ab59"
   },
   {
    "key": "abilities/lash/4-death-slam",
@@ -1060,9 +1060,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/lash/lash_counter_lash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4543,
-   "sha256": "d19da79783aec48ba8708177de86357f3378ef6d2ef787c23f021486005489e8"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19091,
+   "sha256": "10974ffbcb6bbdf7ea7076b9d5a8711d2895dd7aed4ce48a36ccebbc000f3461"
   },
   {
    "key": "abilities/mcginnis/1-mini-turret",
@@ -1074,9 +1074,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_turret.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2402,
-   "sha256": "fad9265817a974490aa974807f7a67444edeeaccfb90c65924d4de3278fa0094"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 10191,
+   "sha256": "a6fb507838215aef62bc933b1bf3f1766aef92cad206d4817b7df8dcd9ad4540"
   },
   {
    "key": "abilities/mcginnis/2-medicinal-specter",
@@ -1088,9 +1088,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_resupply.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2320,
-   "sha256": "447d502a6fbfd730d671f8bfd7a7ff33033ee3e3258ed136b0b44fac8198403c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 10270,
+   "sha256": "1797dfb580d812a9487382a415a9bd77700c23f31391ea0ddb9f7bf2f8db82d4"
   },
   {
    "key": "abilities/mcginnis/3-spectral-wall",
@@ -1102,9 +1102,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_fissure_2.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3248,
-   "sha256": "7ece600f4290826589fdecb8853ae28e6441fce66e83420a98527c5d25f71be4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 14104,
+   "sha256": "f0a4504ec7cffbba70b5f5de11b1df160f15b412487dbdf6493ad30753838719"
   },
   {
    "key": "abilities/mcginnis/4-heavy-barrage",
@@ -1116,9 +1116,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/engineer_rockets.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4306,
-   "sha256": "5cdd905e767f43c3b07d6866fe6035ea3b046c81b037cf04097512f20e89d98e"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 17116,
+   "sha256": "cfa74c96a05489cb0e57b3a765aff844d53006d0602c217e939165d92c6a1683"
   },
   {
    "key": "abilities/mina/1-rake",
@@ -1130,9 +1130,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_rake.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4735,
-   "sha256": "1bd0b4fd8ca6fe21221f249d76c1f6d4ce3bc04aae8f036d278b50349fdff8f4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21436,
+   "sha256": "e9e91a88c872c2126db0caf468a86bff2f75a279f7e51714170cf72438f1494a"
   },
   {
    "key": "abilities/mina/2-sanguine-retreat",
@@ -1144,9 +1144,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_sanguine_retreat.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2353,
-   "sha256": "2d95fd71340e699e86ef45bbdea043394ce043bcc581fd2d7477dcad77f294a6"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11234,
+   "sha256": "96bfe5aaf9e3dde4e43747f77cfbec19ad573109a07da02067dc2e54be650a80"
   },
   {
    "key": "abilities/mina/3-love-bites",
@@ -1158,9 +1158,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_love_bites.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4161,
-   "sha256": "394cdc3c56221c6e8dc0e6d996f069cdb5d1041c1bdd1a9be62ac9f0ed5d766f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21008,
+   "sha256": "22ff38b477f5146324d91b8eab2f8cc4b17ed1d51ebed9e526e1402456e91a58"
   },
   {
    "key": "abilities/mina/4-nox-nostra",
@@ -1172,9 +1172,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/vampirebat/vampirebat_nox_nostra.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8596,
-   "sha256": "fef8003669f669773a9dc619fb624cc2cfb13da45f2f8231e4bd916f84fc7cb6"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 41393,
+   "sha256": "40e032a46acae0133413cec28b9aee9e613fee39e2eecc177f54afab22b86b5f"
   },
   {
    "key": "abilities/mirage/1-fire-scarabs",
@@ -1186,9 +1186,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_fire_beetles.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7370,
-   "sha256": "8c5c63de1169f27c56a866e7920aad7524935061ca35822c11aa00ce0001b198"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 39495,
+   "sha256": "13808f4c4dc226c432cb37de8b4818ca757bc8724939a5b99e8688e694377266"
   },
   {
    "key": "abilities/mirage/2-dust-devil",
@@ -1200,9 +1200,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_tornado.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4534,
-   "sha256": "a0d0be31087ef25b68432cbece887c6841f5ff84584dcb0147222c8e331d6f7e"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33556,
+   "sha256": "7da8acbbee6c87864fb168f0b32fb803db7b91f7268494574a802ee878862965"
   },
   {
    "key": "abilities/mirage/3-djinn-s-mark",
@@ -1214,9 +1214,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_sand_phantom.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3972,
-   "sha256": "0f2e6c28bea2b728275ce658b9b8ecb37b002e20260d66d2095608f740a4a9d4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20605,
+   "sha256": "f35d651d0e60e4b21078b6814969a9e6b10106bffdd80b1ea7137ae1efde31d9"
   },
   {
    "key": "abilities/mirage/4-traveler",
@@ -1228,9 +1228,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/mirage/mirage_teleport.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5449,
-   "sha256": "a508e6d0c48a56984dbcf03a093ffa29a1ed57e6841e576af059dc140384519f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24640,
+   "sha256": "f8bafa33e9d1ae576410be3cb1447ab5d2dce90d429fc9791b8bf7b4f695104b"
   },
   {
    "key": "abilities/mo-krill/1-scorn",
@@ -1242,9 +1242,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_regen.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5465,
-   "sha256": "9a59b89ed5123f394b0d6ebac9bd8492ccfcaeb7af4514e0b9408824eab7f585"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26400,
+   "sha256": "a082026ef7b41bacef7b5c4ba20fcfca27f0302d235e6a3a98dd7abd98998c68"
   },
   {
    "key": "abilities/mo-krill/2-burrow",
@@ -1256,9 +1256,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_spin.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7876,
-   "sha256": "8bca8337447f5417c90441c9d9d6799de3478cf47e04f9c3a71c89ea13aca551"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 38249,
+   "sha256": "402d2149de880e9935b41a58a24dabd74900f85c3cdd33d5e066c987eb48f577"
   },
   {
    "key": "abilities/mo-krill/3-sand-blast",
@@ -1270,9 +1270,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_throw_sand.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 10480,
-   "sha256": "d9520050cc38d80160f8d3a6f0bd0ca05d8f371fdaacfbee72f6d7f4cd558bcb"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 48655,
+   "sha256": "34cc46228c383dcfd048179992193a4ffb0aaff19d2c14a0cc3e299eb15910ff"
   },
   {
    "key": "abilities/mo-krill/4-combo",
@@ -1284,9 +1284,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/grappler/grappler_combo.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2489,
-   "sha256": "1aad21f3ecd13a79393e067d1e58c46e0f03166da4a5d27f0562c2ee0c622973"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12550,
+   "sha256": "8e0d5741271990a6829caaf0354d20ea4a4829ecd294eaa6f47695368025d5bf"
   },
   {
    "key": "abilities/nurse-harrow/1-leech-therapy",
@@ -1298,9 +1298,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/leech.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7068,
-   "sha256": "415ec693f8a69591cc96cebed5f4fa61c280ca508d9a82996f83b25f17711d14"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 38117,
+   "sha256": "b237dc5b679b0f826b2b551c4147577ce5d49b789b8c87b4a73b51030f8b66cd"
   },
   {
    "key": "abilities/nurse-harrow/2-wretched-vapors",
@@ -1312,9 +1312,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/nurse_vapors.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9501,
-   "sha256": "142cdb200c19b575f89e77caf009d1403d1cffc800ec2bc6f97c6e9f6676a1ae"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 29680,
+   "sha256": "5586d7fd7be5e3c43ab7bf6f29cbc8f49b31d72fa4baf917fdb0d5fbe28439b0"
   },
   {
    "key": "abilities/nurse-harrow/3-healing-needles",
@@ -1326,9 +1326,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/needle.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8497,
-   "sha256": "84d1673f3550f7206e5761d3f995619bf76116f9b962950637eee776a2759897"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21889,
+   "sha256": "40f78437dd1cdd7f493c7d3902d1e4b8a3f693874c82b09e59e25b5322d8283b"
   },
   {
    "key": "abilities/nurse-harrow/4-lurking-terrors",
@@ -1340,9 +1340,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/nurse/medicine_bag.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6198,
-   "sha256": "1559316084329b2a5bf608a2f3d60e8bcd3e5f35f21aaeef9d5e21cef1ca408c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35237,
+   "sha256": "211fa0545877e05bee704d53ca50d9fff653e26e0b043a790fd23c6c93ba719c"
   },
   {
    "key": "abilities/paige/1-bookwyrm",
@@ -1354,9 +1354,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_dragon.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6975,
-   "sha256": "1abb41a6e127b51306f866badb7b73a63c18327410af5040c33191c233f1e975"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 36350,
+   "sha256": "f357c3690b36839519cc42ee8da4a816da41a46ab849e83b0373bf053ef46277"
   },
   {
    "key": "abilities/paige/2-plot-armor",
@@ -1368,9 +1368,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_defendandfight.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3186,
-   "sha256": "7d20b78a495bd88fcf69d938074dc82407c70abaf24ae50b1e971529ca50953a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 17824,
+   "sha256": "1234c94b08ed9f181e3a3ca9e428f5b07831535d4b086e95ddcfebac1877736f"
   },
   {
    "key": "abilities/paige/3-captivating-read",
@@ -1382,9 +1382,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_blindinglight.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4989,
-   "sha256": "39a2fe629c84b5ecdb28fe62554944c98d904f545fe3e65dfb1d9876791a662c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22381,
+   "sha256": "88b6c376a9e6984d012f1268fc6258cd9e8e104492a5f30df7003e690aa09286"
   },
   {
    "key": "abilities/paige/4-rallying-charge",
@@ -1396,9 +1396,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bookworm/bookworm_charge.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6670,
-   "sha256": "4e5ef4fa1f4b48e1a8c2b9b12c4be211869c58d47aebf772d5be4a331d9a8599"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31037,
+   "sha256": "82452be55ac1c102bfd43e10530771848a715e9433b463041b4748147988931e"
   },
   {
    "key": "abilities/paradox/1-pulse-grenade",
@@ -1410,9 +1410,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_time_bomb.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4064,
-   "sha256": "7f10d9362d5bf05616f7706679bb58f8dd23628c955b8aab5ff1b09891248e1b"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20062,
+   "sha256": "f870140bebb625c5266a1d228d223e06f437d32d60d266f7d2a9887559fda290"
   },
   {
    "key": "abilities/paradox/2-time-wall",
@@ -1424,9 +1424,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_time_wall.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6526,
-   "sha256": "6e91b55e3b55e8bea2326df8c5fb9b20cd2ff74c931648b3c8bb016ab0be003b"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31069,
+   "sha256": "1845c1255f38481b283c23d674f87d0526acf354ee0446a1520b5f9bc74cb98d"
   },
   {
    "key": "abilities/paradox/3-kinetic-carbine",
@@ -1438,9 +1438,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/duo/duo_attack.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3191,
-   "sha256": "deaf35f0ef9c1760922a5dc829bd2ae8508371c37e44eae88eb94dcbd85303bf"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12840,
+   "sha256": "7c2f4158192d03a35b6070c9785166e493d878dadd8bf763c57d32ca61193df5"
   },
   {
    "key": "abilities/paradox/4-paradoxical-swap",
@@ -1452,9 +1452,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chrono/chrono_swap.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6205,
-   "sha256": "d119ae6ec99a5874631c08470fdce2eb97a400164d27283b5ff7fd503538197a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 30266,
+   "sha256": "fe508c089b84e2eed0d9268609481e0685776dc037f4b4f4f3d475fa4b913153"
   },
   {
    "key": "abilities/pocket/1-barrage",
@@ -1466,9 +1466,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_barrage.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4785,
-   "sha256": "001ffb1d7952c912320df9a823367388de779e65ea9ea69952fa36ad7c37a52f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24792,
+   "sha256": "8e966cba37083c24f553463b0aa47edbdd3ffe8e89c0db08355fadbaeb30c6cd"
   },
   {
    "key": "abilities/pocket/2-flying-cloak",
@@ -1480,9 +1480,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_plasma_flux.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8122,
-   "sha256": "82e67329e5c706669568ea8e73739515ab88dcb15596abe063a019a246b4361d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 41732,
+   "sha256": "bb8e4b9fa36be5966266f48688fe70683977e56c36431bfe2ffcc355bea6ccf9"
   },
   {
    "key": "abilities/pocket/3-enchanter-s-satchel",
@@ -1494,9 +1494,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_pulse.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5752,
-   "sha256": "0659cc651ee6bfba8ea5e2c65f280ad7ad4c3668e01f639689f59195a3974108"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28602,
+   "sha256": "e943e9da0bd12ce38f727ede0bf70f5770e18b5e081235f53f2c74ee36603439"
   },
   {
    "key": "abilities/pocket/4-affliction",
@@ -1508,9 +1508,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/synth/synth_affliction.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 10033,
-   "sha256": "0acf3be00f99ed8968a8766e14324b3bb056aac3273bc413acac3d98bff00a66"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 57508,
+   "sha256": "977c95199939f827c6d9b4f56450f845f9e79622dd89d67686a19c230dd4295e"
   },
   {
    "key": "abilities/rat-king/1-scrap-grenade",
@@ -1522,9 +1522,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_grenade.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7262,
-   "sha256": "c13496399b09a76dc5b601bfaab9757197ff10c5d276c7fddc803b03032d2695"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 44688,
+   "sha256": "a0c045850c487f264b73aa30996b9a3b7ffcc16bbc9a41e2c0250f763f48ab4d"
   },
   {
    "key": "abilities/rat-king/2-rat-swarm",
@@ -1536,9 +1536,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_swarm.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6597,
-   "sha256": "0e9d4ab2a6966120ef564addb36eb915d5419d139087b9bba3533afca8a19c2f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31190,
+   "sha256": "023f4a963e21f58b5e2af450e34431e5647273b4545c9898299b13908b1b59eb"
   },
   {
    "key": "abilities/rat-king/3-royal-pestments",
@@ -1550,9 +1550,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_shield.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 9766,
-   "sha256": "b7f68076e1e5c302103877fe197062a86b68436f8187cddc7295971dfe0959c3"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 30865,
+   "sha256": "62d8a89bd5df811807b25e82bea11d62f599d9420600407f8c5e1286aadc97a2"
   },
   {
    "key": "abilities/rat-king/4-rule-ratannia",
@@ -1564,9 +1564,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/ratking/ratking_flag.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5769,
-   "sha256": "455806b795c3febc70785ef751e4bb7a14c15653be18ca6509156eaba5057ee0"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26502,
+   "sha256": "3c9efefd81c67694bee53e21e61cd2e04b5926d078c9b324d98c5c2df24990dc"
   },
   {
    "key": "abilities/rem/1-pillow-toss",
@@ -1578,9 +1578,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_pillow.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 10852,
-   "sha256": "2ea941dc8ff033da5c512f9690cc0e9f667106e757bf6d5c8e0041efcf8d100c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 50015,
+   "sha256": "074e1fa564125978d028803313f9a77fec599e80e004a3e535cd29e8e6a6eb0a"
   },
   {
    "key": "abilities/rem/2-tag-along",
@@ -1592,9 +1592,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_tag_along.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5799,
-   "sha256": "11e30479899c0d1cd21bf65cbb047083e0f1f98434daa15ee82daff500841cc5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 25219,
+   "sha256": "75b436bca7288b19e60b022b495d0c56c5d81150b3012f810bbb0a0e5528a538"
   },
   {
    "key": "abilities/rem/3-lil-helpers",
@@ -1606,9 +1606,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_helpers.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5550,
-   "sha256": "eb96168760606730d527732b3820c29ffee251eff1d7ba1c14db7a0b4a062662"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24292,
+   "sha256": "00fec3920ab2bcbd3ca1821a79a549173cfd0fd494a47422b66d2efd71bc059e"
   },
   {
    "key": "abilities/rem/4-naptime",
@@ -1620,9 +1620,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/familiar/familiar_sleep.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4215,
-   "sha256": "89982fe88f814f9c7e6d9c07625ab126c403fe77a04d59bf3b7ba5fd84f88bd1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 18827,
+   "sha256": "20fd7c344658ab6f70012ab3d73f77d542b00b26e4854012d39d0a3e6e63bd18"
   },
   {
    "key": "abilities/seven/1-lightning-ball",
@@ -1634,9 +1634,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_ball.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6439,
-   "sha256": "b411fc79e8d210036c44851e827bce9c76730476e9e70f3c15cdb4e3688a6a90"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35778,
+   "sha256": "a71f7b28fd129bd229c5fd7b8f5bc0242a22f34849f04598f82e73746c03615d"
   },
   {
    "key": "abilities/seven/2-static-charge",
@@ -1648,9 +1648,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_static.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6318,
-   "sha256": "8aaaf14a136beb2e95a8ae97df3d7923ce78784ee4d46769eda509212b6eb75b"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33252,
+   "sha256": "ffc99bc067d2b9feb5e60acb8789fb0b5382e6ce97790b7621a77c4e9190a8ea"
   },
   {
    "key": "abilities/seven/3-power-surge",
@@ -1662,9 +1662,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_chain.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3769,
-   "sha256": "58b1bcd6bdb50c06f4118b920c55b9cebfe8bd8f8fba1550da0fc0dd128b193c"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20255,
+   "sha256": "af2504c20268c932474a063315e47bdbfa1e923c88266df55150efb78b8c7d3e"
   },
   {
    "key": "abilities/seven/4-storm-cloud",
@@ -1676,9 +1676,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/giga_storm.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5560,
-   "sha256": "82f72131277bd3e94ba4e23b16c9d9edf771e269360f06946c7fd1929b959461"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24544,
+   "sha256": "82e8e63947662609c62e4ce71e368d4eff9af01c349b5b5e5f299c0514889345"
   },
   {
    "key": "abilities/shiv/1-serrated-knives",
@@ -1690,9 +1690,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_toss.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4820,
-   "sha256": "5e158cd33b1989aeb3bb50c7396c91e44b9944157a55c8d98d89f7d867f42b67"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19709,
+   "sha256": "8c4528d0643f90584dc8e9e17012924bee5f8e3b6b0ed9cd3a9e253fcbf84a40"
   },
   {
    "key": "abilities/shiv/2-slice-and-dice",
@@ -1704,9 +1704,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_flash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6735,
-   "sha256": "511d1eab0d67c7850dec34df5b77382b2a411a594eb8b014beca4efb18c6feb9"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 34536,
+   "sha256": "e5ec0406f639716bad67048825b7d6d6de20e7cc1690586976f156632e020be0"
   },
   {
    "key": "abilities/shiv/3-bloodletting",
@@ -1718,9 +1718,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_bloodletting.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2135,
-   "sha256": "54c211a1ebf82b21c49ef3362dc5e22618f490ffcbfc748c3b39b122b28ef1d5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11266,
+   "sha256": "470aea6a778576c52454c0adfa573012ffa3c968ef2c046406cc32e9509e5718"
   },
   {
    "key": "abilities/shiv/4-killing-blow",
@@ -1732,9 +1732,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/shiv/shiv_killing_blow.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3754,
-   "sha256": "2e8ce5b1296442c28d4adacd23c0506461901e809eaf62fa3459d9d8b6b2cdd7"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20004,
+   "sha256": "2120441b5da818d17af3378998b02ebfce83854de3f120f560a324dc4ee8ab2e"
   },
   {
    "key": "abilities/silver/1-slam-fire",
@@ -1746,9 +1746,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_slamfire.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7392,
-   "sha256": "9752b535603261ae97ee7f16a77691e43036fe1632786d1b06b78e63f37a7890"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35798,
+   "sha256": "00cdd8e6836efa72ad5cc9a99cf545339a1cabfe7749ef95a77ebc2dc9a52a38"
   },
   {
    "key": "abilities/silver/2-boot-kick",
@@ -1760,9 +1760,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_jumpback.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 8132,
-   "sha256": "3148c37729e8c647f94d02367c900179cf72c0b64fe50188762147f06ef4bcef"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 35551,
+   "sha256": "34ecc1ac7d9c7875dcefc1d450d6cf00e8117ef599363f957b0967a6500574aa"
   },
   {
    "key": "abilities/silver/3-entangling-bola",
@@ -1774,9 +1774,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_bola.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 10929,
-   "sha256": "e9d60eac58bdb4a01c598341f9fb6ad1e5e2f5ad2c521548ce556dc35aba945d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 47118,
+   "sha256": "fd218b52f021c48696e43a6f0760ca58ee89bc6911a2e4d574922b3ff932034c"
   },
   {
    "key": "abilities/silver/4-lycan-curse",
@@ -1788,9 +1788,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/werewolf/werewolf_lycancurse.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3713,
-   "sha256": "180b4d5381e8ca1961028b6e5013217c79d038a53eb6691bed5a5623f70c8fc8"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22982,
+   "sha256": "c258ced7d42dd1394cd320ed611b0dd67977c7afd2e2b45d0d3ce86d8a4677ed"
   },
   {
    "key": "abilities/sinclair/1-vexing-bolt",
@@ -1802,9 +1802,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_magicbolt.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4414,
-   "sha256": "f0234f269bc6f2626935ef0b06cb3a5ef92da300e3eb5324d9ee0ca3d066552f"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 24234,
+   "sha256": "b5b659b1e2d9d11b6adc02941b4a589e02d5aee64486ac783498311d472d8523"
   },
   {
    "key": "abilities/sinclair/2-spectral-assistant",
@@ -1816,9 +1816,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_cloneturret.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6583,
-   "sha256": "2617f4596cdedc9a2206b72ea43d3c8a70c1384261a563419f1b0eae17129224"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31141,
+   "sha256": "495d52e1f40e7ebe984aa74da761b20703c1e01015cf791ddc542e79a5fcfeb4"
   },
   {
    "key": "abilities/sinclair/3-rabbit-hex",
@@ -1830,9 +1830,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_animalcurse.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4770,
-   "sha256": "3eacc419986f0e691ea0af802d014fbe49f69ad36a82bfd76d7fd0dfb33f193b"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22954,
+   "sha256": "fb384aeb4148aa1f54266ab189f590bd045ae83ceaee34eafd5d06c50d007ccf"
   },
   {
    "key": "abilities/sinclair/4-audience-participation",
@@ -1844,9 +1844,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/magician/magician_copyult.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6368,
-   "sha256": "38af3396e8b28e6cb3c9f3b66ae0a55ab03ba6a5e3c099f99dd5015be4ede755"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28147,
+   "sha256": "e9edc540ffee9f9886dd8cfa429e1802a83c33875d81a0249bde672da6a83c21"
   },
   {
    "key": "abilities/solomon/1-setup-bishop",
@@ -1858,9 +1858,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_bishop.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2665,
-   "sha256": "288f00c22926247f58ef0d77e11a20ba2913bcdddef097127a5fed581c466aee"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12989,
+   "sha256": "26aa2a22b67f85ba3b5fbda53923526c1e336f78752203b1446277a27c3b188e"
   },
   {
    "key": "abilities/solomon/2-kingside-knight",
@@ -1872,9 +1872,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_knight.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2066,
-   "sha256": "a1088d4ed51a2ec2664959048a538e7d9b7d38d7bfad0fbc6de8f78571185840"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11389,
+   "sha256": "0ab07ff1abe6fa25958d8d8509cfcda5278d0baf6397f05e818b52327b3e81de"
   },
   {
    "key": "abilities/solomon/3-rook-battery",
@@ -1886,9 +1886,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_rook.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 12686,
-   "sha256": "958bd7180e5dd35753aad5547b4ee58061cbbe0acbae33e89993a1f3579b8350"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 42162,
+   "sha256": "f0528766aa349e9b3ab7bd5aaad55dc20a1ff49e53386a8c5b7fcab14755c4d0"
   },
   {
    "key": "abilities/solomon/4-develop-queen",
@@ -1900,9 +1900,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/chess/chessmaster_queen.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4638,
-   "sha256": "ee4f017e3aabcf11b5ed3b5aae5ffe11c942a8663e522c03b8ff621ceb6bbdf2"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20497,
+   "sha256": "96411bc02b8b64fd6f5baf023c7e06a3d07770ae95795b537e6cb9e417a2f480"
   },
   {
    "key": "abilities/the-doorman/1-call-bell",
@@ -1914,9 +1914,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_bell.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2480,
-   "sha256": "83e7a3d74d84ef0d2f811dd6986297250ece15255f281414e8b91c0afec890ec"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11659,
+   "sha256": "8765715c1da513363f9a2116342ad4a6771625da096f7161fd0e9dce37fd04f7"
   },
   {
    "key": "abilities/the-doorman/2-doorway",
@@ -1928,9 +1928,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_doorway.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3387,
-   "sha256": "117ae437e8e50f860d4fb8e8912c3d23328737697ef395617fcf5be1b3818178"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 17109,
+   "sha256": "09a79e78a680301800357ebbe25f1c5afcfd43f3f3bfbb231d00fa5be93acef1"
   },
   {
    "key": "abilities/the-doorman/3-luggage-cart",
@@ -1942,9 +1942,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_luggagetrolley.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4686,
-   "sha256": "2898902be3fb6113bca3c85f663a1c6bfbc7b7bb53e4b4160ae12a8665ca5b46"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22596,
+   "sha256": "37cdb6d5438558b6da4bf29b19c117d3b39b4bcb4c8a6f622d1aa6c03045b874"
   },
   {
    "key": "abilities/the-doorman/4-hotel-guest",
@@ -1956,9 +1956,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/doorman/doorman_elevator.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5496,
-   "sha256": "ed705b7cfd3145aaf4acaa727081343ffc7c6c7ad13ccb463aa1ae1a3e60fffe"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 23508,
+   "sha256": "69cd95482fec5d15555f82f93d126ad95d5a604a9639ed43477fe43eaa2ffe54"
   },
   {
    "key": "abilities/venator/1-consecrating-grenade",
@@ -1970,9 +1970,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_grenade.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7307,
-   "sha256": "c8a57a95b23c4d395d4abf788e31212572c796cecfa7bb88bd857c7fe8e0927d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 31397,
+   "sha256": "6e2edf1f4ddb506f98b8e6cb07375cb2f4ed7705f2b1542962e14c679dd5369b"
   },
   {
    "key": "abilities/venator/2-gutshot",
@@ -1984,9 +1984,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_shotgun.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4367,
-   "sha256": "d285f859ccafa5c7a5481bbbe6cb45ebffdca76381bdfdb0c47db619037317e1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19441,
+   "sha256": "242688a197a4613b125a29e76bc70dcba1e546f21a225fc9e896bf759f3bf755"
   },
   {
    "key": "abilities/venator/3-hex-lined-snap-trap",
@@ -1998,9 +1998,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_trap.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6119,
-   "sha256": "9abd7a150f5aa9150f544c4beb67c3ce661b98990dff9a49924a864752ec3ec6"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 27687,
+   "sha256": "8e41ecf94a7bda5621fbb46a05437329e60e98932f149a41c5d76faa197f68d5"
   },
   {
    "key": "abilities/venator/4-ira-domini",
@@ -2012,9 +2012,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/priest/priest_crossbow.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4577,
-   "sha256": "600a4576bcb2e98b7b523b0ac39cde1b0e29a8c8f8580a008b0efb243e8ef396"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19916,
+   "sha256": "80e1fd5e1c8f78405344005ea436c2268bf3eac1d2fb081b03b05cfcb3b3688e"
   },
   {
    "key": "abilities/victor/1-pain-battery",
@@ -2026,9 +2026,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_pain_battery.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 1905,
-   "sha256": "9d2c83c8d2ff0459d1415a837d4decedae0a0b22d91557ba7e3136cb672806c0"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 8787,
+   "sha256": "0de0c557bd6bf15fd70c0561fddd866fc97be5b7cf30b864238cf46841e53ea4"
   },
   {
    "key": "abilities/victor/2-jumpstart",
@@ -2040,9 +2040,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_jump_start.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3931,
-   "sha256": "fbaee8d69a2903be255c557258805a2361d783b999c3954aef20ff994f9d26be"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 16201,
+   "sha256": "c188f0923876968543c85580bbf58dafd550330ae17423af40f6880f6ba0cd4c"
   },
   {
    "key": "abilities/victor/3-aura-of-suffering",
@@ -2054,9 +2054,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_aura_of_suffering.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 14901,
-   "sha256": "4da48e2b9a013e0e631722a7d383e918c2034a69774bfd94f768392d58734d5d"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 58568,
+   "sha256": "a9c0f2e58b21ed6845733c6c748827733d327db08c4d2e36a3dcafbed76ab001"
   },
   {
    "key": "abilities/victor/4-shocking-reanimation",
@@ -2068,9 +2068,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/frank/frank_shocking_reanimation.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7883,
-   "sha256": "a0ecaeed61b3ed3e6a990d297391e1b1155ab92de6f486362145be4e86bd7fc4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 37041,
+   "sha256": "969efb2d6ccacab4e83f4969f6bfb28f2b9241150b0d922524b4155f1a993449"
   },
   {
    "key": "abilities/vindicta/1-stake",
@@ -2082,9 +2082,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/vindicta_stake.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5916,
-   "sha256": "c9f6d8ee7bb6a8ba95ce2c278bc21ff0f9a8dc6beb9eface4b7529924300cfcd"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 29014,
+   "sha256": "d56c2076136cf3b3d5eb8683d7594bbcfb4f173bbaa8cc89f8df6fc037bd1b72"
   },
   {
    "key": "abilities/vindicta/2-flight",
@@ -2096,9 +2096,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/vindicta_flight.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4699,
-   "sha256": "2339e82e7026466742e46b7ab250eda546c4109702197a078c2d4f8fd1111377"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20473,
+   "sha256": "4578cbab3790803bc39fb8b7a0400ffef11631d30f05d1312ac4c169c784f176"
   },
   {
    "key": "abilities/vindicta/3-crow-familiar",
@@ -2110,9 +2110,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/hornet_crow.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4328,
-   "sha256": "0cb143ca1c4f6833a037bc93e419b0c9ea51e889e49667f76dc9bc8c236eceeb"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19396,
+   "sha256": "7906059d62f9cea32e4190d81d435ca091911803aa4d7c6086201880876b4510"
   },
   {
    "key": "abilities/vindicta/4-assassinate",
@@ -2124,9 +2124,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/hornet/hornet_assassinate.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7703,
-   "sha256": "172b3dd8c003fe275ad0eb7cff3de7e60b3a4e565a0ac11dc8a58c4b059666f7"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 37542,
+   "sha256": "e6c060bf74a436742dbd39649d9982ba76bddd1c09fb1587feb4cce4777f8e57"
   },
   {
    "key": "abilities/violet/1-living-ink",
@@ -2138,9 +2138,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_livingink.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4654,
-   "sha256": "6aa7e49afccb5d22b8530a6fc2a5d8a03573ab9f23a8ffae2da7a5c033a2a32a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21739,
+   "sha256": "59fbb7f0da6a7e1581248c938eea43694bd5e94a2f3d8193b4532931e54bd4ee"
   },
   {
    "key": "abilities/violet/2-flow-state",
@@ -2152,9 +2152,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_brush.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5221,
-   "sha256": "e031fc461ab2a20da3a6bb0eab7c3eeb736274e6da1fc136400e90c27c356d11"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 22926,
+   "sha256": "08c6ff3d8c0bbcc6385c77fc8e7160b928b28947dea837c1ad2ba4383a3d9178"
   },
   {
    "key": "abilities/violet/3-still-life",
@@ -2166,9 +2166,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_portrait.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4669,
-   "sha256": "76dfc00017b208874733ba09a9159124003cbe3bee34c173bf20aff31b09b9e5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26420,
+   "sha256": "7759b23471513d81accf8d636cc7ad62d428114ead8ed60b143e228b83bc1290"
   },
   {
    "key": "abilities/violet/4-abstract-landscape",
@@ -2180,9 +2180,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/artist/artist_landscape.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3233,
-   "sha256": "70e006c31f88c8f3bc87b9cb8fcb08c78ffb693d247623f550360ab385e20505"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 16498,
+   "sha256": "a3b338c430fa56e8dcddba1c5da99e5a12db2c30497e7d87bf0f0f0fa452cdd7"
   },
   {
    "key": "abilities/viscous/1-splatter",
@@ -2194,9 +2194,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_ball.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2594,
-   "sha256": "aca1c3d58d8b3ced3a06cefb43f7dc094b4f8eb591182ed0847171b821a25dbf"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 14189,
+   "sha256": "7a3d4bbda79baf7545245a3fd99b6c25ace4e870178050c0c1255260efbc6473"
   },
   {
    "key": "abilities/viscous/2-the-cube",
@@ -2208,9 +2208,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_restorative_goo.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4230,
-   "sha256": "9fb258e73816cbd8c274ca21bad3a049be1ff2a78e3b25785153d5cfff3de7bb"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21444,
+   "sha256": "5c803bc138bc0924403ffc129cd085603792e373226ee2d00b2ee5c743c6280a"
   },
   {
    "key": "abilities/viscous/3-puddle-punch",
@@ -2222,9 +2222,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_punch.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3422,
-   "sha256": "e4fc35ceaa44eb90127fc5e0517044628caee03eec18b2a5d553566d861d47b5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 16615,
+   "sha256": "2ce75a63042800bf727b8dbf4fd387a256b3b3664911cca6b364199997a6b19b"
   },
   {
    "key": "abilities/viscous/4-goo-ball",
@@ -2236,9 +2236,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viscous/viscous_goo_sphere.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5155,
-   "sha256": "87943fe8a392432bd51316b26c946544fa1deb8efd474dd26492370f9bc0cc6a"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 21223,
+   "sha256": "0192e0c769e5527c6f3dffce88fb2a6e7080aa3928499167f5832f7279890b1c"
   },
   {
    "key": "abilities/vyper/1-screwjab-dagger",
@@ -2250,9 +2250,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_debuffdagger.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3544,
-   "sha256": "d1589026d00009e833107855110c675247823f951f3aff255d8a4fe050000715"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 15283,
+   "sha256": "75f98354fb0b7afbb2d6d660949f04cb851a25292a623d3fc6eff6ba159b848a"
   },
   {
    "key": "abilities/vyper/2-lethal-venom",
@@ -2264,9 +2264,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_venom.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2595,
-   "sha256": "1195330773066a71ca328b066c45bb862f26c95ba8d99e13b48ac24eca0b6b09"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11490,
+   "sha256": "1c9e4d19063cfd332612b27640a28ab1e09ec4966f5615ae20b762edddadc90d"
   },
   {
    "key": "abilities/vyper/3-slither",
@@ -2278,9 +2278,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_snakedash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2810,
-   "sha256": "47ff2f13a031f7484a4ee2a71d6577c0c1f043495fbd66205e44394a0b080950"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 11536,
+   "sha256": "dd453145041fe00ea9d1c544578656ca5a6c0be52f837c3fbbdf330461015524"
   },
   {
    "key": "abilities/vyper/4-petrifying-bola",
@@ -2292,9 +2292,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/viper/viper_petrifybola.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5065,
-   "sha256": "62d88b13636a97a636232bbafc812046dbab555b53c2ba50dc74ef64acbce049"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 19870,
+   "sha256": "81053476565e35f9520dfdab21166cf98d7e2058a7b5ff3d0a8a79215e6449f6"
   },
   {
    "key": "abilities/warden/1-alchemical-flask",
@@ -2306,9 +2306,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_crowd_control.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7377,
-   "sha256": "4762589b06431e7290cc36a96e6169a4f0b12bf30b195899b1ba7c12fcb490b1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 32003,
+   "sha256": "0f829eb663a43c04182674921e3107ec1fa918bc74e91391addca4892933b3e8"
   },
   {
    "key": "abilities/warden/2-willpower",
@@ -2320,9 +2320,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_high_alert.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 4852,
-   "sha256": "b4e1b10db2f35aeabb319ef15db0344bf942204288ede94cbd3b262435269ca7"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26577,
+   "sha256": "9e9173dedc5a0a2c0d7bdfc0655ba89c27ca543dcb2f96ea1d59f5fcd4c58083"
   },
   {
    "key": "abilities/warden/3-binding-word",
@@ -2334,9 +2334,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_lock_down.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6612,
-   "sha256": "e5c1564a822560d44fc2abefa0377f0f57375ba0b7ff4f890cb0475ba59babe5"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 34339,
+   "sha256": "8f0c5afb0fe04a4a1fcfeb3f7a3ab366d7463e4f8c797c9c5eb31cace9539087"
   },
   {
    "key": "abilities/warden/4-last-stand",
@@ -2348,9 +2348,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/warden/warden_riot_protocol.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 11954,
-   "sha256": "d9c37667b74d5d3accba3059be2ae8e3292312264ac1bd3550f80c69eda02702"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 41792,
+   "sha256": "1e6961c540b6bb0d53f640fb28e8975f050c81ebf2e67216d5d4304d2c8f24f5"
   },
   {
    "key": "abilities/wraith/1-card-trick",
@@ -2362,9 +2362,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_card_trick.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 5292,
-   "sha256": "636539c651c082fb6bddbf2ed8e89c28e30b8918cd2908162407583dbb8265c6"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 26249,
+   "sha256": "20b710fa192bb2844c9a778f6d8c32b420e031e8ab4c71e376e307036d07f85d"
   },
   {
    "key": "abilities/wraith/2-project-mind",
@@ -2376,9 +2376,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_teleport.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 17232,
-   "sha256": "dcd4a29c6741179de552220d1687f6f552f594ee344b45a19387e5c2c02da9da"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 28713,
+   "sha256": "7890dcf40a3900f5b8eb106acf3f2ca09dda93ea703caf3cacf1eaa91295ac3c"
   },
   {
    "key": "abilities/wraith/3-full-auto",
@@ -2390,9 +2390,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_aura.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7058,
-   "sha256": "da743081d4c853f5246980f67ab891557121368971e4ffd53e74d52cb741e4c4"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33817,
+   "sha256": "2c36fe6a694d554bd925024e22a75bc31fcfa3eb4414d05f24a1be1690b8006c"
   },
   {
    "key": "abilities/wraith/4-telekinesis",
@@ -2404,9 +2404,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/wraith_lift.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 1817,
-   "sha256": "80126a5b3f07c1ea557cc5eead91b2f7c0f3513f51b6560ca8e7b5f203d53d93"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 7557,
+   "sha256": "e9fd87ed96d33f38fe21827912a6bc17f3d0cceffa504f2544681d8f0edc7095"
   },
   {
    "key": "abilities/yamato/1-power-slash",
@@ -2418,9 +2418,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_power_slash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 3473,
-   "sha256": "30712444e26a7c0b374cd5b7b39ba4ca54913de12c054f4af315f4bad47b5595"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 20007,
+   "sha256": "f5529e79c3d4a041e77803ed8a1ba7a72afd30380d7df47c23a8b2c374af2205"
   },
   {
    "key": "abilities/yamato/2-flying-slash",
@@ -2432,9 +2432,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_flying_strike.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 6221,
-   "sha256": "90c22ffb663ac89ea90e6f2cfa0b21433a676418676ed558d9f0c5ea8aa8c7f1"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33476,
+   "sha256": "d1fa3bc68c0df9664a591b273176e3b3af0e8df306d86e5e6a4a2b5313240a87"
   },
   {
    "key": "abilities/yamato/3-crimson-slash",
@@ -2446,9 +2446,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_crimson_slash.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 2983,
-   "sha256": "cac5ffdf56eef8f1ff8520ad84246f7d50224b3dd8c3fb0a822f951a530db4af"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 12831,
+   "sha256": "aeb49709893d492205b4834c764666fd571148b2732afdc3bb3d686305a37a70"
   },
   {
    "key": "abilities/yamato/4-shadow-transformation",
@@ -2460,9 +2460,9 @@
    "source": "https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/yamato/yamato_blinding_steel.webp",
    "credit": "Valve Corporation",
    "permission_basis": "https://store.steampowered.com/subscriber_agreement/#2",
-   "method": "alpha x4 Lanczos, threshold 50%, potrace -t 4 -a 1.0 -O 0.4",
-   "bytes": 7481,
-   "sha256": "d8bc808e41a1d3f49cc0725991139717e2bd876d7ef837a3a29da462099a30b7"
+   "method": "alpha x4 Lanczos, potrace -t 4 -a 1.0 -O 0.4; stacked alpha bands (0.12, 0.35, 0.6, 0.85)",
+   "bytes": 33665,
+   "sha256": "9ac1159a00543b9702682065470022c74bd70dd6c3cf4f3c95d1eb6c0a9856f6"
   }
  ]
 }
