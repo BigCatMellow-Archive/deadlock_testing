@@ -36,7 +36,8 @@
     // Not an <h1>: the scene layer decorates every h1 with a sigil.
     const name = el('div', 'hp-name'); name.setAttribute('role', 'heading'); name.setAttribute('aria-level', '1');
     name.append(el('span', 'hp-name-text', h.name));
-    copy.append(el('span', 'hp-kicker', h.role), el('span', 'hp-intro', 'Introducing'), name);
+    // No line above "Introducing": the game's card starts there (owner, 2026-12-21).
+    copy.append(el('span', 'hp-intro', 'Introducing'), name);
     const tags = look?.stickers(h); if (tags) copy.append(tags);
     // Discs press the banner's own ability buttons (they open the Abilities tab at that card).
     const own = [...(head?.querySelectorAll('.proto-abilities .proto-ability') || [])];
@@ -49,6 +50,10 @@
       discs.append(d);
     });
     copy.append(discs);
+    // Desktop: the ink stamps sit under the ability discs (owner, 2026-12-21). Phone keeps them under the art.
+    const inkRow = el('div', 'hp-stamps hp-stamps-copy'); inkRow.setAttribute('aria-hidden', 'true');
+    head?.querySelectorAll('.proto-stamp').forEach(s => inkRow.append(s.cloneNode(true)));
+    copy.append(inkRow);
     const actions = el('div', 'hp-actions');
     const main = el('button', 'hp-main', 'Plan a build'), alt = el('button', 'hp-alt', 'Quick Buy');
     main.type = alt.type = 'button';
