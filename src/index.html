@@ -2586,7 +2586,7 @@ let artGeneration=0,artLoading=null,artCatalogReady=false;
 const loadedArt=new Map(),artFailures=new Set();
 function artUpdateStatus(message){let el=document.getElementById('artStatus');if(el)el.textContent=message}
 function artCandidates(k){
-  const own=[...(embeddedArt(artEmbedded[k])?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
+  const own=[...(embeddedArt(artEmbedded[k])||(k.startsWith('ability:')&&embeddedSvg(artEmbedded[k]))?[artEmbedded[k]]:[]),...(artOn?(artMap.get(k)||[]):[])];
   if(k.startsWith('hero-icon:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(10))])];
   if(k.startsWith('profile:'))return [...new Set([...own,...artCandidates('hero:'+k.slice(8))])];
   return own;

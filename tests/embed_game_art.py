@@ -37,6 +37,8 @@ def pack(root, html):
         | {"ability:" + norm(h["name"]) + ":" + norm(a["id"]) for h in data["heroes"] for a in h["abilities"]}
         | {"item:" + norm(i["id"]) for i in data["items"]}
     )
+    vfile = directory / "abilities-svg/manifest.json"
+    vectors = {a["key"]: a for a in json.loads(vfile.read_text(encoding="utf-8"))["assets"]} if vfile.is_file() else {}
     packed = {}
     for asset in manifest["assets"]:
         cat, name = asset["category"], asset["name"]
@@ -61,6 +63,16 @@ def pack(root, html):
         raw = canonical_bytes(path, asset)
         assert len(raw) == asset["bytes"] and hashlib.sha256(raw).hexdigest() == asset["sha256"], asset["path"]
         mime = {".png": "png", ".jpg": "jpeg", ".webp": "webp"}[path.suffix]
+        traced = vectors.get(asset["key"]) if cat == "ability" else None
+        if traced:
+            # Crisp traced SVG of this exact PNG (tests/vectorize_ability_icons.py).
+            assert traced["traced_from_sha256"] == asset["sha256"], traced["path"]
+            vpath = (root / traced["path"]).resolve()
+            assert vpath.is_relative_to(directory.resolve()) and vpath.suffix == ".svg"
+            raw = vpath.read_bytes()
+            assert len(raw) == traced["bytes"] and hashlib.sha256(raw).hexdigest() == traced["sha256"], traced["path"]
+            assert not re.search(rb"<script|<foreignObject|\son\w+\s*=|javascript:|href\s*=|@import|url\(", raw, re.I), traced["path"]
+            mime = "svg+xml"
         assert key not in packed, key
         packed[key] = "data:image/" + mime + ";base64," + base64.b64encode(raw).decode("ascii")
     assert expected - packed.keys() == MISSING, sorted(expected - packed.keys())
