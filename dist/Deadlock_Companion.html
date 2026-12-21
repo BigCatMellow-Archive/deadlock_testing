@@ -4077,6 +4077,92 @@ html:not(.art-disabled) .ux-hero-open{position:relative}
 html:not(.art-disabled) .profile-head:has([data-star="paige"]){background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-paige);background-size:cover;background-position:center}
 html:not(.art-disabled) .ux-hero[data-hero="paige"] .ux-card-stage{background-image:linear-gradient(90deg,#101619ee,#10161978),var(--dc-media-bg-paige);background-size:cover}
 
+</style><style data-fx-src>
+/* Hero poster (lab trial 2026-12-21, see hero-poster.js): the hero page opens as the game's
+   "Introducing" poster and every tab below is themed in the hero's colour. Dark only, like the game. */
+html.hero-poster-on body{background:#121211}
+#profile.has-poster{position:relative}
+#profile.has-poster::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  repeating-radial-gradient(circle at 18% 30%,transparent 0 118px,rgba(255,255,255,.03) 119px 120px),
+  radial-gradient(ellipse 80% 60% at 85% 0%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 70%),#121211}
+html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
+#profile.has-poster .profile-head{display:none!important}
+#profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:18px;left:22px;color:#f2ede2;text-shadow:0 2px 6px #000}
+.hp-poster{position:relative;overflow:hidden;margin:0 0 26px;border-radius:0;height:min(calc(100vh - 0px),860px);min-height:600px;background:#121211;isolation:isolate}
+.hp-poster .hp-scene{position:absolute;inset:0;z-index:0}
+.hp-poster .hp-scene img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.hp-poster .hp-left{position:absolute;inset:0 auto 0 0;width:52%;z-index:1;background:
+  repeating-radial-gradient(circle at 30% 50%,transparent 0 118px,rgba(255,255,255,.04) 119px 120px),
+  linear-gradient(90deg,#121211 0 72%,transparent 100%)}
+.hp-poster .hp-art{position:absolute;right:-2%;bottom:0;z-index:2;height:100%;width:58%}
+.hp-poster .hp-art img{width:100%;height:100%;object-fit:contain;object-position:var(--hp-focus,60% 100%);filter:drop-shadow(0 18px 40px #0008)}
+.hp-poster .hp-copy{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);width:38%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hp-kicker{display:inline-block;padding:8px 16px 6px;background:#0b0b0a;color:#f2ede2;font:900 clamp(1rem,1.6vw,1.5rem)/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:0 4px 0 #000}
+.hp-intro{color:#cfc8b8;font:800 .85rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:-8px}
+.hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp-name-text{font:900 clamp(3rem,6vw,5.5rem)/1 var(--game-head);color:#f2ede2;text-transform:uppercase}
+.hp-mark{display:block;width:100%;max-height:200px;object-fit:contain;filter:drop-shadow(0 4px 18px #0009)}
+.hp-copy .dc-stickers{justify-content:center}
+.hp-copy .dc-sticker{font-size:clamp(.95rem,1.3vw,1.25rem)}
+.hp-discs{display:flex;gap:16px;justify-content:center}
+.hp-disc{width:64px;height:64px;border-radius:50%!important;display:grid;place-items:center;background:#e9dfcb;border:0;box-shadow:0 3px 0 #0009;cursor:pointer;padding:0}
+.hp-disc img{width:68%;height:68%;filter:brightness(0) opacity(.82)}
+.hp-disc:hover{box-shadow:0 3px 0 #0009,0 0 0 3px var(--hero-accent)}
+.hp-actions{display:flex;gap:12px;margin-top:8px}
+.hp-actions button{min-height:46px;padding:10px 20px;border:0;border-radius:0;font:800 1rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.hp-actions .hp-main{background:#e9dfcb;color:#15130f;box-shadow:0 3px 0 #000}
+.hp-actions .hp-alt{background:#4a4843;color:#e9dfcb;box-shadow:0 3px 0 #000}
+.hp-stamps{position:absolute;z-index:3;right:3%;bottom:4%;display:flex;gap:8px}
+.hp-stamps span{padding:6px 10px 5px;background:#0b0b0a;color:#f2ede2;font:800 .9rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 3px 0 #000;transform:rotate(1.5deg)}
+.hp-stamps span:first-child{transform:rotate(-2deg)}
+.hp-more{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);color:#f2ede2;font:800 .75rem/1 var(--game-head);letter-spacing:.14em;text-transform:uppercase;opacity:.8;text-align:center}
+.hp-more::after{content:"";display:block;margin:6px auto 0;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}
+.hp-poster .hp-grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Below the poster: same ground, the hero colour as the highlight. */
+#profile.has-poster .tabbar{border:0;gap:10px}
+#profile.has-poster .tabbar button{background:#1d1c1a;color:#cfc8b8;border:0!important;box-shadow:0 3px 0 #000;transform:rotate(-.6deg)}
+#profile.has-poster .tabbar button:nth-child(even){transform:rotate(.6deg)}
+#profile.has-poster .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.has-poster .panel{background:#161614ee;border:0;border-top:4px solid var(--hero-accent);border-radius:0;box-shadow:0 6px 0 #000}
+#profile.has-poster .panel h2{display:inline-block;padding:8px 14px 6px;background:#0b0b0a;color:#f2ede2;transform:rotate(-1.2deg);box-shadow:0 3px 0 #000}
+#profile.has-poster .proto-ability-cards{--ab-line:var(--hero-accent)}
+#profile.has-poster .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.has-poster .proto-ability-copy p{color:var(--hero-accent-ink)!important}
+#profile.has-poster .proto-level-title{color:var(--hero-accent)}
+#profile.has-poster .lab-im-next{border-color:var(--hero-accent)!important}
+#profile.has-poster .qb-command[data-qb-primary],#profile.has-poster .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
+@media(max-width:700px){
+  .hp-poster{margin:-16px -16px 20px;height:auto;min-height:0;display:flex;flex-direction:column}
+  .hp-poster .hp-scene{position:relative;height:58vh}
+  .hp-poster .hp-left{display:none}
+  .hp-poster .hp-art{top:0;bottom:auto;height:58vh;width:100%;right:0}
+  .hp-poster .hp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:14px 16px 56px;gap:14px}
+  .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,#121211)}
+  .hp-kicker{font-size:.95rem}
+  .hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hp-name-text{font:900 clamp(3rem,6vw,5.5rem)/1 var(--game-head);color:#f2ede2;text-transform:uppercase}
+.hp-mark{display:block;max-height:96px}
+  .hp-disc{width:54px;height:54px}
+  .hp-stamps{top:calc(58vh - 40px);bottom:auto;right:12px}
+  .hp-stamps span{font-size:.72rem}
+  .hp-actions{width:100%}.hp-actions button{flex:1}
+}
+
+.hp-poster .hp-star{position:absolute;z-index:5;top:16px;right:18px;background:#0b0b0a;color:#f2ede2;border:0;box-shadow:0 3px 0 #000}
+.hp-disc span{font:900 1.4rem/1 var(--game-head);color:#2a2620}
+.hp-disc:focus-visible,.hp-actions button:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#profile.has-poster .tabbar button,.hp-kicker,.hp-stamps span{transform:none!important}}
+/* All tabs, Build and Quick Buy included. */
+#profile.has-poster .bp-order-item>.bp-phase{background:var(--hero-accent);color:var(--hero-accent-ink)}
+#profile.has-poster .bp-order-item.bp-phase-start::before{background:var(--hero-accent)}
+#profile.has-poster .lab-im-next{border-color:var(--hero-accent)!important;box-shadow:inset 0 4px 0 var(--hero-accent),0 6px 0 #000}
+#profile.has-poster .lab-im-next .lab-im-bought-main{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important;border-color:var(--hero-accent)!important}
+#profile.has-poster .lab-kicker,#profile.has-poster .qb-title{color:var(--hero-accent)}
+#profile.has-poster .ux-segments button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-poster-on .lab-hero-sticky .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-poster-on .lab-hero-sticky{border-bottom:3px solid var(--hero-accent)}
+
 </style>
 <style data-fx-src>
 /* Startup splash: a title card in the spirit of the game's own title screen.
@@ -12782,7 +12868,8 @@ window.CompanionQuickBuyData = {
       {const b=bar.firstElementChild;if(b&&!b.classList.contains('lab-plate'))ux.heroPlate(b,h.id)} // retried until the hero art layers have loaded
       const real=pc.querySelector(':scope>.tabbar');
       if(real)tabs.replaceChildren(...[...real.querySelectorAll('[data-tab]')].map(t=>{const c=el('button','',t.textContent);c.type='button';c.dataset.tab=t.dataset.tab;c.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));return c}));
-      const head=pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
+      // The hero poster (hero-poster.js), when shown, stands in for the card.
+      const head=pc.querySelector(':scope>.hp-poster')||pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
     }
     // Switching from the bar: land at the top of the new tab, just under the bar.
     tabs.addEventListener('click',()=>setTimeout(()=>{const t=pc.querySelector(':scope>.tabbar');(t?.nextElementSibling||t)?.scrollIntoView({block:'start'})}));
@@ -15465,6 +15552,99 @@ window.DeadlockHandbookSources={
     get last() { return last; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script data-fx-src>
+/* Hero poster (lab trial, owner request 2026-12-21): for the heroes in POSTER, the hero page opens
+   as the game's "Introducing <hero>" poster, and every tab below is themed in the hero's colour.
+   Built from the same layers as the hero introduction (hero-intro.js) and the stickers and accent
+   from hero-splash.js. Additive: the normal banner stays in the page (hidden), so its ability
+   buttons, the Overview quick reference and the sticky bar keep working. No state or storage. */
+(function () {
+  'use strict';
+  const POSTER = new Set(['graves']); // trial: one hero, all the way
+  const pc = document.getElementById('profileContent'), prof = document.getElementById('profile');
+  if (!pc || !prof) return;
+  const html = document.documentElement;
+  const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+  const img = (c, src) => { const i = el('img', c); i.alt = ''; i.decoding = 'async'; i.referrerPolicy = 'no-referrer'; i.src = src; return i; };
+  const artOff = () => html.classList.contains('art-disabled') || (typeof artOn !== 'undefined' && artOn === false);
+  const hero = () => (typeof currentHero !== 'undefined' ? currentHero : null);
+  const tab = name => pc.querySelector(':scope>.tabbar [data-tab="' + name + '"]');
+  function goTab(name) {
+    const t = tab(name);
+    if (t && t.getAttribute('aria-pressed') !== 'true') t.click();
+    setTimeout(() => pc.querySelector(':scope>.tabbar')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 340);
+  }
+  let layers = { id: '', value: null };
+  function build(h) {
+    const look = window.CompanionHeroSplash, head = pc.querySelector(':scope>.profile-head');
+    const poster = el('section', 'hp-poster');
+    poster.dataset.fx = 'hero-poster';
+    poster.dataset.hero = h.id;
+    poster.setAttribute('aria-label', h.name);
+    const scene = el('div', 'hp-scene'), art = el('div', 'hp-art');
+    scene.setAttribute('aria-hidden', 'true'); art.setAttribute('aria-hidden', 'true');
+    const copy = el('div', 'hp-copy');
+    // Not an <h1>: the scene layer decorates every h1 with a sigil.
+    const name = el('div', 'hp-name'); name.setAttribute('role', 'heading'); name.setAttribute('aria-level', '1');
+    name.append(el('span', 'hp-name-text', h.name));
+    copy.append(el('span', 'hp-kicker', h.role), el('span', 'hp-intro', 'Introducing'), name);
+    const tags = look?.stickers(h); if (tags) copy.append(tags);
+    // Discs press the banner's own ability buttons (they open the Abilities tab at that card).
+    const own = [...(head?.querySelectorAll('.proto-abilities .proto-ability') || [])];
+    const discs = el('div', 'hp-discs'); discs.setAttribute('role', 'group'); discs.setAttribute('aria-label', 'Abilities');
+    h.abilities.forEach((a, i) => {
+      const d = el('button', 'hp-disc'); d.type = 'button'; d.title = a.name; d.setAttribute('aria-label', 'Ability ' + (i + 1) + ': ' + a.name);
+      const src = own[i]?.querySelector('img')?.getAttribute('src');
+      d.append(src ? img('', src) : el('span', '', a.name[0]));
+      d.addEventListener('click', () => own[i]?.click());
+      discs.append(d);
+    });
+    copy.append(discs);
+    const actions = el('div', 'hp-actions');
+    const main = el('button', 'hp-main', 'Plan a build'), alt = el('button', 'hp-alt', 'Quick Buy');
+    main.type = alt.type = 'button';
+    main.addEventListener('click', () => goTab('planner')); alt.addEventListener('click', () => goTab('builds'));
+    actions.append(main, alt); copy.append(actions);
+    const stamps = el('div', 'hp-stamps'); stamps.setAttribute('aria-hidden', 'true');
+    head?.querySelectorAll('.proto-stamp').forEach(s => stamps.append(el('span', '', s.textContent)));
+    const more = el('span', 'hp-more', 'Abilities and builds'); more.setAttribute('aria-hidden', 'true');
+    const fav = head?.querySelector('.star');
+    poster.append(scene, el('div', 'hp-left'), art, copy, stamps, more, el('div', 'hp-grain'));
+    if (fav) { const f = fav.cloneNode(true); f.addEventListener('click', () => { fav.click(); f.textContent = fav.textContent; f.setAttribute('aria-pressed', fav.getAttribute('aria-pressed')); }); f.classList.add('hp-star'); poster.append(f); }
+    const fill = a => {
+      if (!a) return;
+      if (a.scene) scene.replaceChildren(img('', a.scene));
+      if (a.figure) art.replaceChildren(img('', a.figure));
+      if (a.mark) { name.prepend(img('hp-mark', a.mark)); poster.classList.add('has-mark'); }
+      const cfg = window.CompanionHeroIntro?.HEROES?.[String(h.name).toLowerCase().replace(/[^a-z0-9]/g, '')] || {};
+      art.style.setProperty('--hp-focus', (cfg.x || '60%') + ' ' + (cfg.y || '100%'));
+    };
+    if (layers.id === h.id && layers.value) fill(layers.value);
+    else window.CompanionHeroIntro?.layers?.(h.id).then(a => { layers = { id: h.id, value: a }; fill(a); }).catch(() => {});
+    return poster;
+  }
+  function sync() {
+    const h = hero(), on = !!h && POSTER.has(h.id) && !prof.hidden && !artOff();
+    html.classList.toggle('hero-poster-on', on);
+    prof.classList.toggle('has-poster', on);
+    const have = pc.querySelector(':scope>.hp-poster');
+    if (!on) { have?.remove(); return; }
+    window.CompanionHeroSplash?.paintAccent(prof, h);
+    const head = pc.querySelector(':scope>.profile-head.proto-profile');
+    if (!head) { if ((sync.tries = (sync.tries || 0) + 1) < 40) setTimeout(sync, 50); return; } // banner still being prepared
+    sync.tries = 0;
+    if (have && have.dataset.hero === h.id && have.nextElementSibling === head) return;
+    have?.remove();
+    head.before(build(h));
+  }
+  new MutationObserver(() => sync()).observe(pc, { childList: true });
+  new MutationObserver(() => sync()).observe(html, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('hashchange', () => setTimeout(sync));
+  sync();
+  window.CompanionHeroPoster = { heroes: POSTER, sync };
+})();
 
 </script>
 <script data-fx-src>

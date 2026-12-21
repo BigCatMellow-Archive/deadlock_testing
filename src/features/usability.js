@@ -726,7 +726,8 @@
       {const b=bar.firstElementChild;if(b&&!b.classList.contains('lab-plate'))ux.heroPlate(b,h.id)} // retried until the hero art layers have loaded
       const real=pc.querySelector(':scope>.tabbar');
       if(real)tabs.replaceChildren(...[...real.querySelectorAll('[data-tab]')].map(t=>{const c=el('button','',t.textContent);c.type='button';c.dataset.tab=t.dataset.tab;c.setAttribute('aria-pressed',t.getAttribute('aria-pressed'));return c}));
-      const head=pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
+      // The hero poster (hero-poster.js), when shown, stands in for the card.
+      const head=pc.querySelector(':scope>.hp-poster')||pc.querySelector(':scope>.profile-head');if(head!==watched){if(watched)io.unobserve(watched);watched=head;if(head)io.observe(head);else show(false)}
     }
     // Switching from the bar: land at the top of the new tab, just under the bar.
     tabs.addEventListener('click',()=>setTimeout(()=>{const t=pc.querySelector(':scope>.tabbar');(t?.nextElementSibling||t)?.scrollIntoView({block:'start'})}));

@@ -36,3 +36,7 @@ James asked for the rest of the "could do next" list on the lab.
 - **Not done:** splash restyle toward the game's poster layout (optional, wants James's call); named sections in the planner (data is kept for it).
 
 Evidence: `/mnt/project-files/game-splash-look/batch2/`.
+
+## Batch 3: full-page poster, Graves only
+
+James liked the poster mockup and asked to "try it for one hero all the way". `src/features/hero-poster.js` + `hero-poster.css`: for heroes in `POSTER` (only `graves`), every hero tab opens with a full-height "Introducing" poster (role line sticker, name logo, role tags, ability discs that open the ability card, Plan a build / Quick Buy buttons, background art and character), and every tab below is themed in the hero's colour (tabs, panel edges, sticker headings, ability cards, planner phase marks, Buy next card and I bought it button, sticky bar). The normal banner stays in the DOM hidden, so its ability buttons, Overview and the sticky bar (which now watches the poster) keep working. Art off: no poster. Other heroes unchanged. Known cost, on purpose: on Quick Buy the Buy next card sits a full screen down (more on phone). Screenshots: `/mnt/project-files/game-splash-look/poster-live/`.
