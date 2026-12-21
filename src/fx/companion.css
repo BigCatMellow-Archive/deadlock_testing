@@ -3018,3 +3018,22 @@ html.art-disabled #compare .ux-compare-table th .ux-cmp-word{position:static!imp
 #profile .proto-ability-upgrades li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:10px;padding:7px 10px;border-radius:3px;background:rgba(233,223,203,.05);border:1px solid #e9dfcb26;font-size:.9rem;line-height:1.35;color:var(--fg);overflow-wrap:break-word}
 #profile .proto-ability-upgrades .ab-tier{min-width:2.2em;padding:3px 5px;border-radius:2px;background:var(--ab-line);color:#292622;font:800 .78rem/1 var(--game-head,inherit);letter-spacing:.04em;text-align:center}
 @media(max-width:760px){#profile .proto-ability-upgrades li{font-size:.95rem}}
+/* In-game splash look (lab 2026-12-21): under the name logo, the official role tags as stickers
+   in the hero's accent colour, then the four abilities as cream discs with the game's icons.
+   The hero's accent (--hero-accent, set on #profile by hero-intro.js) also tints the banner frame. */
+#profile .profile-head.proto-profile:has(.dc-stickers){border-color:color-mix(in srgb,var(--hero-accent,#bca477) 65%,#bca477)}
+#profile .profile-head.proto-profile>.proto-copy>h1{margin:auto 0 0;padding-bottom:6px}
+#profile .profile-head.proto-profile>.proto-copy>.dc-stickers{justify-content:center;margin:2px 0 0}
+#profile .profile-head.proto-profile>.proto-copy>.dc-stickers .dc-sticker{font-size:clamp(.82rem,1.35vw,1.08rem)}
+#profile .profile-head .proto-copy>.proto-abilities{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(10px,1.6vw,18px);margin:18px 0 auto}
+#profile .profile-head .proto-ability{width:clamp(44px,4.4vw,56px);height:clamp(44px,4.4vw,56px);padding:0;border:0;background:#e9dfcb;color:#2a2620;box-shadow:0 3px 0 #0008;transition:transform .15s ease,box-shadow .15s ease}
+#profile .profile-head .proto-ability img{width:68%;height:68%;filter:brightness(0) opacity(.82)}
+#profile .profile-head .proto-ability small{display:none}
+#profile .profile-head .proto-ability:hover,#profile .profile-head .proto-ability:focus-visible{transform:translateY(-2px);box-shadow:0 3px 0 #0008,0 0 0 3px var(--hero-accent,#bca477)}
+#profile .profile-head .proto-ability:focus-visible{outline:3px solid #f1e4c8;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#profile .profile-head .proto-ability:hover,#profile .profile-head .proto-ability:focus-visible{transform:none}}
+html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transform:none}
+@media(max-width:700px){
+  #profile .profile-head.proto-profile>.proto-copy>.dc-stickers{gap:8px}
+  #profile .profile-head .proto-copy>.proto-abilities{margin-top:14px}
+}

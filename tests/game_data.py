@@ -127,6 +127,7 @@ def load():
     meta = load_meta_builds({hero["id"] for hero in heroes}, ids)
     attach_item_details(items, ids)
     attach_ability_upgrades(heroes)
+    attach_hero_tags(heroes)
     return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
 
 
@@ -171,6 +172,30 @@ def attach_ability_upgrades(heroes):
             if not isinstance(tiers, list) or len(tiers) != 3 or not all(isinstance(t, str) and t for t in tiers):
                 raise ValueError(f"ability-upgrades.json: {hero_id}/{ability_id}: expected three upgrade texts")
             by_id[ability_id]["upgrades"] = tiers
+
+
+def attach_hero_tags(heroes):
+    """Optional snapshot of the in-game splash role tags and hero accent colour (tests/fetch_hero_tags.py).
+
+    Stored as gameTags/accent so the app's own descriptive tags (used by filters) stay as they are."""
+    path = SOURCE / "hero-tags.json"
+    if not path.exists():
+        return
+    found = json.loads(path.read_text(encoding="utf-8")).get("heroes", {})
+    known = {hero["id"]: hero for hero in heroes}
+    unknown = sorted(set(found) - set(known))
+    if unknown:
+        raise ValueError(f"hero-tags.json: unknown heroes {unknown}")
+    for hero_id, record in found.items():
+        tags, color = record.get("tags", []), record.get("color")
+        if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):
+            raise ValueError(f"hero-tags.json: {hero_id}: tags must be text")
+        if color is not None and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(color)):
+            raise ValueError(f"hero-tags.json: {hero_id}: color must be #rrggbb")
+        if tags:
+            known[hero_id]["gameTags"] = tags
+        if color:
+            known[hero_id]["accent"] = color.lower()
 
 
 def load_meta_builds(hero_ids, item_ids):

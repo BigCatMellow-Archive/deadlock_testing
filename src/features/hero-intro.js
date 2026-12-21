@@ -231,9 +231,14 @@
     const copy = el('div', 'dc-intro-copy');
     const name = entry.mark ? img('dc-intro-mark', entry.mark) : el('div', 'dc-intro-name', h.name);
     copy.append(name);
+    // Role tag stickers in the hero's accent colour (hero-splash.js), as on the game's splash.
+    const look = root.CompanionHeroSplash;
+    const tags = look ? look.stickers(h) : null;
+    if (tags) { tags.removeAttribute('role'); tags.removeAttribute('aria-label'); copy.append(tags); }
+    look?.paintAccent(rootEl, h);
     panel.append(bg, scene, fig, copy, grain);
     rootEl.append(scrim, panel);
-    return { rootEl, scrim, panel, bg, grain, scene, fig, name, copy };
+    return { rootEl, scrim, panel, bg, grain, scene, fig, name, copy, tags };
   }
   // Shrink a long text name instead of clipping or wrapping (logo images scale by CSS).
   function fitName(name) {
@@ -296,6 +301,14 @@
       { offset: 0, ...nameOff }, { offset: k(S.name[0]), ...nameOff, easing: out },
       { offset: k(S.name[1]), ...nameOn }, { offset: x(C.name[0]), ...nameOn, easing: back },
       { offset: x(C.name[1]), ...nameOff }, { offset: 1, ...nameOff }]);
+    // The role tags slap on just after the name, as in the game, and leave with it.
+    if (parts.tags) {
+      const tagOff = { opacity: 0, transform: 'translate3d(0,10px,0) scale(1.15)' }, tagOn = { opacity: 1, transform: 'translate3d(0,0,0) scale(1)' };
+      run(parts.tags, [
+        { offset: 0, ...tagOff }, { offset: k(S.name[1] - 100), ...tagOff, easing: 'cubic-bezier(.2,1.4,.4,1)' },
+        { offset: k(S.name[1] + 180), ...tagOn }, { offset: x(C.name[0]), ...tagOn, easing: back },
+        { offset: x(C.name[1]), ...tagOff }, { offset: 1, ...tagOff }]);
+    }
     lead.finished.then(() => { if (active === a) finish('complete'); }, () => {});
     // Hard cap: the layer can never outlive the sequence, even if animation events stall.
     // Measured from the animation's real start, because rendering the destination page can
