@@ -1,8 +1,8 @@
 /* Hero poster (lab trial 2026-12-21, see hero-poster.js): the hero page opens as the game's
    "Introducing" poster and every tab below is themed in the hero's colour. Dark only, like the game. */
-html.hero-poster-on body{background:#121211}
-#profile.has-poster{position:relative}
-#profile.has-poster::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+html.hero-themed body{background:#121211}
+#profile.hero-themed{position:relative}
+#profile.hero-themed::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   repeating-radial-gradient(circle at 18% 30%,transparent 0 118px,rgba(255,255,255,.03) 119px 120px),
   radial-gradient(ellipse 80% 60% at 85% 0%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 70%),#121211}
 html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
@@ -39,19 +39,20 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-more::after{content:"";display:block;margin:6px auto 0;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg)}
 .hp-poster .hp-grain{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.10;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* Below the poster: same ground, the hero colour as the highlight. */
-#profile.has-poster .tabbar{border:0;gap:10px}
-#profile.has-poster .tabbar button{background:#1d1c1a;color:#cfc8b8;border:0!important;box-shadow:0 3px 0 #000;transform:rotate(-.6deg)}
-#profile.has-poster .tabbar button:nth-child(even){transform:rotate(.6deg)}
-#profile.has-poster .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
-#profile.has-poster .panel{background:#161614ee;border:0;border-top:4px solid var(--hero-accent);border-radius:0;box-shadow:0 6px 0 #000}
-#profile.has-poster .panel h2{display:inline-block;padding:8px 14px 6px;background:#0b0b0a;color:#f2ede2;transform:rotate(-1.2deg);box-shadow:0 3px 0 #000}
-#profile.has-poster .proto-ability-cards{--ab-line:var(--hero-accent)}
-#profile.has-poster .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
-#profile.has-poster .proto-ability-copy p{color:var(--hero-accent-ink)!important}
-#profile.has-poster .proto-level-title{color:var(--hero-accent)}
-#profile.has-poster .lab-im-next{border-color:var(--hero-accent)!important}
-#profile.has-poster .qb-command[data-qb-primary],#profile.has-poster .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
+/* Hero-colour theme (owner liked it, 2026-12-21): on every hero page, with or without the poster.
+   The page ground goes dark like the game card and the hero colour is the highlight. */
+#profile.hero-themed .tabbar{border:0;gap:10px}
+#profile.hero-themed .tabbar button{background:#1d1c1a;color:#cfc8b8;border:0!important;box-shadow:0 3px 0 #000;transform:rotate(-.6deg)}
+#profile.hero-themed .tabbar button:nth-child(even){transform:rotate(.6deg)}
+#profile.hero-themed .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.hero-themed .panel{background:#161614ee;border:0;border-top:4px solid var(--hero-accent);border-radius:0;box-shadow:0 6px 0 #000}
+#profile.hero-themed .panel h2{display:inline-block;padding:8px 14px 6px;background:#0b0b0a;color:#f2ede2;transform:rotate(-1.2deg);box-shadow:0 3px 0 #000}
+#profile.hero-themed .proto-ability-cards{--ab-line:var(--hero-accent)}
+#profile.hero-themed .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+#profile.hero-themed .proto-ability-copy p{color:var(--hero-accent-ink)!important}
+#profile.hero-themed .proto-level-title{color:var(--hero-accent)}
+#profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
+#profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
 @media(max-width:700px){
   .hp-poster{margin:-16px -16px 20px;height:auto;min-height:0;display:flex;flex-direction:column}
   .hp-poster .hp-scene{position:relative;height:58vh}
@@ -72,13 +73,13 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-poster .hp-star{position:absolute;z-index:5;top:16px;right:18px;background:#0b0b0a;color:#f2ede2;border:0;box-shadow:0 3px 0 #000}
 .hp-disc span{font:900 1.4rem/1 var(--game-head);color:#2a2620}
 .hp-disc:focus-visible,.hp-actions button:focus-visible{outline:3px solid #f2ede2;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#profile.has-poster .tabbar button,.hp-kicker,.hp-stamps span{transform:none!important}}
+@media(prefers-reduced-motion:reduce){#profile.hero-themed .tabbar button,.hp-kicker,.hp-stamps span{transform:none!important}}
 /* All tabs, Build and Quick Buy included. */
-#profile.has-poster .bp-order-item>.bp-phase{background:var(--hero-accent);color:var(--hero-accent-ink)}
-#profile.has-poster .bp-order-item.bp-phase-start::before{background:var(--hero-accent)}
-#profile.has-poster .lab-im-next{border-color:var(--hero-accent)!important;box-shadow:inset 0 4px 0 var(--hero-accent),0 6px 0 #000}
-#profile.has-poster .lab-im-next .lab-im-bought-main{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important;border-color:var(--hero-accent)!important}
-#profile.has-poster .lab-kicker,#profile.has-poster .qb-title{color:var(--hero-accent)}
-#profile.has-poster .ux-segments button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
-html.hero-poster-on .lab-hero-sticky .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
-html.hero-poster-on .lab-hero-sticky{border-bottom:3px solid var(--hero-accent)}
+#profile.hero-themed .bp-order-item>.bp-phase{background:var(--hero-accent);color:var(--hero-accent-ink)}
+#profile.hero-themed .bp-order-item.bp-phase-start::before{background:var(--hero-accent)}
+#profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important;box-shadow:inset 0 4px 0 var(--hero-accent),0 6px 0 #000}
+#profile.hero-themed .lab-im-next .lab-im-bought-main{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important;border-color:var(--hero-accent)!important}
+#profile.hero-themed .lab-kicker,#profile.hero-themed .qb-title{color:var(--hero-accent)}
+#profile.hero-themed .ux-segments button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-themed .lab-hero-sticky .tabbar button[aria-pressed="true"]{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
+html.hero-themed .lab-hero-sticky{border-bottom:3px solid var(--hero-accent)}

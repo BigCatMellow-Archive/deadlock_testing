@@ -6,6 +6,7 @@ Approved looks are locked by `tests/approved_ui_check.js` (run by `tests/check.p
 
 | Date | Area | Decision | Commit |
 |---|---|---|---|
+| 2026-12-21 | Hero page theme | Every hero page is themed in that hero's in-game colour (`hero-themed`: accent ring and ground, tab bar, panel edges, ability cards, Buy next, sticky bar). Owner: "I love the theming." The full-page poster it came from is parked (docs/testing-lab/parked/hero-poster.md) | see git log 2026-12-21 |
 | 2026-12-17 | Abilities tab | Each ability card lists T1 / T2 / T3 under the cream band: cream tier tag + short upgrade line (only the relevant info: numbers, no scaling filler; hand-shortened lines in tests/ability_upgrades_short.json, owner 2026-12-17). Cards stay lined up across a row (subgrid). Data from tests/fetch_ability_upgrades.py | 4e089be |
 | 2026-12-17 | Build tab shop | Every shop card has the + in the top-right corner (same button as Suggested items): front only, hidden when the card is turned over, picked or already in the build | a58109e |
 | 2026-12-17 | Hero page sticky bar | Bar appears as soon as the portrait card starts scrolling off the top (was: only once fully gone, which short tabs on big monitors never reached) | a58109e |

@@ -1,11 +1,14 @@
-/* Hero poster (lab trial, owner request 2026-12-21): for the heroes in POSTER, the hero page opens
+/* Hero poster and hero-colour theme (lab, owner request 2026-12-21). The poster is parked (POSTER
+   below is empty); the theme is on for every hero. Hero poster: for the heroes in POSTER, the hero page opens
    as the game's "Introducing <hero>" poster, and every tab below is themed in the hero's colour.
    Built from the same layers as the hero introduction (hero-intro.js) and the stickers and accent
    from hero-splash.js. Additive: the normal banner stays in the page (hidden), so its ability
    buttons, the Overview quick reference and the sticky bar keep working. No state or storage. */
 (function () {
   'use strict';
-  const POSTER = new Set(['graves']); // trial: one hero, all the way
+  // Parked (owner decision 2026-12-21): the idea is kept for later, but no hero shows it on the site.
+  // To bring it back, list hero ids here, e.g. new Set(['graves']). Notes: docs/testing-lab/parked/hero-poster.md
+  const POSTER = new Set();
   const pc = document.getElementById('profileContent'), prof = document.getElementById('profile');
   if (!pc || !prof) return;
   const html = document.documentElement;
@@ -70,6 +73,10 @@
   }
   function sync() {
     const h = hero(), on = !!h && POSTER.has(h.id) && !prof.hidden && !artOff();
+    // The hero-colour theme stays on for every hero with a game colour, poster or not.
+    const themed = !!h && !prof.hidden && !!window.CompanionHeroSplash?.paintAccent(prof, h);
+    html.classList.toggle('hero-themed', themed);
+    prof.classList.toggle('hero-themed', themed);
     html.classList.toggle('hero-poster-on', on);
     prof.classList.toggle('has-poster', on);
     const have = pc.querySelector(':scope>.hp-poster');

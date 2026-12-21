@@ -284,8 +284,11 @@ with sync_playwright() as p:
         assert len(set(round(b["y"]) for b in [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)])) == 1
         # The tabs share the full width equally.
         bar = page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs)").bounding_box()
-        widths = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box()["width"] for i in range(4)]
-        assert max(widths) - min(widths) < 1.5 and sum(widths) > bar["width"] - 8, (widths, bar)
+        boxes = [page.locator("#profile .tabbar:not(.lab-hero-sticky-tabs) button").nth(i).bounding_box() for i in range(4)]
+        widths = [b["width"] for b in boxes]
+        # The hero-colour theme spaces the tabs apart, so measure the span, not the sum.
+        span = boxes[3]["x"] + boxes[3]["width"] - boxes[0]["x"]
+        assert max(widths) - min(widths) < 1.5 and span > bar["width"] - 8, (widths, bar)
         page.evaluate("go('heroes')")
         card.locator('[data-go="hero/wraith/builds"]').click()
         page.locator(".mb-root").wait_for()
