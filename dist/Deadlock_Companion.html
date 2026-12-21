@@ -3806,6 +3806,21 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
   .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(13px,3.6vw,22px)}
 }
 
+/* Full-body figures (owner, 2026-12-21): the whole character stands on the floor, nothing
+   cut off, so no per-hero crop and no bottom fade. Landscape: right half, feet near the
+   bottom. Portrait and phone: centred above the name logo. */
+.dc-intro.is-full .dc-intro-art{left:auto;right:3vw;top:7vh;bottom:4vh;width:52vw;height:auto}
+.dc-intro.is-full .dc-intro-art img{object-position:50% 100%;-webkit-mask:none;mask:none}
+@media (min-width:1200px) and (orientation:landscape){
+  .dc-intro.is-full .dc-intro-art{top:5vh;bottom:3vh;width:54vw;height:auto}
+}
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro.is-full .dc-intro-art{left:6vw;right:6vw;top:4vh;bottom:auto;width:auto;height:66vh}
+}
+@media (max-width:760px){
+  .dc-intro.is-full .dc-intro-art{left:5vw;right:5vw;top:4vh;bottom:auto;width:auto;height:60vh}
+}
+
 </style><style data-fx-src>
 #nav a[aria-current="page"]{background:#e5dbc4;color:#191b19}
 html:not(.art-disabled) button.star[data-star]{font-size:0!important;display:grid;place-content:center}
@@ -15379,6 +15394,7 @@ window.DeadlockHandbookSources={
     src: ART + 'hero-renders/' + id + (TRANSPARENT.has(id) ? '/cutout.webp' : '/render.webp'),
     scene: ART + 'hero-intros/' + id + '/intro-background.webp',
     mark: ART + 'hero-wordmarks/' + id + '/name.svg',
+    full: ART + 'hero-fullbody/' + id + '.webp',
     x: '62%', y: '100%', h: 1, w: 0.56, ...look
   });
   // All 44 guide heroes. Character layer: Graphical Library cutouts (23) or Deadlock Wiki
@@ -15505,12 +15521,14 @@ window.DeadlockHandbookSources={
     if (!cfg) return null;
     const have = art.get(n);
     if (have && have.state !== 'failed') return have.promise;
-    const entry = { state: 'loading', url: null, scene: null, mark: null };
+    const entry = { state: 'loading', url: null, full: null, scene: null, mark: null };
     entry.promise = (async () => {
-      const [url, scene, mark] = await Promise.all([
-        first(sources('intro:' + n, cfg.src)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
-      Object.assign(entry, { url, scene, mark, state: url ? 'ready' : 'failed' });
-      return !!url;
+      // Full-body figure first (owner, 2026-12-21: no cut-off wings or legs); the waist-up
+      // cutout stays as the fallback and for close-ups (Build planner name plate, HEADS).
+      const [url, full, scene, mark] = await Promise.all([
+        first(sources('intro:' + n, cfg.src)), first(sources('fullbody:' + n, cfg.full)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
+      Object.assign(entry, { url, full, scene, mark, state: url || full ? 'ready' : 'failed' });
+      return !!(url || full);
     })();
     art.set(n, entry);
     return entry.promise;
@@ -15573,7 +15591,8 @@ window.DeadlockHandbookSources={
     const scene = el('div', 'dc-intro-scene');
     if (entry.scene) scene.append(img('', entry.scene));
     const fig = el('div', 'dc-intro-art');
-    fig.append(img('', entry.url));
+    if (entry.full) rootEl.classList.add('is-full');
+    fig.append(img('', entry.full || entry.url));
     const copy = el('div', 'dc-intro-copy');
     const name = entry.mark ? img('dc-intro-mark', entry.mark) : el('div', 'dc-intro-name', h.name);
     copy.append(name);

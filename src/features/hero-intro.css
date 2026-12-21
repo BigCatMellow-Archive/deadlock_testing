@@ -100,3 +100,18 @@ html.companion-reduce-motion .dc-intro,html.art-disabled .dc-intro{display:none!
   .dc-intro-copy>.dc-stickers{justify-content:center;margin-top:1.6vh}
   .dc-intro-copy>.dc-stickers .dc-sticker{font-size:clamp(13px,3.6vw,22px)}
 }
+
+/* Full-body figures (owner, 2026-12-21): the whole character stands on the floor, nothing
+   cut off, so no per-hero crop and no bottom fade. Landscape: right half, feet near the
+   bottom. Portrait and phone: centred above the name logo. */
+.dc-intro.is-full .dc-intro-art{left:auto;right:3vw;top:7vh;bottom:4vh;width:52vw;height:auto}
+.dc-intro.is-full .dc-intro-art img{object-position:50% 100%;-webkit-mask:none;mask:none}
+@media (min-width:1200px) and (orientation:landscape){
+  .dc-intro.is-full .dc-intro-art{top:5vh;bottom:3vh;width:54vw;height:auto}
+}
+@media (min-width:761px) and (orientation:portrait){
+  .dc-intro.is-full .dc-intro-art{left:6vw;right:6vw;top:4vh;bottom:auto;width:auto;height:66vh}
+}
+@media (max-width:760px){
+  .dc-intro.is-full .dc-intro-art{left:5vw;right:5vw;top:4vh;bottom:auto;width:auto;height:60vh}
+}

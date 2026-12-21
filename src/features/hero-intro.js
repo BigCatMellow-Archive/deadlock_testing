@@ -33,6 +33,7 @@
     src: ART + 'hero-renders/' + id + (TRANSPARENT.has(id) ? '/cutout.webp' : '/render.webp'),
     scene: ART + 'hero-intros/' + id + '/intro-background.webp',
     mark: ART + 'hero-wordmarks/' + id + '/name.svg',
+    full: ART + 'hero-fullbody/' + id + '.webp',
     x: '62%', y: '100%', h: 1, w: 0.56, ...look
   });
   // All 44 guide heroes. Character layer: Graphical Library cutouts (23) or Deadlock Wiki
@@ -159,12 +160,14 @@
     if (!cfg) return null;
     const have = art.get(n);
     if (have && have.state !== 'failed') return have.promise;
-    const entry = { state: 'loading', url: null, scene: null, mark: null };
+    const entry = { state: 'loading', url: null, full: null, scene: null, mark: null };
     entry.promise = (async () => {
-      const [url, scene, mark] = await Promise.all([
-        first(sources('intro:' + n, cfg.src)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
-      Object.assign(entry, { url, scene, mark, state: url ? 'ready' : 'failed' });
-      return !!url;
+      // Full-body figure first (owner, 2026-12-21: no cut-off wings or legs); the waist-up
+      // cutout stays as the fallback and for close-ups (Build planner name plate, HEADS).
+      const [url, full, scene, mark] = await Promise.all([
+        first(sources('intro:' + n, cfg.src)), first(sources('fullbody:' + n, cfg.full)), first(sources('intro-scene:' + n, cfg.scene)), first([svgData('intro-name:' + n), ...sources('intro-name:' + n, cfg.mark)])]);
+      Object.assign(entry, { url, full, scene, mark, state: url || full ? 'ready' : 'failed' });
+      return !!(url || full);
     })();
     art.set(n, entry);
     return entry.promise;
@@ -227,7 +230,8 @@
     const scene = el('div', 'dc-intro-scene');
     if (entry.scene) scene.append(img('', entry.scene));
     const fig = el('div', 'dc-intro-art');
-    fig.append(img('', entry.url));
+    if (entry.full) rootEl.classList.add('is-full');
+    fig.append(img('', entry.full || entry.url));
     const copy = el('div', 'dc-intro-copy');
     const name = entry.mark ? img('dc-intro-mark', entry.mark) : el('div', 'dc-intro-name', h.name);
     copy.append(name);
