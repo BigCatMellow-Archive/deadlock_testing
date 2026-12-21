@@ -77,6 +77,7 @@
     const h = hero(), on = !!h && !sync.off && (ALL || POSTER.has(h.id)) && !prof.hidden && !artOff();
     // The hero-colour theme stays on for every hero with a game colour, poster or not.
     const themed = !!h && !prof.hidden && !!window.CompanionHeroSplash?.paintAccent(prof, h);
+    if (themed) window.CompanionHeroSplash.paintAccent(html, h); // the page ground uses it too
     html.classList.toggle('hero-themed', themed);
     prof.classList.toggle('hero-themed', themed);
     html.classList.toggle('hero-poster-on', on);

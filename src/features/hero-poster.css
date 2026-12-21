@@ -1,10 +1,12 @@
 /* Hero poster (lab trial 2026-12-21, see hero-poster.js): the hero page opens as the game's
    "Introducing" poster and every tab below is themed in the hero's colour. Dark only, like the game. */
-html.hero-themed body{background:#121211}
-#profile.hero-themed{position:relative}
-#profile.hero-themed::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+/* The themed ground sits on the page itself, edge to edge (owner: no frame around the hero page).
+   Not a fixed ::before on #profile: route transitions give #profile a transform, which trapped it in a box. */
+html.hero-themed body{background:
   repeating-radial-gradient(circle at 18% 30%,transparent 0 118px,rgba(255,255,255,.03) 119px 120px),
-  radial-gradient(ellipse 80% 60% at 85% 0%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 70%),#121211}
+  radial-gradient(ellipse 80% 60% at 85% 0%,color-mix(in srgb,var(--hero-accent) 22%,transparent),transparent 70%),#121211;background-attachment:fixed}
+#profile.hero-themed{position:relative}
+html.hero-themed [data-fx="scene-wallpaper"],html.hero-themed [data-fx="scene-atmosphere"],html.hero-themed [data-fx="city-wall"]{display:none!important}
 html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
 #profile.has-poster .profile-head{display:none!important}
 #profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:18px;left:22px;color:#f2ede2;text-shadow:0 2px 6px #000}
