@@ -119,7 +119,8 @@
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
-        panel.querySelector('h2')?.after(cards);
+        // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
+        const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
         // Level-up order from match data (game-insights.json): the four abilities numbered in the order
         // the most-played path maxes them, as a row of the banner's cream discs, plus one plain line.
         const order=(h.abilityOrder?.max||[]).map(id=>h.abilities.find(a=>a.id===id)).filter(Boolean);

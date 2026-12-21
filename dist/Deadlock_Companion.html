@@ -4089,7 +4089,9 @@ html.hero-themed body{background:
 html.hero-themed [data-fx="scene-wallpaper"],html.hero-themed [data-fx="scene-atmosphere"],html.hero-themed [data-fx="city-wall"]{display:none!important}
 html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]:not(.hp-keep){display:none!important}
 #profile.has-poster .profile-head{display:none!important}
-#profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:18px;left:22px;color:#f2ede2;text-shadow:0 2px 6px #000}
+/* Back to the hero browser: arrow only on the poster, so it never sits over a face (owner, 2026-12-21). */
+#profile.has-poster>.ux-nav-return{position:absolute;z-index:5;top:14px;left:14px;width:42px;height:42px;min-height:0;padding:0;margin:0;justify-content:center;border-radius:50%;background:#0b0b0acc;color:#f2ede2;box-shadow:0 3px 0 #000}
+#profile.has-poster>.ux-nav-return span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hp-poster{position:relative;overflow:hidden;margin:0 0 26px;border-radius:0;height:min(calc(100vh - 0px),860px);min-height:600px;background:#121211;isolation:isolate}
 .hp-poster .hp-scene{position:absolute;inset:0;z-index:0}
 .hp-poster .hp-scene img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
@@ -4147,21 +4149,21 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 #profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
 #profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
 @media(max-width:700px){
-  .hp-poster{margin:-16px -16px 20px;height:auto;min-height:0;display:flex;flex-direction:column}
-  .hp-poster .hp-scene{position:relative;height:58vh}
-  .hp-poster .hp-left,.hp-poster .hp-scene-mirror{display:none}
-  .hp-poster .hp-art{top:0;bottom:auto;height:58vh;width:100%;right:0}
-  .hp-poster .hp-art.is-full{top:3vh;height:55vh;width:100%;right:0}
-  .hp-poster .hp-copy{position:relative;left:auto;top:auto;transform:none;width:auto;padding:14px 16px 66px;gap:14px}
-  .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,#121211)}
-  .hp-kicker{font-size:.95rem}
+  /* Phone (owner, 2026-12-21): the poster is one card that fits the screen between the top line
+     and the bottom bar. Full-body figure on top takes the space left; name, tags, discs, stamps below. */
+  .hp-poster{margin:-16px -16px 20px;height:calc(100svh - 112px);min-height:470px;max-height:820px;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
+  .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
+  .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
+  .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}
+  .hp-poster .hp-copy{position:relative;grid-row:2;grid-column:1;left:auto;top:auto;transform:none;width:auto;padding:4px 14px 16px;gap:9px}
+  .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(180deg,transparent,#121211)}
+  .hp-intro{font-size:.72rem;margin-bottom:-4px}
   .hp-name{margin:0;line-height:1}.hp-poster.has-mark .hp-name-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.hp-name-text{font:900 clamp(3rem,6vw,5.5rem)/1 var(--game-head);color:#f2ede2;text-transform:uppercase}
-.hp-mark{display:block;max-height:96px}
-  .hp-disc{width:54px;height:54px}
-  /* Phone: same place as desktop, under the ability discs (owner, 2026-12-21). */
-  #profile .hp-stamps .proto-stamp{font-size:1.1rem;padding:8px 12px 7px}
-  .hp-actions{width:100%}.hp-actions button{flex:1}
+  .hp-name-text{font-size:2.6rem}
+  .hp-mark{display:block;max-height:64px;max-width:88%;margin:0 auto}
+  .hp-copy .dc-sticker{font-size:.82rem}
+  .hp-discs{gap:12px}.hp-disc{width:46px;height:46px}
+  #profile .hp-stamps .proto-stamp{font-size:.95rem;padding:7px 11px 6px}
 }
 
 .hp-poster .hp-star{position:absolute;z-index:5;top:16px;right:18px;background:#0b0b0a;color:#f2ede2;border:0;box-shadow:0 3px 0 #000}
@@ -6814,7 +6816,7 @@ function altBuild(h,style){let r=buildRatio(h,style);let out=[];for(let tier of 
 let currentHero=null,profileTab='abilities',buildStyle='hybrid';
 function renderProfile(){let h=currentHero;if(!h)return;let header=`<div class="profile-head">${heroArt(h,true,true)}<div style="flex:1;min-width:0"><h1>${heroName(h)}</h1><p class="muted">${esc(h.weapon)} · ${h.mag} rounds</p></div>${star(h)}</div>`;let body='';if(profileTab==='overview'){body=`<div class="panel"><h2>Playstyle</h2><p>${esc(h.role)}</p><div class="tags">${tags(h)}</div><h3>Combat loop</h3><p>${esc(h.loop)}</p><h3>Weapon snapshot</h3>${feelCard(h)}<p>${esc(h.weaponClass)} · ${h.mag} rounds${h.burst?' · '+h.burst+'-round burst':''}${h.rpm?' · '+h.rpm+' RPM (retained snapshot)':''}</p><p class="muted small">Weapon class is a gameplay analogy. Reload speed, precise range and current scaling are not verified here.</p><h3>Suggested draft mix</h3>${bar(h.ratio)}<div class="actions" style="margin-top:15px"><button class="primary" data-tab="builds">See build items</button><button data-draft="${h.id}">Draft as ${esc(h.name)}</button><button data-track="${h.id}">Log playtest</button><button data-compare="${h.id}">Compare hero</button></div></div><div class="panel"><h2>Against opponents</h2><p>${esc(h.counter)}</p><h3>Common mistake to avoid</h3><p>${h.tags.includes('Support')?'Do not spend every defensive ability before the enemy commits.':h.tags.includes('Mobility')?'Do not exhaust movement tools just to enter a fight; keep an exit available.':h.tags.includes('Tank / brawler')?'Do not mistake durability for invulnerability. Retreat before being surrounded.':'Avoid forcing fights while your key abilities are unavailable.'}</p><p class="muted small">What to buy against the enemy team is on Builds.</p></div>${h.extra||''}`}
 else if(profileTab==='planner'){body=`<div id="builder" class="lab-hero-build" aria-label="Build planner"></div>`}
-else if(profileTab==='abilities'){body=`<div class="panel"><h2>Four core abilities</h2>${abilities(h)}</div>`}
+else if(profileTab==='abilities'){body=`<div class="panel">${abilities(h)}</div>`}
 else if(profileTab==='builds'){let stages=buildStyle==='hybrid'?h.stages:altBuild(h,buildStyle);body=`<div class="panel"><label>Build approach<select id="profileStyle"><option value="hybrid">Original hero-specific shortlist</option><option value="weapon">Weapon alternative</option><option value="spirit">Spirit alternative</option><option value="vitality">Defensive alternative</option></select></label><p class="notice">These are candidate upgrades, not a fixed purchase order. Alternative builds are generated from hero traits and item tags, not individually playtested. Some heroes gain little from off-role builds. Read draft availability and live tooltips.</p>${bar(buildRatio(h,buildStyle))}${stages.map(s=>`<h3 style="margin-top:18px">${esc(s.label)}</h3><div>${s.items.map(itemButton).join('')}</div>`).join('')}<div class="actions" style="margin-top:16px"><button data-draft="${h.id}">Open draft assistant</button></div></div>`}
 
 $('#profileContent').innerHTML=header+`<div class="tabbar" aria-label="Hero sections">${['abilities','planner','builds','overview'].map(t=>`<button data-tab="${t}" aria-pressed="${profileTab===t}">${t==='planner'?'Build':t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`+body+`<p><a href="${esc(h.url)}" target="_blank" rel="noopener">Current hero wiki ↗</a></p>`;if($('#profileStyle')){$('#profileStyle').value=buildStyle;$('#profileStyle').onchange=e=>{buildStyle=e.target.value;renderProfile();$('#profileStyle').focus()}}}
@@ -12271,7 +12273,7 @@ window.CompanionQuickBuyData = {
   }
   const profileReturn=byId('profile').querySelector(':scope > [data-go="heroes"]');
   profileReturn.classList.add('ux-nav-return');
-  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');
+  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');profileReturn.setAttribute('aria-label','Hero browser');
   // Styles are loaded once from fx/companion.css before rendering.
   // Shared native dialog: reusable, focus restoration, explicit close, no unsaved-form backdrop dismissal.
   function modal(id,title,build,opener=document.activeElement){
@@ -14232,7 +14234,8 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"data:audio/mpeg;base64,//OAxAA
       if(profileTab==='abilities'){
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
-        panel.querySelector('h2')?.after(cards);
+        // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
+        const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
         // Level-up order from match data (game-insights.json): the four abilities numbered in the order
         // the most-played path maxes them, as a row of the banner's cream discs, plus one plain line.
         const order=(h.abilityOrder?.max||[]).map(id=>h.abilities.find(a=>a.id===id)).filter(Boolean);

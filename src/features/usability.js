@@ -114,7 +114,7 @@
   }
   const profileReturn=byId('profile').querySelector(':scope > [data-go="heroes"]');
   profileReturn.classList.add('ux-nav-return');
-  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');
+  controlGlyph(profileReturn,'M19 12H5m6-6-6 6 6 6','Hero browser');profileReturn.setAttribute('aria-label','Hero browser');
   // Styles are loaded once from fx/companion.css before rendering.
   // Shared native dialog: reusable, focus restoration, explicit close, no unsaved-form backdrop dismissal.
   function modal(id,title,build,opener=document.activeElement){
