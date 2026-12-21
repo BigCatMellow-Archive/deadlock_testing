@@ -188,7 +188,13 @@ def load_item_combos(item_ids, heroes):
         for ability_id, picks in rows.items():
             if hero_id not in abilities or ability_id not in abilities[hero_id] or any(p[0] not in item_ids for p in picks):
                 raise ValueError(f"item-combos.json: abilities: bad entry {hero_id}/{ability_id}")
-    return {"items": found, "links": links, "abilities": scales}
+    bundles = snapshot.get("bundles", {})
+    for hero_id, rows in bundles.items():
+        for target, kit, gains in rows:
+            if hero_id not in abilities or (target not in ("kit", "gun") and target not in abilities[hero_id]) \
+                    or any(i not in item_ids for i in kit) or not gains:
+                raise ValueError(f"item-combos.json: bundles: bad entry {hero_id}/{target}")
+    return {"items": found, "links": links, "abilities": scales, "bundles": bundles}
 
 
 def attach_ability_upgrades(heroes):

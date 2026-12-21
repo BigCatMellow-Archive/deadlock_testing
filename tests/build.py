@@ -94,7 +94,13 @@ def web_page(out):
     combos = re.search(r'<script id="item-combos" type="application/json">(.*?)</script>', out, re.S)
     assert combos, "item-combos block missing"
     combos_js = "window.CompanionItemCombos=" + combos.group(1) + ";\n"
+    # The code that reads it (Pairs, Buy together, Scales with) rides along, keeping the page under 2 MB.
+    synergy = (SRC / "features" / "item-synergy.js").read_text(encoding="utf-8")
+    inline = "<script data-fx-src>\n" + synergy.replace("</script", "<\\/script") + "\n</script>"
+    combos_js += synergy
     out = out[:combos.start()] + '<script src="item-combos.js" defer onload="window.dispatchEvent(new Event(\'companion-combos\'))"></script>' + out[combos.end():]
+    assert inline in out, "item-synergy block missing"
+    out = out.replace(inline, "", 1)
     meta = '<meta name="companion-offline-file" content="../Deadlock_Companion.html?offline">'
     out = out.replace('<meta charset="utf-8"/>', '<meta charset="utf-8"/>' + meta, 1)
     assert meta in out

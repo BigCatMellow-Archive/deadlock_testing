@@ -3165,3 +3165,11 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 :is(#profile,#builder) .bp-pair-with{display:block;margin-top:4px;font-size:.75rem;line-height:1.25;color:var(--muted);overflow-wrap:break-word}
 :is(#profile,#builder) .bp-clash{margin:0 0 10px;padding:8px 10px;border-left:3px solid #e07a5f;background:rgba(224,122,95,.08);font-size:.88rem;line-height:1.35}
 :is(#profile,#builder) .bp-clash strong{color:#e07a5f;margin-right:4px}
+:is(#profile,#builder) .bp-bundles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:12px}
+:is(#profile,#builder) .bp-bundle{padding:10px;border:1px solid #e9dfcb26;border-radius:3px;background:rgba(233,223,203,.04)}
+:is(#profile,#builder) .bp-bundle-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+:is(#profile,#builder) .bp-bundle-name{font:800 1rem/1.2 var(--game-head,inherit);text-transform:uppercase;letter-spacing:.03em}
+:is(#profile,#builder) .bp-bundle .bp-sug-list{--bp-sug-w:104px;flex-wrap:nowrap}
+:is(#profile,#builder) .bp-bundle .bp-sug-item.is-in-build{opacity:.55}
+:is(#profile,#builder) .bp-bundle-gains{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.35}
+:is(#profile,#builder) .bp-bundle-gains li+li{margin-top:3px}

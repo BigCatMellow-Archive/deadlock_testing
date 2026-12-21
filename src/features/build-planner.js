@@ -757,6 +757,7 @@
       order.replaceChildren(head);
       if (!saved.order.length) {
         order.append(node('p','qb-note','Turn on Build mode and tap items in the shop, or pick a starting build above.'));
+        drawSynergy();
         return;
       }
       const summary = node('p','bp-summary');
@@ -843,9 +844,8 @@
     // From the item combo research: items that work with what the build has, and pairs that clash.
     function drawSynergy() {
       const syn = window.CompanionSynergy;
-      if (!syn) return;
-      // The hosted page loads the combo data after the page; draw once it arrives.
-      if (!syn.ready()) { addEventListener('companion-combos',()=>{ if (order.isConnected) drawOrder(); },{once:true}); return; }
+      // The hosted page loads this code and the combo data after the page; draw once they arrive.
+      if (!syn?.ready()) { addEventListener('companion-combos',()=>{ if (order.isConnected) drawOrder(); },{once:true}); return; }
       const build = saved.order.map(resolve);
       const box = node('div','bp-synergy');
       for (const {a,b,text} of syn.clashes(build)) {
@@ -863,6 +863,34 @@
           row.append(li);
         }
         box.append(row);
+      }
+      // Buy together: the research's best three items for the whole kit, the gun and each ability.
+      const sets = syn.bundles(hero);
+      if (sets.length) {
+        box.append(node('h4','qb-title bp-suggested-title','Buy together'));
+        const grid = node('ul','bp-bundles');
+        sets.forEach(({label,items:three,gains},n) => {
+          const li = node('li','bp-bundle');
+          const head = node('div','bp-bundle-head');
+          const missing = three.filter(item=>!saved.order.includes(item.name));
+          const all = command(missing.length ? 'Add all '+three.length : 'In build',()=>{
+            changeOrder([...saved.order,...missing.map(item=>item.name)],missing.map(item=>item.name).join(', ')+' added to the build.');
+            order.querySelectorAll('.bp-bundle .bp-bundle-head button')[n]?.focus();
+          },'bp-bundle-add','Add '+three.map(item=>item.name).join(', ')+' to build');
+          all.disabled = !missing.length;
+          head.append(node('strong','bp-bundle-name',label),all);
+          const row = node('ul','bp-sug-list');
+          for (const item of three) {
+            const card = suggestionCard(item,'Buy together for '+label,row,()=>order.querySelectorAll('.bp-bundle .bp-bundle-head button')[n]?.focus());
+            if (saved.order.includes(item.name)) card.classList.add('is-in-build');
+            row.append(card);
+          }
+          const list = node('ul','bp-bundle-gains');
+          for (const gain of gains) list.append(node('li','',gain));
+          li.append(head,row,list);
+          grid.append(li);
+        });
+        box.append(grid);
       }
       if (box.childNodes.length) order.append(box);
     }

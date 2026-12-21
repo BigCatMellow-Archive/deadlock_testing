@@ -63,5 +63,15 @@
     return (load()?.abilities?.[heroId]?.[abilityId] || []).map(([id, gain]) => ({item: item(id), gain})).filter(r => r.item);
   }
 
-  window.CompanionSynergy = {ready: () => !!load(), pairs, clashes, scales};
+  // "Buy together": the best three-item set for the whole kit, the gun and each ability, with its biggest
+  // gains: [{target, label, ability, items, gains}]. target is 'kit', 'gun' or an ability ID.
+  function bundles(hero) {
+    return (load()?.bundles?.[hero.id] || []).map(([target, ids, gains]) => {
+      const ability = hero.abilities.find(a => a.id === target);
+      return {target, ability, label: ability ? ability.name : target === 'gun' ? 'Gun' : 'Whole kit',
+        items: ids.map(item).filter(Boolean), gains};
+    }).filter(b => b.items.length);
+  }
+
+  window.CompanionSynergy = {ready: () => !!load(), pairs, clashes, scales, bundles};
 })();

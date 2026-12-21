@@ -7,6 +7,8 @@ Source: the item x ability combo research in docs/item-ability-combos/output/com
 * heroes: for each hero, the abilities this item helps most, one plain line each.
 * links (top level): every item pair that works together, with its score, for "Pairs with your build".
 * abilities (top level): for each hero ability, the few items it scales with best ("Scales with").
+* bundles (top level): per hero, the research's best 3-item set for the whole kit, the gun and each
+  ability, with its three biggest gains ("Buy together" on the Build tab).
 
 Usage:
     python tests/build_item_combos.py
@@ -27,6 +29,8 @@ CHAINS_PER_ITEM = 4      # best "works with" items, clashes are always kept
 ABILITIES_PER_HERO = 2   # best abilities per hero for one item
 MIN_PAIR_SCORE = 0.1     # below this the change is too small to mention
 SCALES_PER_ABILITY = 3   # items in an ability's "Scales with" row
+BUNDLE_SIZE = 3          # items in a "Buy together" set
+BUNDLE_LINES = 3         # gains shown per set
 # Items that help almost every ability (Ballistic Enchantment, Frostbite Charm...) would fill every
 # row. Their score is cut by how many abilities they top, so each row says something about that ability.
 COMMON_PENALTY = 0.6
@@ -101,6 +105,35 @@ def main():
             forced.add((item_id[names[it]], hero_id[ability["h"]], ability_id[(ability["h"], ability["n"])]))
         scales[hero_id[ability["h"]]][ability_id[(ability["h"], ability["n"])]] = picked
 
+    # "Buy together": the research's best BUNDLE_SIZE set per target, its biggest gains in distinct kinds.
+    bundles = defaultdict(list)
+    order = {"k": 0, "a": 1, "g": 2}
+    for build in sorted(combos["builds"], key=lambda b: (order[b["e"][0]], b["e"])):
+        if build["k"] != BUNDLE_SIZE or any(item_id.get(names[i]) not in shop for i in build["items"]):
+            continue
+        kind = build["e"][0]
+        if kind == "a":
+            ability = abilities[int(build["e"][1:])]
+            hero, target, strip = hero_id[ability["h"]], ability_id[(ability["h"], ability["n"])], ability["n"]
+        else:
+            hero, target, strip = hero_id[build["e"][2:]], "kit" if kind == "k" else "gun", ""
+        seen, gains = set(), []
+        for line in sorted(build["lines"], key=lambda l: (-l[3], -l[4])):
+            if line[0] in seen:
+                continue
+            seen.add(line[0])
+            text = short(line[2], strip) if strip else re.sub(r"\s+\(longer[^)]*\)", "", line[2])
+            text = re.sub(r", so .+ procs more$", ": more procs", text)
+            text = re.sub(r"^Each hero hit by .+? gives you (.+)$", r"Each hero hit: \1", text)
+            text = re.sub(r"^(Fire rate \+\d+%) \(.*?\)(?:, burst gun keeps about \d+%)?", r"\1", text)
+            gains.append(text)
+            if len(gains) == BUNDLE_LINES:
+                break
+        kit = [item_id[names[i]] for i in build["items"]]
+        if any(sorted(kit) == sorted(other[1]) for other in bundles[hero]):
+            continue  # same three items as the whole-kit set: show it once
+        bundles[hero].append([target, kit, gains])
+
     # "Pairs with your build": every working pair, both ways, with its score.
     links = sorted({(min(item_id[names[a]], item_id[names[b]]), max(item_id[names[a]], item_id[names[b]])): round(score, 2)
                     for a, b, score, kind, _c, _t in combos["chains"] if kind != "anti" and score > 0}.items())
@@ -146,6 +179,7 @@ def main():
         "items": out,
         "links": [[a, b, score] for (a, b), score in links if a in shop and b in shop],
         "abilities": {hero: dict(sorted(rows.items())) for hero, rows in sorted(scales.items())},
+        "bundles": dict(sorted(bundles.items())),
     }
     OUT.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(out)} items, {OUT.stat().st_size:,} bytes")
