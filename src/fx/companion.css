@@ -3162,3 +3162,6 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 /* Hero page tabs: bigger labels that grow with the screen (owner, 2026-12-21). */
 #profile > .tabbar button,#profile .tabbar:not(.lab-hero-sticky-tabs) button{font-size:clamp(.9rem,calc(.62rem + 1.25vw),1.5rem);min-height:clamp(46px,calc(30px + 2vw),64px);letter-spacing:.03em}
 @media(max-width:600px){#profile.hero-themed .tabbar:not(.lab-hero-sticky-tabs){gap:6px}#profile .tabbar:not(.lab-hero-sticky-tabs) button{font-size:clamp(.8rem,3.75vw,1rem);letter-spacing:0;padding-inline:2px}}
+/* Hero gallery on big desktops (owner, 2026-12-21): bigger portraits, about 5-6 across
+   instead of a 9-wide wall. Min card width grows with the screen; phones unchanged. */
+@media(min-width:701px){#heroes:not([data-lab-roster="index"]) #heroGrid,#homeHeroes{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(220px,12.5vw,420px)),1fr));gap:clamp(20px,1.3vw,32px)}}
