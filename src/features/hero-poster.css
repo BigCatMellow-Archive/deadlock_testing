@@ -71,7 +71,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 @media(max-width:700px){
   /* Phone (owner, 2026-12-21): the poster is one card that fits the screen between the top line
      and the bottom bar. Full-body figure on top takes the space left; name, tags, discs, stamps below. */
-  .hp-poster{margin:-16px -16px 20px;height:calc(100svh - 112px);min-height:470px;max-height:820px;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
+  .hp-poster{margin:-16px -16px 20px;height:calc(100svh - 84px);min-height:470px;max-height:820px;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
   .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
   .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
   .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}

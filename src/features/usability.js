@@ -797,9 +797,7 @@
   const heroTitle=byId('heroCount')?.parentElement;
   if(heroTitle){heroTitle.classList.add('lab-hero-title');byId('heroCount').before(byId('filterToggle'))}
   setRosterView('gallery');
-  const edition=el('div','lab-edition','Testing lab · Refined edition');
-  byId('nav').querySelector('.ux-sidebar-brand').after(edition);
-  document.querySelector('#workspace').prepend(el('span','lab-mobile-edition','Testing lab · Refined edition'));
+  // No "Testing lab" label (owner, 2026-12-21): the lab should look exactly like the real site.
   // A returning browser keeps its scroll position without adding persisted storage.
   const browsePositions=new Map();
   let browseRoute=location.hash;
