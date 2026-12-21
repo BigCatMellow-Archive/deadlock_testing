@@ -26,7 +26,7 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 .hp-poster .hp-art{position:absolute;right:-2%;bottom:0;z-index:2;height:100%;width:58%}
 .hp-poster .hp-art img{width:100%;height:100%;object-fit:contain;object-position:var(--hp-focus,60% 100%);filter:drop-shadow(0 18px 40px #0008)}
 /* Full-body figure: whole hero standing in the right half, feet on the bottom edge. */
-.hp-poster .hp-art.is-full{top:4%;height:96%;width:46%;right:3%}
+.hp-poster .hp-art.is-full{top:4%;height:96%;width:55%;right:1%}
 .hp-poster .hp-art.is-full img{object-position:50% 100%}
 .hp-poster .hp-copy{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);width:38%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .hp-kicker{display:inline-block;padding:8px 16px 6px;background:#0b0b0a;color:#f2ede2;font:900 clamp(1rem,1.6vw,1.5rem)/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:0 4px 0 #000}
@@ -68,8 +68,8 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 #profile.hero-themed .proto-level-title{color:var(--hero-accent)}
 #profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
 #profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
-@media(max-width:700px){
-  /* Phone (owner, 2026-12-21): the poster is one card that fits the screen between the top line
+@media(max-width:700px),(orientation:portrait){
+  /* Phone and portrait screens (owner, 2026-12-21): the poster is one card that fits the screen between the top line
      and the bottom bar. Full-body figure on top takes the space left; name, tags, discs, stamps below. */
   .hp-poster{margin:-16px -16px 20px;height:calc(100svh - 84px);min-height:470px;max-height:820px;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:100%}
   .hp-poster .hp-scene,.hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
@@ -84,6 +84,17 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
   .hp-copy .dc-sticker{font-size:.82rem}
   .hp-discs{gap:12px}.hp-disc{width:46px;height:46px}
   #profile .hp-stamps .proto-stamp{font-size:.95rem;padding:7px 11px 6px}
+}
+/* Portrait desktop or tablet (owner, 2026-12-21): same stacked card, no bottom bar, larger type. */
+@media(min-width:701px) and (orientation:portrait){
+  .hp-poster{margin:-32px -40px 26px;height:calc(100svh - 24px);max-height:1500px}
+  .hp-poster .hp-art.is-full{padding-top:28px}
+  .hp-poster .hp-copy{padding:8px 24px 30px;gap:14px}
+  .hp-intro{font-size:.9rem}
+  .hp-mark{max-height:120px;max-width:70%}
+  .hp-copy .dc-sticker{font-size:1.15rem}
+  .hp-discs{gap:16px}.hp-disc{width:64px;height:64px}
+  #profile .hp-stamps .proto-stamp{font-size:1.35rem;padding:10px 15px 9px}
 }
 
 .hp-poster .hp-star{position:absolute;z-index:5;top:16px;right:18px;background:#0b0b0a;color:#f2ede2;border:0;box-shadow:0 3px 0 #000}
