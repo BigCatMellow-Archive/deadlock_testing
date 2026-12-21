@@ -24,7 +24,7 @@
     "Beady",
     "Hexing"
    ],
-   "color": "#46689b"
+   "color": "#895672"
   },
   "bebop": {
    "tags": [
@@ -40,7 +40,7 @@
     "Chaotic",
     "G.O.A.T."
    ],
-   "color": "#a43c87"
+   "color": "#d4ad0e"
   },
   "calico": {
    "tags": [
@@ -48,7 +48,7 @@
     "Slippery",
     "Burst Damage"
    ],
-   "color": "#620fd6"
+   "color": "#572798"
   },
   "celeste": {
    "tags": [
@@ -56,7 +56,7 @@
     "Disruptive",
     "Dazzling"
    ],
-   "color": "#983952"
+   "color": "#bba9e1"
   },
   "deadman-danny": {
    "tags": [
@@ -64,7 +64,7 @@
     "High-flying",
     "Explosive"
    ],
-   "color": "#983952"
+   "color": "#ce8d2a"
   },
   "drifter": {
    "tags": [
@@ -72,7 +72,7 @@
     "Bloodthirsty",
     "Cruel"
    ],
-   "color": "#a43c87"
+   "color": "#9d2c2b"
   },
   "dynamo": {
    "tags": [
@@ -80,7 +80,7 @@
     "Initiator",
     "Clutch"
    ],
-   "color": "#cfb945"
+   "color": "#d0b945"
   },
   "graves": {
    "tags": [
@@ -88,7 +88,7 @@
     "Area Denial",
     "Necromancer"
    ],
-   "color": "#983952"
+   "color": "#d9f334"
   },
   "grey-talon": {
    "tags": [
@@ -112,7 +112,7 @@
     "Explosive",
     "Apprehender"
    ],
-   "color": "#8e4c31"
+   "color": "#a35a1b"
   },
   "infernus": {
    "tags": [
@@ -120,7 +120,7 @@
     "Explosive",
     "Burn Rubber"
    ],
-   "color": "#ff462d"
+   "color": "#c93c26"
   },
   "ivy": {
    "tags": [
@@ -128,7 +128,7 @@
     "Disruptor",
     "Rock Solid"
    ],
-   "color": "#b373d9"
+   "color": "#9d8ca9"
   },
   "kelvin": {
    "tags": [
@@ -144,7 +144,7 @@
     "Self Damage",
     "Fatale"
    ],
-   "color": "#098959"
+   "color": "#218440"
   },
   "lash": {
    "tags": [
@@ -152,7 +152,7 @@
     "High-Flying",
     "Arrogant"
    ],
-   "color": "#424b56"
+   "color": "#4174bb"
   },
   "mcginnis": {
    "tags": [
@@ -160,7 +160,7 @@
     "Support",
     "Disruption"
    ],
-   "color": "#46689b"
+   "color": "#23549d"
   },
   "mina": {
    "tags": [
@@ -168,7 +168,7 @@
     "Nimble",
     "Vexing"
    ],
-   "color": "#983952"
+   "color": "#a9171e"
   },
   "mirage": {
    "tags": [
@@ -176,7 +176,7 @@
     "Traveller",
     "Focused"
    ],
-   "color": "#84673c"
+   "color": "#6a2e68"
   },
   "mo-krill": {
    "tags": [
@@ -184,7 +184,7 @@
     "Initiator",
     "Burrower"
    ],
-   "color": "#684b85"
+   "color": "#c58428"
   },
   "nurse-harrow": {
    "tags": [
@@ -192,7 +192,7 @@
     "Terrifying",
     "Savior"
    ],
-   "color": "#9ccdec"
+   "color": "#55c9ba"
   },
   "paige": {
    "tags": [
@@ -200,7 +200,7 @@
     "Protector",
     "Booksmart"
    ],
-   "color": "#9ccdec"
+   "color": "#258f63"
   },
   "paradox": {
    "tags": [
@@ -216,7 +216,7 @@
     "Burst Damage",
     "Frogs"
    ],
-   "color": "#545f95"
+   "color": "#858617"
   },
   "rat-king": {
    "tags": [
@@ -224,7 +224,7 @@
     "Regal",
     "Tenacious"
    ],
-   "color": "#684b85"
+   "color": "#733033"
   },
   "rem": {
    "tags": [
@@ -232,7 +232,7 @@
     "Tiny",
     "zZzzZ"
    ],
-   "color": "#983952"
+   "color": "#5383d1"
   },
   "seven": {
    "tags": [
@@ -240,7 +240,7 @@
     "Merciless",
     "Area Denial"
    ],
-   "color": "#ed953c"
+   "color": "#cc861e"
   },
   "shiv": {
    "tags": [
@@ -248,7 +248,7 @@
     "Bleed",
     "Repeat"
    ],
-   "color": "#a43c87"
+   "color": "#e52a68"
   },
   "silver": {
    "tags": [
@@ -256,7 +256,7 @@
     "Hot Mess",
     "Transformation"
    ],
-   "color": "#9ccdec"
+   "color": "#bfbc9f"
   },
   "sinclair": {
    "tags": [
@@ -264,7 +264,7 @@
     "Copycat",
     "Versatile"
    ],
-   "color": "#ed953c"
+   "color": "#6b6b6b"
   },
   "solomon": {
    "tags": [
@@ -272,7 +272,7 @@
     "Focused",
     "Checkmate"
    ],
-   "color": "#9ccdec"
+   "color": "#aa9e7e"
   },
   "the-doorman": {
    "tags": [
@@ -280,7 +280,7 @@
     "Map Control",
     "Mind Games"
    ],
-   "color": "#9ccdec"
+   "color": "#b77528"
   },
   "venator": {
    "tags": [
@@ -288,7 +288,7 @@
     "Arms Expert",
     "Tactical"
    ],
-   "color": "#556178"
+   "color": "#bd3599"
   },
   "victor": {
    "tags": [
@@ -296,7 +296,7 @@
     "Can't",
     "Kill Me"
    ],
-   "color": "#556178"
+   "color": "#658b6f"
   },
   "vindicta": {
    "tags": [
@@ -304,7 +304,7 @@
     "Soaring",
     "One Shot Kill"
    ],
-   "color": "#9ccdec"
+   "color": "#a2c7e5"
   },
   "violet": {
    "tags": [
@@ -312,7 +312,7 @@
     "Nimble",
     "Creative"
    ],
-   "color": "#9ccdec"
+   "color": "#653cbc"
   },
   "viscous": {
    "tags": [
@@ -320,7 +320,7 @@
     "Disruptor",
     "Gooey"
    ],
-   "color": "#88c363"
+   "color": "#319826"
   },
   "vyper": {
    "tags": [
@@ -328,7 +328,7 @@
     "Slippery",
     "Rat-a-Tat"
    ],
-   "color": "#b373d9"
+   "color": "#a7ad00"
   },
   "warden": {
    "tags": [
@@ -336,7 +336,7 @@
     "Fearless",
     "One Man Army"
    ],
-   "color": "#556178"
+   "color": "#4d68a3"
   },
   "wraith": {
    "tags": [
@@ -352,7 +352,7 @@
     "Acrobatics",
     "Pursuer"
    ],
-   "color": "#6e9080"
+   "color": "#625789"
   }
  }
 }

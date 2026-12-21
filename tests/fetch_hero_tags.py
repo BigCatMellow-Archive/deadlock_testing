@@ -1,9 +1,9 @@
-"""Refresh src/data/hero-tags.json: each hero's official role tags and UI colour.
+"""Refresh src/data/hero-tags.json: each hero's official role tags and accent colour.
 
 Source: the game's own hero data, read through api.deadlock-api.com/v1/assets/heroes
 (credited in docs/art-resource-inventory.md). The "tags" field holds the three words shown
 under the hero's name on the in-game "Introducing <hero>" splash (Graves: Morbid, Area
-Denial, Necromancer). "colors.ui" is the hero's main UI colour, saved as a hex string; it is
+Denial, Necromancer). "colors.style" is the hero's own accent colour, saved as a hex string; it is
 left out when the game has none. Nothing is made up: a hero without tags in the game data is
 named on stderr and left without tags. The app reads the snapshot offline.
 
@@ -78,7 +78,7 @@ def main():
             entry["tags"] = tags
         else:
             no_tags.append(hero["name"])
-        colour = hex_colour((record.get("colors") or {}).get("ui"))
+        colour = hex_colour((record.get("colors") or {}).get("style"))
         if colour:
             entry["color"] = colour
         else:
@@ -99,7 +99,7 @@ def main():
     if no_tags:
         print("No tags in game data for: " + ", ".join(no_tags), file=sys.stderr)
     if no_colour:
-        print("No UI colour in game data for: " + ", ".join(no_colour), file=sys.stderr)
+        print("No style colour in game data for: " + ", ".join(no_colour), file=sys.stderr)
     if no_record or no_tags:
         sys.exit(1)
 
