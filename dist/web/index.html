@@ -3709,6 +3709,9 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 :is(#heroGrid,#homeHeroes) .tile.ux-hero.has-accent:hover{border-color:var(--hero-accent)!important}
 :is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-stage{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hero-accent) 38%,transparent) 0 46%,transparent 47%),repeating-radial-gradient(circle at 50% 42%,transparent 0 22px,rgba(255,255,255,.04) 23px 24px),#141413!important}
 :is(#heroGrid,#homeHeroes) .tile.has-accent .ux-card-portrait{background:transparent!important}
+/* A little air between the ink stamps and the play-style line (owner, 2026-12-21). */
+:is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:9px}
+@media(max-width:700px){:is(#heroGrid,#homeHeroes) .ux-hero-open>.ux-stamps{margin-bottom:7px}}
 
 </style><style data-fx-src>
 /* Hero introduction: a splash title card assembled from the game's own layers.
