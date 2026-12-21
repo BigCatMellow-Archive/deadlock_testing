@@ -65,7 +65,6 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 #profile.hero-themed .proto-ability-cards{--ab-line:var(--hero-accent)}
 #profile.hero-themed .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
 #profile.hero-themed .proto-ability-copy p{color:var(--hero-accent-ink)!important}
-#profile.hero-themed .proto-level-title{color:var(--hero-accent)}
 #profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
 #profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
 @media(max-width:700px),(orientation:portrait){

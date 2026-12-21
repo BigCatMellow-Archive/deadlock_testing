@@ -3655,21 +3655,7 @@ html.companion-reduce-motion #profile .profile-head .proto-ability:hover{transfo
 .bp-order-item>.bp-author-note{color:var(--muted);font-size:.7rem;line-height:1.25;text-align:center;font-style:italic;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* Abilities tab: level-up order as the banner's cream discs, numbered. */
-#profile .proto-level-order{margin:4px 0 22px}
-#profile .proto-level-title{margin:0 0 10px;font:800 1rem/1 var(--game-head);letter-spacing:.06em;text-transform:uppercase;color:#d9c299}
-#profile .proto-level-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0;padding:0;list-style:none}
-#profile .proto-level-step{position:relative;display:flex;align-items:center;gap:10px;min-width:0}
-#profile .proto-level-step+.proto-level-step::before{content:"›";position:absolute;left:-17px;color:#bca477;font:800 1.3rem/1 var(--game-head)}
-#profile .proto-level-num{display:grid;place-items:center;width:24px;height:24px;background:var(--hero-accent,#d9c299);color:var(--hero-accent-ink,#15130f);font:800 .9rem/1 var(--game-head);box-shadow:0 2px 0 #0008}
-#profile .proto-level-disc{width:46px;height:46px;padding:0;border:0;background:#e9dfcb;color:#2a2620;box-shadow:0 3px 0 #0008}
-#profile .proto-level-disc img{width:68%;height:68%;filter:brightness(0) opacity(.82)}
-#profile .proto-level-name{font:700 .95rem/1.15 var(--game-head);text-transform:uppercase;letter-spacing:.03em;color:#f1e4c8}
-#profile .proto-level-line{margin:10px 0 0;color:var(--muted)}
 @media(max-width:700px){
-  #profile .proto-level-row{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-  #profile .proto-level-step+.proto-level-step::before{display:none}
-  #profile .proto-level-name{font-size:.8rem}
-  #profile .proto-level-disc{width:40px;height:40px}
 }
 /* Item Details: when players buy (and sell) it. */
 .item-dialog-when{margin:6px 0 10px;color:var(--fg)}
@@ -4170,7 +4156,6 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
 #profile.hero-themed .proto-ability-cards{--ab-line:var(--hero-accent)}
 #profile.hero-themed .proto-ability-copy{background:var(--hero-accent)!important;color:var(--hero-accent-ink)!important}
 #profile.hero-themed .proto-ability-copy p{color:var(--hero-accent-ink)!important}
-#profile.hero-themed .proto-level-title{color:var(--hero-accent)}
 #profile.hero-themed .lab-im-next{border-color:var(--hero-accent)!important}
 #profile.hero-themed .qb-command[data-qb-primary],#profile.hero-themed .lab-im-next .qb-command{background:var(--hero-accent);color:var(--hero-accent-ink)}
 @media(max-width:700px),(orientation:portrait){
@@ -14333,25 +14318,7 @@ window.CompanionHeroVoiceData={"abrams":{"audio":"audio/voice-abrams.mp3","selec
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         // No "Four core abilities" heading any more (owner, 2026-12-21): the cards open the panel.
         const head=panel.querySelector(':scope > h2');if(head)head.after(cards);else panel.prepend(cards);
-        // Level-up order from match data (game-insights.json): the four abilities numbered in the order
-        // the most-played path maxes them, as a row of the banner's cream discs, plus one plain line.
-        const order=(h.abilityOrder?.max||[]).map(id=>h.abilities.find(a=>a.id===id)).filter(Boolean);
-        if(order.length>=2){
-          const box=make('section','proto-level-order');box.setAttribute('aria-label','Level-up order');
-          box.append(make('h3','proto-level-title','Level-up order'));
-          const row=make('ol','proto-level-row');
-          order.forEach((a,n)=>{
-            const li=make('li','proto-level-step');li.title=a.name;
-            const disc=make('span','proto-ability proto-level-disc');disc.setAttribute('aria-hidden','true');
-            const initial=make('span','proto-ability-initial',a.name[0]);
-            const image=make('img');image.alt='';image.dataset.art=abilityKey(h,a);image.decoding='async';image.referrerPolicy='no-referrer';
-            disc.append(initial,image);
-            li.append(make('b','proto-level-num',String(n+1)),disc,make('span','proto-level-name',a.name));
-            row.append(li);
-          });
-          box.append(row,make('p','proto-level-line','Max '+order[0].name+' first, then '+order[1].name+'.'));
-          cards.before(box);
-        }
+        // No Level-up order row (owner, 2026-12-21: "not needed").
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;
