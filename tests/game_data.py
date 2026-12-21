@@ -128,7 +128,8 @@ def load():
     attach_item_details(items, ids)
     attach_ability_upgrades(heroes)
     attach_hero_tags(heroes)
-    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {})}
+    insights = attach_game_insights(heroes, items)
+    return {"heroes": heroes, "items": items, **({"metaBuilds": meta} if meta else {}), **({"insights": insights} if insights else {})}
 
 
 def attach_item_details(items, item_ids):
@@ -198,6 +199,37 @@ def attach_hero_tags(heroes):
             known[hero_id]["accent"] = color.lower()
 
 
+def attach_game_insights(heroes, items):
+    """Optional snapshot of match-data coaching facts (tests/fetch_game_insights.py).
+
+    Each hero gets abilityOrder {max, path}, each item timing {buyMin, soldBy?}; the soul curve and
+    phase names are returned for the page (Build planner phase marks)."""
+    path = SOURCE / "game-insights.json"
+    if not path.exists():
+        return None
+    snap = json.loads(path.read_text(encoding="utf-8"))
+    known = {hero["id"]: hero for hero in heroes}
+    for hero_id, order in snap.get("abilityOrder", {}).items():
+        if hero_id not in known:
+            raise ValueError(f"game-insights.json: unknown hero {hero_id!r}")
+        ids = {a["id"] for a in known[hero_id]["abilities"]}
+        if not set(order.get("max", [])) <= ids or not set(order.get("path", [])) <= ids:
+            raise ValueError(f"game-insights.json: {hero_id}: unknown ability in order")
+        known[hero_id]["abilityOrder"] = {"max": order["max"], "path": order["path"]}
+    by_id = {item["id"]: item for item in items}
+    for item_id, timing in snap.get("itemTiming", {}).items():
+        if item_id not in by_id:
+            raise ValueError(f"game-insights.json: unknown item {item_id!r}")
+        if not isinstance(timing.get("buyMin"), int):
+            raise ValueError(f"game-insights.json: {item_id}: buyMin must be a whole minute")
+        by_id[item_id]["timing"] = {k: v for k, v in timing.items() if k in ("buyMin", "soldBy")}
+    curve = snap.get("soulCurve", [])
+    if any(not isinstance(p, list) or len(p) != 2 for p in curve):
+        raise ValueError("game-insights.json: soulCurve must be [minute, souls] pairs")
+    return {"fetchedOn": snap.get("fetchedOn", ""), "source": snap.get("source", ""),
+            "phases": snap.get("phases", []), "soulCurve": curve}
+
+
 def load_meta_builds(hero_ids, item_ids):
     """Optional snapshot of popular in-game published builds (tests/fetch_meta_builds.py)."""
     path = SOURCE / "meta-builds.json"
@@ -227,7 +259,11 @@ def render(html, snapshot=None):
     extra = {}
     if snapshot.get("metaBuilds"):
         meta = snapshot["metaBuilds"]
-        extra["metaBuilds"] = {**meta, "builds": [{**b, "items": [names[key] for key in b["items"]]} for b in meta["builds"]]}
+        # Section sizes stay in the snapshot file only; the page does not use them yet.
+        extra["metaBuilds"] = {**meta, "builds": [{
+            **{k: v for k, v in b.items() if k != "sections"}, "items": [names[key] for key in b["items"]],
+            **({"notes": {names[k]: v for k, v in b["notes"].items()}} if b.get("notes") else {}),
+        } for b in meta["builds"]]}
     data = json.dumps({**snapshot, "heroes": heroes, **extra}, ensure_ascii=False).replace("</", r"<\/")
     result, count = DATA_BLOCK.subn(lambda match: match[1] + data + match[2], html)
     if count != 1:

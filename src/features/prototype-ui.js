@@ -120,6 +120,25 @@
         panel.classList.add('proto-ability-panel');
         const cards=make('div','proto-ability-cards');cards.setAttribute('role','list');cards.setAttribute('aria-label',h.name+' abilities');
         panel.querySelector('h2')?.after(cards);
+        // Level-up order from match data (game-insights.json): the four abilities numbered in the order
+        // the most-played path maxes them, as a row of the banner's cream discs, plus one plain line.
+        const order=(h.abilityOrder?.max||[]).map(id=>h.abilities.find(a=>a.id===id)).filter(Boolean);
+        if(order.length>=2){
+          const box=make('section','proto-level-order');box.setAttribute('aria-label','Level-up order');
+          box.append(make('h3','proto-level-title','Level-up order'));
+          const row=make('ol','proto-level-row');
+          order.forEach((a,n)=>{
+            const li=make('li','proto-level-step');li.title=a.name;
+            const disc=make('span','proto-ability proto-level-disc');disc.setAttribute('aria-hidden','true');
+            const initial=make('span','proto-ability-initial',a.name[0]);
+            const image=make('img');image.alt='';image.dataset.art=abilityKey(h,a);image.decoding='async';image.referrerPolicy='no-referrer';
+            disc.append(initial,image);
+            li.append(make('b','proto-level-num',String(n+1)),disc,make('span','proto-level-name',a.name));
+            row.append(li);
+          });
+          box.append(row,make('p','proto-level-line','Max '+order[0].name+' first, then '+order[1].name+'.'));
+          cards.before(box);
+        }
         [...panel.querySelectorAll('.ability')].forEach((row,i)=>{
           const ability=h.abilities[i];if(!ability)return;
           const [icon,copy]=row.children;

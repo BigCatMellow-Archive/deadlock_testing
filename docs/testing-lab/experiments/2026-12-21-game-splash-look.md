@@ -21,3 +21,18 @@ Checks: `tests/check.py`, `tests/browser_check.py` (updated: four banner discs, 
 ## Decision
 
 Waiting on James (retain / revise / reject). Not promoted to deadlock `main`.
+
+## Batch 2 (same day): the rest of the Deadlock Labs list
+
+James asked for the rest of the "could do next" list on the lab.
+
+- **Data:** new `tests/fetch_game_insights.py` → `src/data/game-insights.json` (level-up order per hero, usual buy/sell minute per item, average soul curve). `tests/fetch_meta_builds.py` now also keeps each author's section sizes and, for the most-played build per hero, the author's item notes (first 20 items, 80 characters; page-weight limit keeps the web build under 2 MB). Popular builds were refreshed in the process.
+- **Abilities tab:** "Level-up order" row: four cream discs numbered in the order the most-played path maxes them, plus "Max X first, then Y."
+- **Build planner:** Lane · 0–10 / Mid · 10–22 / Late · 22+ min marks where the running soul total reaches each phase of an average game; a Core tag on items in the opening dozen of 4 of 5 popular builds; an "Author note" toggle per item that opens the popular build author's note.
+- **Quick build › Popular builds:** in-game build code with a Copy button.
+- **Item Details:** "When? Usually bought around N min, often sold by M min."
+- **Hero chooser:** role tag stickers under each name logo. **Quick Buy:** Buy next card has a top edge in the hero's colour.
+- **Dropped with reason:** "Best bought after N min" from win rate by buy minute. Late buys come from long or losing games, so the raw numbers mislead (Healbane "wins" 53% bought before 10 min and 42% after 30). The plain buy/sell minute is shown instead.
+- **Not done:** splash restyle toward the game's poster layout (optional, wants James's call); named sections in the planner (data is kept for it).
+
+Evidence: `/mnt/project-files/game-splash-look/batch2/`.

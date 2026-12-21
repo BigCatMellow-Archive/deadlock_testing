@@ -692,6 +692,10 @@
       const name=[...b.children].find(x=>x.tagName==='SPAN'&&x.textContent.trim()===H.get(id)?.name);
       name?.classList.add('lab-plate-name');
       if(a.mark){const i=el('img','lab-plate-mark');i.alt='';i.src=a.mark;i.setAttribute('aria-hidden','true');b.classList.add('has-mark');(name||b.firstChild)?.after?.(i)||b.prepend(i)}
+      // Hero chooser: the game's role tags as small stickers under the name logo, in the hero's colour.
+      const look=window.CompanionHeroSplash,h=H.get(id);
+      b.querySelector(':scope>.dc-stickers')?.remove();
+      if(look&&h&&b.closest('.ux-hero-picker')){const tags=look.stickers(h);if(tags){tags.removeAttribute('role');tags.removeAttribute('aria-label');tags.setAttribute('aria-hidden','true');look.paintAccent(b,h);b.classList.add('has-tags');(b.querySelector(':scope>.lab-plate-mark')||name)?.after(tags)}}
     }).catch(()=>{});
   };
   // One name for the in-match build everywhere: the hero tab reads "Quick Buy" like the nav and the card.
