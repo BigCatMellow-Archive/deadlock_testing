@@ -78,6 +78,8 @@ html.hero-poster-on .city-scene-layer,html.hero-poster-on [data-fx="city-scene"]
   .hp-poster .hp-art,.hp-poster .hp-art.is-full{position:relative;inset:auto;grid-row:1;grid-column:1;width:100%;height:100%;min-height:0}
   .hp-poster .hp-art.is-full{padding-top:10px;box-sizing:border-box}
   .hp-poster .hp-left,.hp-poster .hp-scene-mirror,.hp-more{display:none}
+  /* Title block over the figure's legs (place() in hero-poster.js): soft fade so it stays readable. */
+  .hp-poster.hp-placed .hp-copy{z-index:4;padding-top:30px;background:linear-gradient(180deg,transparent,rgba(10,10,9,.7) 36px,rgba(10,10,9,.88) 70%)}
   .hp-poster .hp-copy{position:relative;grid-row:2;grid-column:1;left:auto;top:auto;transform:none;width:auto;padding:4px 14px 16px;gap:9px}
   .hp-poster .hp-scene::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(180deg,transparent,#121211)}
   .hp-intro{font-size:.72rem;margin-bottom:-4px}
