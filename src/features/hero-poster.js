@@ -55,7 +55,8 @@
     main.addEventListener('click', () => goTab('planner')); alt.addEventListener('click', () => goTab('builds'));
     actions.append(main, alt); copy.append(actions);
     const stamps = el('div', 'hp-stamps'); stamps.setAttribute('aria-hidden', 'true');
-    head?.querySelectorAll('.proto-stamp').forEach(s => stamps.append(el('span', '', s.textContent)));
+    // Same ink stamps as the banner (owner: keep them ink-stamped, under the character).
+    head?.querySelectorAll('.proto-stamp').forEach(s => stamps.append(s.cloneNode(true)));
     const more = el('span', 'hp-more', 'Abilities and builds'); more.setAttribute('aria-hidden', 'true');
     const fav = head?.querySelector('.star');
     poster.append(scene, el('div', 'hp-left'), art, copy, stamps, more, el('div', 'hp-grain'));
