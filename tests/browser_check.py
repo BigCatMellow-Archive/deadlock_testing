@@ -39,6 +39,14 @@ with sync_playwright() as p:
         assert page.locator("#home .hero-banner .primary").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(229, 219, 196)"
         assert page.locator("head style[data-fx]").count() == 0
         page.wait_for_function("Boolean(window.CompanionUX)")
+        # Every hero opens as the full-page poster (owner pick 2026-12-21); the checks below are
+        # about the normal banner, which the poster hides, so switch the poster off after this.
+        page.evaluate("location.hash = '#hero/wraith'")
+        page.locator("#profile .hp-poster .hp-mark").wait_for(state="visible")
+        assert page.locator("#profile .hp-poster .hp-disc").count() == 4
+        assert page.locator("#profile .profile-head").is_hidden()
+        page.evaluate("CompanionHeroPoster.off(); location.hash = '#home'")
+        page.wait_for_function("location.hash === '#home'")
         active = page.locator('#nav a[aria-current="page"]').first
         assert active.evaluate("""el => {
           const style = getComputedStyle(el);

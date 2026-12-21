@@ -1,6 +1,6 @@
-# Parked idea: full-page hero poster
+# Full-page hero poster (was parked, now on for every hero)
 
-**Status:** parked on 2026-12-21 at James's request ("save the idea, maybe we have use for it down the road, but for now on the site get rid of it"). The code is still in the lab but switched off, so no hero shows it.
+**Status:** on for every hero since later on 2026-12-21 (James picked "All heroes"; switch: `ALL` in `hero-poster.js`). Earlier: parked on 2026-12-21 at James's request ("save the idea, maybe we have use for it down the road, but for now on the site get rid of it"). Checked on all 44 heroes, desktop and phone: every scene, cutout and name logo loads, no tuning needed.
 
 ![Desktop: Graves opening as the poster](hero-poster-desktop.jpg)
 ![Phone: poster, then the themed tabs](hero-poster-phone.jpg)

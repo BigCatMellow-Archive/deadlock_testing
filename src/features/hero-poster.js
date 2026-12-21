@@ -1,13 +1,14 @@
-/* Hero poster and hero-colour theme (lab, owner request 2026-12-21). The poster is parked (POSTER
-   below is empty); the theme is on for every hero. Hero poster: for the heroes in POSTER, the hero page opens
+/* Hero poster and hero-colour theme (lab, owner request 2026-12-21). The poster and the theme are
+   on for every hero. Hero poster: for the heroes in POSTER, the hero page opens
    as the game's "Introducing <hero>" poster, and every tab below is themed in the hero's colour.
    Built from the same layers as the hero introduction (hero-intro.js) and the stickers and accent
    from hero-splash.js. Additive: the normal banner stays in the page (hidden), so its ability
    buttons, the Overview quick reference and the sticky bar keep working. No state or storage. */
 (function () {
   'use strict';
-  // Parked (owner decision 2026-12-21): the idea is kept for later, but no hero shows it on the site.
-  // To bring it back, list hero ids here, e.g. new Set(['graves']). Notes: docs/testing-lab/parked/hero-poster.md
+  // On for every hero (owner pick 2026-12-21, after a short park). To limit it, set ALL to false and
+  // list hero ids in POSTER, e.g. new Set(['graves']). Notes: docs/testing-lab/parked/hero-poster.md
+  const ALL = true;
   const POSTER = new Set();
   const pc = document.getElementById('profileContent'), prof = document.getElementById('profile');
   if (!pc || !prof) return;
@@ -72,7 +73,7 @@
     return poster;
   }
   function sync() {
-    const h = hero(), on = !!h && POSTER.has(h.id) && !prof.hidden && !artOff();
+    const h = hero(), on = !!h && !sync.off && (ALL || POSTER.has(h.id)) && !prof.hidden && !artOff();
     // The hero-colour theme stays on for every hero with a game colour, poster or not.
     const themed = !!h && !prof.hidden && !!window.CompanionHeroSplash?.paintAccent(prof, h);
     html.classList.toggle('hero-themed', themed);
@@ -93,5 +94,6 @@
   new MutationObserver(() => sync()).observe(html, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('hashchange', () => setTimeout(sync));
   sync();
-  window.CompanionHeroPoster = { heroes: POSTER, sync };
+  // off(true) shows the normal banner instead (used by tests/browser_check.py, which checks the banner).
+  window.CompanionHeroPoster = { heroes: POSTER, sync, off(v = true) { sync.off = !!v; sync(); } };
 })();
